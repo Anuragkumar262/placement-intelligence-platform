@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from groq import Groq
 from dotenv import load_dotenv
 from .. import models, database
+from ..oauth2 import get_current_student
 from ..services.skill_normalizer import normalize_skills # NEW
 from ..services.skill_db_manager import map_student_skills, perform_skill_gap_analysis # NEW
 
@@ -21,7 +22,12 @@ async def parse_student_resume(
     roll_number: str = Form(...),
     file: UploadFile = File(...),
     db: Session = Depends(database.get_db)
+,
+    current_user: models.User = Depends(get_current_student)
 ):
+    if current_user.roll_number != roll_number:
+        raise HTTPException(status_code=403, detail="Not authorized to access another student\'s data")
+
     if not file.filename.endswith('.pdf'):
         raise HTTPException(status_code=400, detail="Only PDF resumes are allowed")
     
@@ -146,7 +152,12 @@ async def parse_student_resume(
 async def get_recommended_jobs(
     roll_number: str,
     db: Session = Depends(database.get_db)
+,
+    current_user: models.User = Depends(get_current_student)
 ):
+    if current_user.roll_number != roll_number:
+        raise HTTPException(status_code=403, detail="Not authorized to access another student\'s data")
+
     # 1. Validate student master data
     tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == roll_number).first()
     if not tnp_record:
@@ -235,7 +246,12 @@ def get_student_job_career_view(
     roll_number: str,
     job_id: int,
     db: Session = Depends(database.get_db)
+,
+    current_user: models.User = Depends(get_current_student)
 ):
+    if current_user.roll_number != roll_number:
+        raise HTTPException(status_code=403, detail="Not authorized to access another student\'s data")
+
     # 1. Deterministic Canonical Skill Gap Analysis (DB Source of Truth + Persistence)
     deterministic_analysis = perform_skill_gap_analysis(db, roll_number, job_id)
     match_percentage = deterministic_analysis["match_percentage"]

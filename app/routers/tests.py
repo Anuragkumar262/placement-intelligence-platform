@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from groq import Groq
 from dotenv import load_dotenv
 from .. import models, schemas, database
+from ..oauth2 import get_current_student
 
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
@@ -13,7 +14,7 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 router = APIRouter(prefix="/tests", tags=["Mock Tests"])
 
 @router.get("/generate/{category}", response_model=list[schemas.QuestionResponse], status_code=status.HTTP_200_OK)
-def generate_ai_test(category: str, limit: int = 5, db: Session = Depends(database.get_db)):
+def generate_ai_test(category: str, limit: int = 5, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
     """Fetches questions from DB. If empty, AI generates company-specific questions on the fly."""
     
     # 1. Check if we already have enough questions for this company
@@ -92,7 +93,9 @@ def generate_ai_test(category: str, limit: int = 5, db: Session = Depends(databa
     return selected_questions
 
 @router.post("/submit", status_code=status.HTTP_200_OK)
-def submit_test(submission: schemas.TestSubmission, db: Session = Depends(database.get_db)):
+def submit_test(submission: schemas.TestSubmission, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
+    if current_user.roll_number != submission.roll_number:
+        raise HTTPException(status_code=403, detail="Not authorized to access another student's data")
     """Grades the test securely on the backend and saves the result."""
     student = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == submission.roll_number).first()
     if not student:

@@ -5,6 +5,7 @@ import csv
 import io
 from sqlalchemy import func
 from .. import models, database
+from ..oauth2 import get_current_tnp_admin
 
 
 def calculate_readiness_score(
@@ -77,8 +78,10 @@ router = APIRouter(
 @router.post("/upload-csv", status_code=status.HTTP_201_CREATED)
 async def upload_tnp_data(
     file: UploadFile = File(...),
-    db: Session = Depends(database.get_db)
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_tnp_admin)
 ):
+
     # 1. Validate file type
     if not file.filename.endswith('.csv'):
         raise HTTPException(
@@ -127,8 +130,10 @@ async def upload_tnp_data(
 
 @router.get("/readiness-dashboard", status_code=status.HTTP_200_OK)
 def get_placement_readiness(
-    db: Session = Depends(database.get_db)
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_tnp_admin)
 ):
+
     # Fetch all official students
     all_students = db.query(models.TnPMasterData).all()
 

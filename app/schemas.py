@@ -6,7 +6,6 @@ from datetime import datetime
 class UserCreate(BaseModel):
     email: str
     password: str
-    role: str # Must be 'student', 'tnp', or 'recruiter'
 
 # Output Schema (Ensures we never accidentally send the password hash back)
 class UserResponse(BaseModel):

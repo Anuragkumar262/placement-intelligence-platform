@@ -20,7 +20,10 @@ def create_access_token(data: dict):
     to_encode.update({"exp": expire})
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
-def get_current_user(token: str = Depends(oauth2_scheme)):
+from sqlalchemy.orm import Session
+from . import database, models
+
+def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(database.get_db)):
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
@@ -29,9 +32,28 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         user_id: int = payload.get("user_id")
-        role: str = payload.get("role")
         if user_id is None:
             raise credentials_exception
-        return {"user_id": user_id, "role": role}
     except jwt.PyJWTError:
         raise credentials_exception
+        
+    user = db.query(models.User).filter(models.User.id == user_id).first()
+    if not user:
+        raise credentials_exception
+    return user
+
+def get_current_student(current_user: models.User = Depends(get_current_user), db: Session = Depends(database.get_db)):
+    if current_user.role != "student":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not authorized to access this resource")
+        
+    student_profile = db.query(models.StudentProfile).filter(models.StudentProfile.user_id == current_user.id).first()
+    if student_profile:
+        current_user.roll_number = student_profile.roll_number
+    else:
+        current_user.roll_number = None
+    return current_user
+
+def get_current_tnp_admin(current_user: models.User = Depends(get_current_user)):
+    if current_user.role not in ["tnp", "admin"]:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not authorized to access this resource")
+    return current_user

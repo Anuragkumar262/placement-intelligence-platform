@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from .. import models, schemas, database
+from ..oauth2 import get_current_user, get_current_student, get_current_tnp_admin
 import os
 import json
 from groq import Groq
@@ -17,7 +18,7 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 router = APIRouter(prefix="/jobs", tags=["Job Drives & Applications"])
 
 @router.post("/create", response_model=schemas.JobResponse, status_code=status.HTTP_201_CREATED)
-def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_db)):
+def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_tnp_admin)):
     # In a real app, you'd verify the user is a T&P admin here via JWT
     new_job = models.JobDrive(**job.model_dump())
     db.add(new_job)
@@ -70,7 +71,9 @@ def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_
     return new_job
 
 @router.get("/list/{roll_number}", status_code=status.HTTP_200_OK)
-def get_active_jobs_with_eligibility(roll_number: str, db: Session = Depends(database.get_db)):
+def get_active_jobs_with_eligibility(roll_number: str, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
+    if current_user.roll_number != roll_number:
+        raise HTTPException(status_code=403, detail="Not authorized to access another student's data")
     active_jobs = db.query(models.JobDrive).filter(models.JobDrive.is_active == True).all()
     
     # Fetch student data for eligibility calculation
@@ -118,7 +121,9 @@ def get_active_jobs_with_eligibility(roll_number: str, db: Session = Depends(dat
     return {"roll_number": roll_number, "available_drives": job_list}
 
 @router.post("/apply", status_code=status.HTTP_201_CREATED)
-def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(database.get_db)):
+def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
+    if current_user.roll_number != application.roll_number:
+        raise HTTPException(status_code=403, detail="Not authorized to apply on behalf of another student")
     # 1. Fetch Job and Student Data
     job = db.query(models.JobDrive).filter(models.JobDrive.id == application.job_id).first()
     if not job or not job.is_active:
@@ -152,7 +157,11 @@ def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(
     return {"status": "success", "message": f"Successfully applied to {job.company_name} for the {job.role} role."}
 
 @router.get("/{job_id}/analyze-gap/{roll_number}", status_code=status.HTTP_200_OK)
-def analyze_skill_gap(job_id: int, roll_number: str, db: Session = Depends(database.get_db)):
+def analyze_skill_gap(job_id: int, roll_number: str, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_user)):
+    if current_user.role == "student":
+        profile = db.query(models.StudentProfile).filter(models.StudentProfile.user_id == current_user.id).first()
+        if not profile or profile.roll_number != roll_number:
+            raise HTTPException(status_code=403, detail="Not authorized to access another student's data")
     # 1. Fetch JobDrive for company and role details
     job = db.query(models.JobDrive).filter(models.JobDrive.id == job_id).first()
     if not job:

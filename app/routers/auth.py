@@ -24,7 +24,7 @@ def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_d
     new_user = models.User(
         email=user.email,
         password_hash=hashed_pwd, 
-        role=user.role
+        role="student"
     )
     
     db.add(new_user)
@@ -39,7 +39,7 @@ def login(user_credentials: OAuth2PasswordRequestForm = Depends(), db: Session =
     # In our system, the 'username' field will accept the user's email
     user = db.query(models.User).filter(models.User.email == user_credentials.username).first()
     
-    if not user or not pwd_context.verify(user_credentials.password, user.password_hash):
+    if not user or not utils.verify_password(user_credentials.password, user.password_hash):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
         
     # Generate the JWT Token
