@@ -1,0 +1,79 @@
+from pydantic import BaseModel
+from typing import List, Optional
+from datetime import datetime
+
+# Input Schema for User Registration
+class UserCreate(BaseModel):
+    email: str
+    password: str
+    role: str # Must be 'student', 'tnp', or 'recruiter'
+
+# Output Schema (Ensures we never accidentally send the password hash back)
+class UserResponse(BaseModel):
+    id: int
+    email: str
+    role: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+# Input Schema for T&P Bulk Upload
+class TnPMasterCreate(BaseModel):
+    roll_number: str
+    official_name: str
+    official_cgpa: float
+    branch: str
+
+# Schema for returning a Student Profile
+class StudentProfileResponse(BaseModel):
+    id: int
+    roll_number: Optional[str] = None
+    skills: List[str]
+    is_verified: bool
+
+    class Config:
+        from_attributes = True
+    
+class JobCreate(BaseModel):
+    company_name: str
+    role: str
+    jd_text: str
+    cgpa_cutoff: float
+
+class JobResponse(JobCreate):
+    id: int
+    is_active: bool
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+class ApplicationRequest(BaseModel):
+    roll_number: str
+    job_id: int
+
+class QuestionCreate(BaseModel):
+    category: str
+    question_text: str
+    option_a: str
+    option_b: str
+    option_c: str
+    option_d: str
+    correct_option: str
+
+class QuestionResponse(BaseModel):
+    id: int
+    question_text: str
+    option_a: str
+    option_b: str
+    option_c: str
+    option_d: str
+
+    class Config:
+        from_attributes = True
+
+class TestSubmission(BaseModel):
+    roll_number: str
+    category: str
+    answers: dict[int, str]

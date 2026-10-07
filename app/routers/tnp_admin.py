@@ -1,0 +1,267 @@
+
+from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
+from sqlalchemy.orm import Session
+import csv
+import io
+from sqlalchemy import func
+from .. import models, database
+
+
+def calculate_readiness_score(
+    cgpa: float,
+    avg_test_score: float,
+    matched_skills: int,
+    total_required_skills: int
+):
+    # -----------------------------
+    # 1. CGPA Score - 30 points
+    # -----------------------------
+    if cgpa >= 9.0:
+        cgpa_score = 30.0
+    elif cgpa >= 6.0:
+        cgpa_score = 18.0 + ((cgpa - 6.0) / 3.0) * 12.0
+    else:
+        cgpa_score = 0.0
+
+    # -----------------------------
+    # 2. Test Score - 30 points
+    # -----------------------------
+    test_score = max(0.0, min(avg_test_score, 100.0)) * 0.30
+
+    # -----------------------------
+    # 3. Skill Coverage - 40 points
+    # -----------------------------
+    if total_required_skills > 0:
+        skill_coverage = (
+            matched_skills / total_required_skills
+        ) * 100.0
+        skill_score = skill_coverage * 0.40
+    else:
+        skill_coverage = 0.0
+        skill_score = 0.0
+
+    # -----------------------------
+    # Final Score
+    # -----------------------------
+    readiness_score = (
+        cgpa_score +
+        test_score +
+        skill_score
+    )
+
+    if readiness_score >= 80:
+        readiness_level = "Placement Ready"
+    elif readiness_score >= 60:
+        readiness_level = "Nearly Ready"
+    elif readiness_score >= 40:
+        readiness_level = "Needs Improvement"
+    else:
+        readiness_level = "At Risk"
+
+    return {
+        "readiness_score": round(readiness_score, 2),
+        "readiness_level": readiness_level,
+        "cgpa_score": round(cgpa_score, 2),
+        "test_score": round(test_score, 2),
+        "skill_score": round(skill_score, 2),
+        "skill_coverage_percentage": round(skill_coverage, 2)
+    }
+
+
+router = APIRouter(
+    prefix="/tnp",
+    tags=["T&P Admin"]
+)
+
+
+@router.post("/upload-csv", status_code=status.HTTP_201_CREATED)
+async def upload_tnp_data(
+    file: UploadFile = File(...),
+    db: Session = Depends(database.get_db)
+):
+    # 1. Validate file type
+    if not file.filename.endswith('.csv'):
+        raise HTTPException(
+            status_code=400,
+            detail="Only CSV files are allowed"
+        )
+
+    try:
+        # 2. Read and decode the file from memory
+        contents = await file.read()
+        decoded_content = contents.decode('utf-8')
+        csv_reader = csv.DictReader(io.StringIO(decoded_content))
+
+        records_added = 0
+
+        # 3. Iterate through rows and insert into database
+        for row in csv_reader:
+            # Check for existing roll numbers to avoid crash on duplicates
+            existing = db.query(models.TnPMasterData).filter(
+                models.TnPMasterData.roll_number == row['roll_number']
+            ).first()
+
+            if not existing:
+                new_record = models.TnPMasterData(
+                    roll_number=row['roll_number'],
+                    official_name=row['official_name'],
+                    official_cgpa=float(row['official_cgpa']),
+                    branch=row['branch']
+                )
+                db.add(new_record)
+                records_added += 1
+
+        db.commit()
+
+        return {
+            "message": f"Successfully processed CSV. Added {records_added} new student records."
+        }
+
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error processing file: {str(e)}"
+        )
+
+
+@router.get("/readiness-dashboard", status_code=status.HTTP_200_OK)
+def get_placement_readiness(
+    db: Session = Depends(database.get_db)
+):
+    # Fetch all official students
+    all_students = db.query(models.TnPMasterData).all()
+
+    placement_ready = []
+    at_risk_technical = []
+    attention_required = []
+
+    for student in all_students:
+        profile = db.query(models.StudentProfile).filter(
+            models.StudentProfile.roll_number == student.roll_number
+        ).first()
+
+        # Fetch student's canonical skills
+        student_skill_ids = db.query(
+            models.StudentSkillMap.skill_id
+        ).filter(
+            models.StudentSkillMap.roll_number == student.roll_number
+        ).all()
+
+        student_skill_ids = {
+            skill_id[0]
+            for skill_id in student_skill_ids
+        }
+
+        # Fetch skill requirements for all active jobs
+        active_jobs = db.query(
+            models.JobDrive.id
+        ).filter(
+            models.JobDrive.is_active == True
+        ).all()
+
+        best_matched_skills_count = 0
+        best_total_required_skills = 0
+        best_skill_coverage = 0.0
+
+        for job in active_jobs:
+            job_skill_ids = db.query(
+                models.JobRequirement.skill_id
+            ).filter(
+                models.JobRequirement.job_id == job.id
+            ).all()
+
+            job_skill_ids = {
+                skill_id[0]
+                for skill_id in job_skill_ids
+            }
+
+            if not job_skill_ids:
+                continue
+
+            matched_count = len(
+                student_skill_ids.intersection(job_skill_ids)
+            )
+
+            skill_coverage = (
+                matched_count / len(job_skill_ids)
+            ) * 100.0
+
+            if skill_coverage > best_skill_coverage:
+                best_skill_coverage = skill_coverage
+                best_matched_skills_count = matched_count
+                best_total_required_skills = len(job_skill_ids)
+
+        matched_skills_count = best_matched_skills_count
+        total_required_skills = best_total_required_skills
+
+        # Calculate average mock test score
+        test_scores = db.query(
+            models.TestResult.score_percentage
+        ).filter(
+            models.TestResult.student_roll_number == student.roll_number
+        ).all()
+
+        avg_score = (
+            sum(score[0] for score in test_scores) / len(test_scores)
+            if test_scores else 0.0
+        )
+
+        # Calculate placement readiness score
+        readiness = calculate_readiness_score(
+            cgpa=student.official_cgpa,
+            avg_test_score=avg_score,
+            matched_skills=matched_skills_count,
+            total_required_skills=total_required_skills
+        )
+
+        verified = profile.is_verified if profile else False
+
+        student_data = {
+            "roll_number": student.roll_number,
+            "name": student.official_name,
+            "cgpa": student.official_cgpa,
+            "verified": verified,
+            "avg_test_score": round(avg_score, 2),
+            "skills": profile.skills if profile else [],
+            "readiness_score": readiness["readiness_score"],
+            "readiness_level": readiness["readiness_level"],
+            "score_breakdown": {
+                "cgpa_score": readiness["cgpa_score"],
+                "test_score": readiness["test_score"],
+                "skill_score": readiness["skill_score"],
+                "skill_coverage_percentage": readiness[
+                    "skill_coverage_percentage"
+                ]
+            }
+        }
+
+        # Cohort categorization derived from verification status and readiness level
+        if not verified:
+            attention_required.append(student_data)
+        elif readiness["readiness_level"] == "Placement Ready":
+            placement_ready.append(student_data)
+        elif readiness["readiness_level"] in ("Nearly Ready", "Needs Improvement"):
+            at_risk_technical.append(student_data)
+        else:
+            # "At Risk"
+            attention_required.append(student_data)
+
+    return {
+        "status": "success",
+        "total_students": len(all_students),
+        "cohorts": {
+            "placement_ready": {
+                "count": len(placement_ready),
+                "students": placement_ready
+            },
+            "at_risk_technical": {
+                "count": len(at_risk_technical),
+                "students": at_risk_technical
+            },
+            "attention_required": {
+                "count": len(attention_required),
+                "students": attention_required
+            }
+        }
+    }
