@@ -116,23 +116,20 @@ async def parse_student_resume(
             )
             db.add(profile)
         
-        db.commit()
+        db.flush()
 
         # --- NEW PHASE 2: DETERMINISTIC SKILL NORMALIZATION ---
         if is_verified:
-            try:
-                recognized, unrecognized = normalize_skills(skills_list)
-                
-                if unrecognized:
-                    logging.warning(f"Unrecognized skills for {roll_number} requiring manual review: {unrecognized}")
-                
-                if recognized:
-                    map_student_skills(db, roll_number, recognized)
-                    
-            except Exception as mapping_error:
-                # Log the error but do NOT fail the request. The profile is already safely saved.
-                logging.exception(f"Skill mapping failed for {roll_number}")
+            recognized, unrecognized = normalize_skills(skills_list)
+            
+            if unrecognized:
+                logging.warning(f"Unrecognized skills for {roll_number} requiring manual review: {unrecognized}")
+            
+            if recognized:
+                map_student_skills(db, roll_number, recognized)
         # ------------------------------------------------------
+        
+        db.commit()
 
         return {
             "status": "success",
@@ -144,8 +141,9 @@ async def parse_student_resume(
     except HTTPException as http_exc:
         raise http_exc
     except Exception as e:
-        db.rollback()  # NEW: Added to clear session on primary failure
-        raise HTTPException(status_code=500, detail=f"Error processing resume: {str(e)}")
+        db.rollback()
+        logging.exception(f"Error processing resume for {roll_number}: {e}")
+        raise HTTPException(status_code=500, detail="Internal server error while processing resume.")
     
 
 @router.get("/{roll_number}/recommended-jobs", status_code=status.HTTP_200_OK)

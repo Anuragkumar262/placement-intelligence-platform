@@ -61,6 +61,7 @@ def backfill_job_requirements():
                 
                 if recognized:
                     map_job_requirements(db, job.id, recognized)
+                    db.commit()
                     success_count += 1
                     print(f"✅ Mapped {len(recognized)} skills for Job ID {job.id} ({job.role})")
                 else:

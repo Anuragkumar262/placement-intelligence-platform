@@ -18,15 +18,20 @@ def backfill_existing_data():
         mapped_count = 0
 
         for profile in verified_profiles:
-            if not profile.skills:
-                continue
+            try:
+                if not profile.skills:
+                    continue
+                    
+                recognized, unrecognized = normalize_skills(profile.skills)
+                global_unrecognized.update(unrecognized)
                 
-            recognized, unrecognized = normalize_skills(profile.skills)
-            global_unrecognized.update(unrecognized)
-            
-            if recognized:
-                map_student_skills(db, profile.roll_number, recognized)
-                mapped_count += 1
+                if recognized:
+                    map_student_skills(db, profile.roll_number, recognized)
+                    db.commit()
+                    mapped_count += 1
+            except Exception as e:
+                db.rollback()
+                print(f"Error processing {profile.roll_number}: {e}")
                 
         print(f"✅ Backfill complete. Mapped verified skills for {mapped_count} students.")
         print(f"⏭️  Skipped {unverified_count} unverified profiles.")

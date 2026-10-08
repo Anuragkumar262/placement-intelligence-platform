@@ -23,29 +23,29 @@ def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_
     # In a real app, you'd verify the user is a T&P admin here via JWT
     new_job = models.JobDrive(**job.model_dump())
     db.add(new_job)
-    db.commit()
+    db.flush()
     db.refresh(new_job)
 
     # Secondary Pipeline: Extract, normalize, and map JD skills into canonical requirements
-    try:
-        if new_job.jd_text and new_job.jd_text.strip():
-            # Dynamic Model Selection using project pattern
-            active_models = client.models.list().data
-            selected_model = None
-            for m in active_models:
-                if "whisper" not in m.id.lower() and "canopylabs" not in m.id.lower() and "guard" not in m.id.lower():
-                    selected_model = m.id
-                    break
+    if new_job.jd_text and new_job.jd_text.strip():
+        # Dynamic Model Selection using project pattern
+        active_models = client.models.list().data
+        selected_model = None
+        for m in active_models:
+            if "whisper" not in m.id.lower() and "canopylabs" not in m.id.lower() and "guard" not in m.id.lower():
+                selected_model = m.id
+                break
 
-            if selected_model:
-                prompt = f"""
-                Extract all technical skills required from the job description below.
-                Return ONLY a valid JSON object with a single key 'skills' containing a list of strings.
-                
-                Job Description:
-                {new_job.jd_text}
-                """
+        if selected_model:
+            prompt = f"""
+            Extract all technical skills required from the job description below.
+            Return ONLY a valid JSON object with a single key 'skills' containing a list of strings.
+            
+            Job Description:
+            {new_job.jd_text}
+            """
 
+            try:
                 chat_completion = client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
                     model=selected_model,
@@ -56,19 +56,27 @@ def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_
                 response_text = chat_completion.choices[0].message.content
                 ai_data = json.loads(response_text.strip())
                 extracted_skills = ai_data.get("skills", [])
+            except Exception as e:
+                db.rollback()
+                logging.exception(f"Failed to extract skills for Job ID {new_job.id}: {e}")
+                raise HTTPException(status_code=500, detail="Internal server error during job creation.")
 
+            try:
                 recognized, unrecognized = normalize_skills(extracted_skills)
                 if unrecognized:
                     logging.warning(f"Unrecognized skills for Job ID {new_job.id} ({new_job.role}): {unrecognized}")
 
                 if recognized:
                     map_job_requirements(db, new_job.id, recognized)
-            else:
-                logging.warning(f"No active text model found on Groq account for Job ID {new_job.id} skill extraction.")
-    except Exception as e:
-        # The primary JobDrive remains successfully created. Log secondary failure clearly.
-        logging.exception(f"Failed to extract and map skills for Job ID {new_job.id}: {e}")
-
+            except Exception as e:
+                db.rollback()
+                logging.exception(f"Failed to map skills for Job ID {new_job.id}: {e}")
+                raise HTTPException(status_code=500, detail="Internal server error during skill mapping.")
+        else:
+            logging.warning(f"No active text model found on Groq account for Job ID {new_job.id} skill extraction.")
+            
+    db.commit()
+    db.refresh(new_job)
     return new_job
 
 @router.get("/list/{roll_number}", status_code=status.HTTP_200_OK)

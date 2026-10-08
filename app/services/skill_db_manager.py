@@ -30,60 +30,48 @@ def map_student_skills(db: Session, roll_number: str, canonical_names: Set[str])
     if not canonical_names:
         return
         
-    try:
-        skill_id_map = get_or_create_canonical_skills(db, canonical_names)
-        
-        # Batch query existing mappings to prevent UNIQUE constraint violations
-        existing_mappings = db.query(models.StudentSkillMap).filter(
-            models.StudentSkillMap.roll_number == roll_number,
-            models.StudentSkillMap.skill_id.in_(skill_id_map.values())
-        ).all()
-        existing_skill_ids = {m.skill_id for m in existing_mappings}
-        
-        new_mappings = []
-        for name in canonical_names:
-            skill_id = skill_id_map[name]
-            if skill_id not in existing_skill_ids:
-                new_mappings.append(
-                    models.StudentSkillMap(roll_number=roll_number, skill_id=skill_id)
-                )
-                
-        if new_mappings:
-            db.add_all(new_mappings)
+    skill_id_map = get_or_create_canonical_skills(db, canonical_names)
+    
+    # Batch query existing mappings to prevent UNIQUE constraint violations
+    existing_mappings = db.query(models.StudentSkillMap).filter(
+        models.StudentSkillMap.roll_number == roll_number,
+        models.StudentSkillMap.skill_id.in_(skill_id_map.values())
+    ).all()
+    existing_skill_ids = {m.skill_id for m in existing_mappings}
+    
+    new_mappings = []
+    for name in canonical_names:
+        skill_id = skill_id_map[name]
+        if skill_id not in existing_skill_ids:
+            new_mappings.append(
+                models.StudentSkillMap(roll_number=roll_number, skill_id=skill_id)
+            )
             
-        db.commit()
-    except Exception:
-        db.rollback()
-        raise
+    if new_mappings:
+        db.add_all(new_mappings)
 
 def map_job_requirements(db: Session, job_id: int, canonical_names: Set[str]) -> None:
     if not canonical_names:
         return
         
-    try:
-        skill_id_map = get_or_create_canonical_skills(db, canonical_names)
-        
-        existing_mappings = db.query(models.JobRequirement).filter(
-            models.JobRequirement.job_id == job_id,
-            models.JobRequirement.skill_id.in_(skill_id_map.values())
-        ).all()
-        existing_skill_ids = {m.skill_id for m in existing_mappings}
-        
-        new_mappings = []
-        for name in canonical_names:
-            skill_id = skill_id_map[name]
-            if skill_id not in existing_skill_ids:
-                new_mappings.append(
-                    models.JobRequirement(job_id=job_id, skill_id=skill_id)
-                )
-                
-        if new_mappings:
-            db.add_all(new_mappings)
+    skill_id_map = get_or_create_canonical_skills(db, canonical_names)
+    
+    existing_mappings = db.query(models.JobRequirement).filter(
+        models.JobRequirement.job_id == job_id,
+        models.JobRequirement.skill_id.in_(skill_id_map.values())
+    ).all()
+    existing_skill_ids = {m.skill_id for m in existing_mappings}
+    
+    new_mappings = []
+    for name in canonical_names:
+        skill_id = skill_id_map[name]
+        if skill_id not in existing_skill_ids:
+            new_mappings.append(
+                models.JobRequirement(job_id=job_id, skill_id=skill_id)
+            )
             
-        db.commit()
-    except Exception:
-        db.rollback()
-        raise
+    if new_mappings:
+        db.add_all(new_mappings)
 
 def perform_skill_gap_analysis(db: Session, roll_number: str, job_id: int) -> Dict[str, Any]:
     """
