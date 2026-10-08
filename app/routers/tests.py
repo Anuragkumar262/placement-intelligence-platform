@@ -1,6 +1,7 @@
 import os
 import json
 import random
+import logging
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from groq import Groq
@@ -114,7 +115,8 @@ def generate_ai_test(category: str, limit: int = 5, db: Session = Depends(databa
             existing_questions = db.query(models.AptitudeQuestion).filter(models.AptitudeQuestion.category == category).all()
 
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"AI failed to generate questions: {str(e)}")
+            logging.exception("AI test generation failed")
+            raise HTTPException(status_code=500, detail="Unable to generate assessment at this time.")
 
     # 4. Return a random batch to the student
     selected_questions = random.sample(existing_questions, min(len(existing_questions), limit))
