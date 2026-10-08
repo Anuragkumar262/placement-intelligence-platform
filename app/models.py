@@ -4,7 +4,22 @@ from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.sql import func
+import uuid
 from .database import Base
+from sqlalchemy.dialects.postgresql import UUID
+
+class TestSession(Base):
+    __tablename__ = "test_sessions"
+    __table_args__ = {'extend_existing': True}
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
+    student_roll_number = Column(String, ForeignKey("tnp_master_data.roll_number", ondelete="CASCADE"), nullable=False, index=True)
+    category = Column(String, nullable=False, index=True)
+    question_ids = Column(ARRAY(Integer), nullable=False)
+    started_at = Column(TIMESTAMP(timezone=True), server_default=text('now()'), nullable=False)
+    expires_at = Column(TIMESTAMP(timezone=True), nullable=True)
+    submitted_at = Column(TIMESTAMP(timezone=True), nullable=True)
+    status = Column(String, nullable=False, server_default='active', index=True)
 
 class User(Base):
     __tablename__ = "users"

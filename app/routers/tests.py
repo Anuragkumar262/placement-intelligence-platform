@@ -13,10 +13,38 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 router = APIRouter(prefix="/tests", tags=["Mock Tests"])
 
-@router.get("/generate/{category}", response_model=list[schemas.QuestionResponse], status_code=status.HTTP_200_OK)
+from datetime import datetime, timedelta, timezone
+
+@router.get("/generate/{category}", response_model=schemas.TestSessionResponse, status_code=status.HTTP_200_OK)
 def generate_ai_test(category: str, limit: int = 5, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
     """Fetches questions from DB. If empty, AI generates company-specific questions on the fly."""
     
+    # 0. Check for an existing active session
+    existing_session = db.query(models.TestSession).filter(
+        models.TestSession.student_roll_number == current_user.roll_number,
+        models.TestSession.category == category,
+        models.TestSession.status == "active"
+    ).first()
+
+    if existing_session:
+        # Load questions for the existing session
+        selected_questions = db.query(models.AptitudeQuestion).filter(
+            models.AptitudeQuestion.id.in_(existing_session.question_ids)
+        ).all()
+        
+        if len(selected_questions) != len(existing_session.question_ids):
+            raise HTTPException(status_code=500, detail="Database integrity error: some questions for this active session no longer exist.")
+            
+        # Reorder them to match the original array order if needed, but not strictly necessary for this assignment unless specified.
+        # Just return them directly.
+        
+        return schemas.TestSessionResponse(
+            session_id=existing_session.id,
+            category=existing_session.category,
+            questions=selected_questions,
+            expires_at=existing_session.expires_at
+        )
+
     # 1. Check if we already have enough questions for this company
     existing_questions = db.query(models.AptitudeQuestion).filter(models.AptitudeQuestion.category == category).all()
     
@@ -90,42 +118,109 @@ def generate_ai_test(category: str, limit: int = 5, db: Session = Depends(databa
 
     # 4. Return a random batch to the student
     selected_questions = random.sample(existing_questions, min(len(existing_questions), limit))
-    return selected_questions
+    
+    # Create the session
+    now = datetime.now(timezone.utc)
+    expires_at = now + timedelta(minutes=30)
+    
+    new_session = models.TestSession(
+        student_roll_number=current_user.roll_number,
+        category=category,
+        question_ids=[q.id for q in selected_questions],
+        started_at=now,
+        expires_at=expires_at,
+        status="active"
+    )
+    db.add(new_session)
+    db.commit()
+    db.refresh(new_session)
+
+    return schemas.TestSessionResponse(
+        session_id=new_session.id,
+        category=new_session.category,
+        questions=selected_questions,
+        expires_at=new_session.expires_at
+    )
 
 @router.post("/submit", status_code=status.HTTP_200_OK)
 def submit_test(submission: schemas.TestSubmission, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
-    if current_user.roll_number != submission.roll_number:
-        raise HTTPException(status_code=403, detail="Not authorized to access another student's data")
-    """Grades the test securely on the backend and saves the result."""
-    student = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == submission.roll_number).first()
-    if not student:
-        raise HTTPException(status_code=404, detail="Student not found.")
-
-    total_questions = len(submission.answers)
-    if total_questions == 0:
-        raise HTTPException(status_code=400, detail="No answers submitted.")
-
-    # Grade the test
+    """Grades the test securely on the backend using the TestSession as the source of truth."""
+    
+    # 1. Fetch session and lock it to prevent double-submit
+    session = db.query(models.TestSession).filter(models.TestSession.id == submission.session_id).with_for_update().first()
+    
+    if not session:
+        raise HTTPException(status_code=404, detail="Test session not found.")
+        
+    # 2. Check ownership
+    if session.student_roll_number != current_user.roll_number:
+        raise HTTPException(status_code=403, detail="Not authorized to access another student's test session.")
+        
+    # 3. Check status
+    if session.status == "submitted":
+        raise HTTPException(status_code=409, detail="Test session has already been submitted.")
+    if session.status == "expired":
+        raise HTTPException(status_code=409, detail="Test session has expired.")
+        
+    # 4. Check expiration
+    now = datetime.now(timezone.utc)
+    if session.expires_at and session.expires_at < now:
+        session.status = "expired"
+        db.commit()
+        raise HTTPException(status_code=409, detail="Test session has expired.")
+        
+    # 5. Exact question set validation
+    submitted_ids = set(submission.answers.keys())
+    expected_ids = set(session.question_ids)
+    
+    if submitted_ids != expected_ids:
+        raise HTTPException(status_code=400, detail="Submitted answers do not match the assigned test questions.")
+        
+    # 6 & 7. Answer validation and scoring
+    allowed_options = {"A", "B", "C", "D"}
     correct_count = 0
-    for q_id, chosen_option in submission.answers.items():
+    
+    for q_id in session.question_ids:
+        raw_ans = submission.answers.get(q_id)
+        if raw_ans is None:
+            raise HTTPException(status_code=400, detail="Missing answer for an assigned question.")
+            
+        clean_ans = raw_ans.strip().upper()
+        if clean_ans not in allowed_options:
+            raise HTTPException(status_code=400, detail=f"Invalid answer option. Must be one of A, B, C, D.")
+            
         question = db.query(models.AptitudeQuestion).filter(models.AptitudeQuestion.id == q_id).first()
-        if question and question.correct_option.upper() == chosen_option.upper():
+        if not question:
+            # DB integrity error: question assigned to session no longer exists
+            db.rollback()
+            raise HTTPException(status_code=500, detail="Database integrity error: assigned question missing.")
+            
+        if question.correct_option.strip().upper() == clean_ans:
             correct_count += 1
             
+    # 8. Server-side scoring
+    total_questions = len(session.question_ids)
     score_percentage = (correct_count / total_questions) * 100
     
-    # Save the result
+    # 9. TestResult creation
     test_result = models.TestResult(
-        student_roll_number=submission.roll_number,
-        category=submission.category,
+        student_roll_number=session.student_roll_number,
+        category=session.category,
         score_percentage=score_percentage
     )
     db.add(test_result)
+    
+    # 10. Update session
+    session.status = "submitted"
+    session.submitted_at = now
+    
+    # Commit atomically
     db.commit()
     
+    # 11. Response
     return {
         "status": "success",
         "score_percentage": score_percentage,
-        "correct_answers": correct_count,
-        "total_questions": total_questions
+        "category": session.category,
+        "message": "Test submitted successfully."
     }

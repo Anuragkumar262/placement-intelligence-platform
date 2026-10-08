@@ -72,7 +72,14 @@ class QuestionResponse(BaseModel):
     class Config:
         from_attributes = True
 
-class TestSubmission(BaseModel):
-    roll_number: str
+from uuid import UUID as PyUUID
+
+class TestSessionResponse(BaseModel):
+    session_id: PyUUID
     category: str
+    questions: List[QuestionResponse]
+    expires_at: Optional[datetime] = None
+
+class TestSubmission(BaseModel):
+    session_id: PyUUID
     answers: dict[int, str]
