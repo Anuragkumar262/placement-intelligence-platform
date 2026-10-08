@@ -1,3 +1,4 @@
+from typing import List
 import os
 import json
 import fitz
@@ -350,3 +351,21 @@ def get_student_job_career_view(
     except Exception as e:
         logging.exception("Error generating career view")
         raise HTTPException(status_code=500, detail="Unable to generate career view at this time.")
+
+@router.get("/applications", response_model=List[schemas.StudentApplicationResponse])
+def get_student_applications(db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
+    applications = db.query(models.Application).filter(models.Application.student_roll_number == current_user.roll_number).order_by(models.Application.applied_at.desc()).all()
+    
+    results = []
+    for app in applications:
+        job = db.query(models.JobDrive).filter(models.JobDrive.id == app.job_id).first()
+        results.append({
+            "application_id": app.id,
+            "job_id": app.job_id,
+            "company_name": job.company_name if job else "Unknown",
+            "role": job.role if job else "Unknown",
+            "status": app.status,
+            "applied_at": app.applied_at,
+            "updated_at": getattr(app, "updated_at", app.applied_at)
+        })
+    return results

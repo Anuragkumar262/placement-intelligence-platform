@@ -335,3 +335,70 @@ def get_placement_readiness(
             }
         }
     }
+
+from datetime import datetime, timezone
+
+@router.get("/jobs/{job_id}/applicants", response_model=List[schemas.ApplicantResponse])
+def get_job_applicants(job_id: int, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_tnp_admin)):
+    job = db.query(models.JobDrive).filter(models.JobDrive.id == job_id).first()
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+
+    applications = db.query(models.Application).filter(models.Application.job_id == job_id).all()
+    results = []
+    for app in applications:
+        tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == app.student_roll_number).first()
+        profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == app.student_roll_number).first()
+        results.append({
+            "application_id": app.id,
+            "roll_number": app.student_roll_number,
+            "student_name": tnp_record.official_name if tnp_record else "Unknown",
+            "cgpa": tnp_record.official_cgpa if tnp_record else 0.0,
+            "branch": tnp_record.branch if tnp_record else "Unknown",
+            "skills": profile.skills if profile else [],
+            "applied_at": app.applied_at,
+            "status": app.status,
+            "updated_at": getattr(app, "updated_at", app.applied_at)
+        })
+    return results
+
+@router.put("/applications/{application_id}/status", status_code=status.HTTP_200_OK)
+def update_application_status(
+    application_id: int, 
+    update: schemas.ApplicationStatusUpdate, 
+    db: Session = Depends(database.get_db), 
+    current_user: models.User = Depends(get_current_tnp_admin)
+):
+    app = db.query(models.Application).filter(models.Application.id == application_id).first()
+    if not app:
+        raise HTTPException(status_code=404, detail="Application not found")
+
+    old_status = app.status
+    new_status = update.status.value
+
+    # Validate Transitions
+    valid_transitions = {
+        "Applied": ["Shortlisted", "Rejected", "Withdrawn"],
+        "Shortlisted": ["Interview", "Rejected", "Withdrawn"],
+        "Interview": ["Selected", "Rejected", "Withdrawn"],
+        "Selected": ["Rejected"],
+        "Rejected": [],
+        "Withdrawn": []
+    }
+
+    if old_status not in valid_transitions or new_status not in valid_transitions[old_status]:
+        raise HTTPException(status_code=400, detail=f"Invalid transition from {old_status} to {new_status}")
+
+    app.status = new_status
+    app.updated_at = datetime.now(timezone.utc)
+    
+    history_row = models.ApplicationStatusHistory(
+        application_id=app.id,
+        old_status=old_status,
+        new_status=new_status,
+        changed_by_user_id=current_user.id
+    )
+    db.add(history_row)
+    db.commit()
+
+    return {"message": "Status updated successfully", "status": new_status}

@@ -226,3 +226,24 @@ def submit_test(submission: schemas.TestSubmission, db: Session = Depends(databa
         "category": session.category,
         "message": "Test submitted successfully."
     }
+@router.get("/history", response_model=schemas.TestHistoryListResponse, status_code=status.HTTP_200_OK)
+def get_test_history(db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
+    results = db.query(models.TestResult).filter(models.TestResult.student_roll_number == current_user.roll_number).order_by(models.TestResult.taken_at.desc()).all()
+    
+    history = []
+    best_scores = {}
+    
+    for r in results:
+        history.append({
+            "category": r.category,
+            "score_percentage": r.score_percentage,
+            "taken_at": r.taken_at
+        })
+        if r.category not in best_scores or r.score_percentage > best_scores[r.category]:
+            best_scores[r.category] = r.score_percentage
+            
+    return {
+        "total_attempts": len(results),
+        "best_score_by_category": best_scores,
+        "history": history
+    }

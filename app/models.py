@@ -57,6 +57,7 @@ class StudentProfile(Base):
 
 class JobDrive(Base):
     __tablename__ = "job_drives"
+    __table_args__ = {'extend_existing': True}
 
     id = Column(Integer, primary_key=True, nullable=False)
     company_name = Column(String, nullable=False)
@@ -65,6 +66,8 @@ class JobDrive(Base):
     cgpa_cutoff = Column(Float, nullable=False)
     is_active = Column(Boolean, server_default='TRUE', nullable=False)
     created_at = Column(TIMESTAMP(timezone=True), server_default=text('now()'), nullable=False)
+    application_open_at = Column(TIMESTAMP(timezone=True), nullable=True)
+    application_deadline = Column(TIMESTAMP(timezone=True), nullable=True)
 
 class Application(Base):
     __tablename__ = "applications"
@@ -82,6 +85,18 @@ class Application(Base):
     job_id = Column(Integer, ForeignKey("job_drives.id", ondelete="CASCADE"), nullable=False)
     status = Column(String, server_default='Applied', nullable=False) # e.g., Applied, Shortlisted, Rejected
     applied_at = Column(TIMESTAMP(timezone=True), server_default=text('now()'), nullable=False)
+    updated_at = Column(TIMESTAMP(timezone=True), server_default=text('now()'), nullable=False)
+
+class ApplicationStatusHistory(Base):
+    __tablename__ = "application_status_history"
+    __table_args__ = {'extend_existing': True}
+
+    id = Column(Integer, primary_key=True, nullable=False)
+    application_id = Column(Integer, ForeignKey("applications.id", ondelete="CASCADE"), nullable=False)
+    old_status = Column(String, nullable=True)
+    new_status = Column(String, nullable=False)
+    changed_by_user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    changed_at = Column(TIMESTAMP(timezone=True), server_default=text('now()'), nullable=False)
 
 class AptitudeQuestion(Base):
     __tablename__ = "aptitude_questions"

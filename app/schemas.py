@@ -128,3 +128,52 @@ class TestSubmission(BaseModel):
             if len(ans) > 5:
                 raise ValueError("Answer string is too long.")
         return v
+
+from enum import Enum
+
+class ApplicationStatus(str, Enum):
+    APPLIED = "Applied"
+    SHORTLISTED = "Shortlisted"
+    INTERVIEW = "Interview"
+    SELECTED = "Selected"
+    REJECTED = "Rejected"
+    WITHDRAWN = "Withdrawn"
+
+class ApplicationStatusUpdate(BaseModel):
+    status: ApplicationStatus
+
+class ApplicantResponse(BaseModel):
+    application_id: int
+    roll_number: str
+    student_name: str
+    cgpa: float
+    branch: str
+    skills: List[str]
+    applied_at: datetime
+    status: str
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
+
+class StudentApplicationResponse(BaseModel):
+    application_id: int
+    job_id: int
+    company_name: str
+    role: str
+    status: str
+    applied_at: datetime
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
+
+class TestHistoryResponse(BaseModel):
+    category: str
+    score_percentage: float
+    taken_at: datetime
+
+class TestHistoryListResponse(BaseModel):
+    total_attempts: int
+    best_score_by_category: dict[str, float]
+    history: List[TestHistoryResponse]

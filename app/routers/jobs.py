@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
@@ -141,19 +142,29 @@ def get_active_jobs_with_eligibility(roll_number: str, db: Session = Depends(dat
 
     return {"roll_number": roll_number, "available_drives": job_list}
 
+from datetime import datetime, timezone
+
 @router.post("/apply", status_code=status.HTTP_201_CREATED)
 def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
     student_roll_number = current_user.roll_number
 
-    # 1. Fetch Job and Student Data
     job = db.query(models.JobDrive).filter(models.JobDrive.id == application.job_id).first()
     if not job or not job.is_active:
         raise HTTPException(status_code=404, detail="Job drive not found or inactive.")
 
+    now = datetime.now(timezone.utc)
+    # Postgres returns datetime timezone aware if we use TIMESTAMP WITH TIME ZONE
+    # We must make sure it's compared properly
+    if job.application_open_at:
+        if now < job.application_open_at:
+            raise HTTPException(status_code=403, detail="Application window has not opened yet.")
+    if job.application_deadline:
+        if now > job.application_deadline:
+            raise HTTPException(status_code=403, detail="Application deadline has passed.")
+
     tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == student_roll_number).first()
     profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == student_roll_number).first()
 
-    # 2. Strict Application Firewall (The Backend Rules)
     if not profile or not profile.is_verified:
         raise HTTPException(status_code=403, detail="Application blocked: You must upload and verify your resume first.")
 
@@ -167,24 +178,32 @@ def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(
     if existing_app:
         raise HTTPException(status_code=400, detail="You have already applied for this role.")
 
-    # 3. Save the Application
     new_app = models.Application(
         student_roll_number=student_roll_number,
-        job_id=application.job_id
+        job_id=application.job_id,
+        status="Applied"
     )
     db.add(new_app)
+    db.flush()
 
+    history_row = models.ApplicationStatusHistory(
+        application_id=new_app.id,
+        old_status=None,
+        new_status="Applied",
+        changed_by_user_id=current_user.id
+    )
+    db.add(history_row)
+    
     try:
         db.commit()
-    except IntegrityError:
+    except Exception as e:
         db.rollback()
         raise HTTPException(
             status_code=400,
             detail="Already applied to this job"
         )
 
-    return {"status": "success", "message": f"Successfully applied to {job.company_name} for the {job.role} role."}
-
+    return {"message": "Application submitted successfully"}
 @router.get("/{job_id}/analyze-gap/{roll_number}", status_code=status.HTTP_200_OK)
 def analyze_skill_gap(job_id: int, roll_number: str, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_user)):
     if current_user.role == "student":
