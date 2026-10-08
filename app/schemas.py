@@ -49,8 +49,10 @@ class JobResponse(JobCreate):
         from_attributes = True
 
 class ApplicationRequest(BaseModel):
-    roll_number: str
     job_id: int
+
+    class Config:
+        extra = "forbid"
 
 class QuestionCreate(BaseModel):
     category: str

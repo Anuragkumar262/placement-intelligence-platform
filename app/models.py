@@ -68,6 +68,14 @@ class JobDrive(Base):
 
 class Application(Base):
     __tablename__ = "applications"
+    __table_args__ = (
+        UniqueConstraint(
+            'student_roll_number',
+            'job_id',
+            name='uix_student_job_application'
+        ),
+        {'extend_existing': True}
+    )
 
     id = Column(Integer, primary_key=True, nullable=False)
     student_roll_number = Column(String, ForeignKey("tnp_master_data.roll_number", ondelete="CASCADE"), nullable=False)

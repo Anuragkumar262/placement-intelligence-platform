@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from .. import models, schemas, database
 from ..oauth2 import get_current_user, get_current_student, get_current_tnp_admin
 import os
@@ -122,15 +123,15 @@ def get_active_jobs_with_eligibility(roll_number: str, db: Session = Depends(dat
 
 @router.post("/apply", status_code=status.HTTP_201_CREATED)
 def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
-    if current_user.roll_number != application.roll_number:
-        raise HTTPException(status_code=403, detail="Not authorized to apply on behalf of another student")
+    student_roll_number = current_user.roll_number
+    
     # 1. Fetch Job and Student Data
     job = db.query(models.JobDrive).filter(models.JobDrive.id == application.job_id).first()
     if not job or not job.is_active:
         raise HTTPException(status_code=404, detail="Job drive not found or inactive.")
         
-    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == application.roll_number).first()
-    profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == application.roll_number).first()
+    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == student_roll_number).first()
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == student_roll_number).first()
     
     # 2. Strict Application Firewall (The Backend Rules)
     if not profile or not profile.is_verified:
@@ -140,7 +141,7 @@ def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(
         raise HTTPException(status_code=403, detail=f"Application blocked: Your CGPA ({tnp_record.official_cgpa}) does not meet the {job.cgpa_cutoff} cutoff.")
         
     existing_app = db.query(models.Application).filter(
-        models.Application.student_roll_number == application.roll_number,
+        models.Application.student_roll_number == student_roll_number,
         models.Application.job_id == application.job_id
     ).first()
     if existing_app:
@@ -148,11 +149,19 @@ def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(
         
     # 3. Save the Application
     new_app = models.Application(
-        student_roll_number=application.roll_number,
+        student_roll_number=student_roll_number,
         job_id=application.job_id
     )
     db.add(new_app)
-    db.commit()
+    
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Already applied to this job"
+        )
     
     return {"status": "success", "message": f"Successfully applied to {job.company_name} for the {job.role} role."}
 
