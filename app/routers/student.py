@@ -322,4 +322,5 @@ def get_student_job_career_view(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error generating career view: {str(e)}")
+        logging.exception("Error generating career view")
+        raise HTTPException(status_code=500, detail="Unable to generate career view at this time.")
