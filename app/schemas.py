@@ -180,3 +180,25 @@ class TestHistoryListResponse(BaseModel):
     total_attempts: int
     best_score_by_category: dict[str, float]
     history: List[TestHistoryResponse]
+
+class StudentDetailTestHistory(BaseModel):
+    category: str
+    score_percentage: float
+    taken_at: datetime
+
+class StudentDetailApplication(BaseModel):
+    job_id: int
+    company_name: str
+    role: str
+    status: str
+    applied_at: datetime
+
+class StudentDetailResponse(BaseModel):
+    roll_number: str
+    official_name: str
+    branch: str
+    cgpa: float
+    is_verified: bool
+    canonical_skills: List[str]
+    test_history: List[StudentDetailTestHistory]
+    applications: List[StudentDetailApplication]

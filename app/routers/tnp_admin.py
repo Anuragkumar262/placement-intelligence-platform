@@ -403,3 +403,63 @@ def update_application_status(
     db.commit()
 
     return {"message": "Status updated successfully", "status": new_status}
+
+@router.get("/students/{roll_number}", response_model=schemas.StudentDetailResponse)
+def get_tnp_student_detail(
+    roll_number: str,
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_tnp_admin)
+):
+    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == roll_number).first()
+    if not tnp_record:
+        raise HTTPException(status_code=404, detail="Student not found")
+
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == roll_number).first()
+    is_verified = profile.is_verified if profile else False
+
+    # Canonical Skills
+    canonical_skills = []
+    skill_rows = db.query(models.CanonicalSkill.name).join(
+        models.StudentSkillMap, models.CanonicalSkill.id == models.StudentSkillMap.skill_id
+    ).filter(
+        models.StudentSkillMap.roll_number == roll_number
+    ).all()
+    canonical_skills = [row[0] for row in skill_rows]
+
+    # Test History
+    test_rows = db.query(models.TestResult).filter(models.TestResult.student_roll_number == roll_number).order_by(models.TestResult.taken_at.desc()).all()
+    test_history = [
+        {
+            "category": t.category,
+            "score_percentage": t.score_percentage,
+            "taken_at": t.taken_at
+        } for t in test_rows
+    ]
+
+    # Applications
+    app_rows = db.query(models.Application, models.JobDrive).join(
+        models.JobDrive, models.Application.job_id == models.JobDrive.id
+    ).filter(
+        models.Application.student_roll_number == roll_number
+    ).order_by(models.Application.applied_at.desc()).all()
+    
+    applications = [
+        {
+            "job_id": a.Application.job_id,
+            "company_name": a.JobDrive.company_name,
+            "role": a.JobDrive.role,
+            "status": a.Application.status,
+            "applied_at": a.Application.applied_at
+        } for a in app_rows
+    ]
+
+    return {
+        "roll_number": tnp_record.roll_number,
+        "official_name": tnp_record.official_name,
+        "branch": tnp_record.branch,
+        "cgpa": tnp_record.official_cgpa,
+        "is_verified": is_verified,
+        "canonical_skills": canonical_skills,
+        "test_history": test_history,
+        "applications": applications
+    }

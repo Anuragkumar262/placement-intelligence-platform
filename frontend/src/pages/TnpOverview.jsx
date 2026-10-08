@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { RefreshCcw, Users, UserCheck, AlertTriangle, UserX, Search, Info } from 'lucide-react';
+import { Users, AlertTriangle, ShieldAlert, GraduationCap, Search, Info, Loader2 } from 'lucide-react';
 import client from '../api/client';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatCard } from '../components/ui/StatCard';
@@ -8,59 +8,92 @@ import { EmptyState, ErrorState } from '../components/ui/States';
 import { Badge } from '../components/ui/Badge';
 import { Modal } from '../components/ui/Modal';
 
+const getReadinessBadge = (level) => {
+  switch (level) {
+    case 'Placement Ready': return <Badge variant="success">Placement Ready</Badge>;
+    case 'At Risk (Technical)': return <Badge variant="warning">At Risk (Technical)</Badge>;
+    case 'Attention Required': return <Badge variant="error">Attention Required</Badge>;
+    default: return <Badge variant="secondary">{level}</Badge>;
+  }
+};
+
+const getStatusBadge = (status) => {
+  switch (status) {
+    case 'Applied': return <Badge variant="default">Applied</Badge>;
+    case 'Shortlisted': return <Badge variant="primary">Shortlisted</Badge>;
+    case 'Interview': return <Badge variant="warning">Interview</Badge>;
+    case 'Selected': return <Badge variant="success">Selected</Badge>;
+    case 'Placed': return <Badge className="bg-emerald-600 text-white border-transparent hover:bg-emerald-700">Placed</Badge>;
+    case 'Rejected': return <Badge variant="error">Rejected</Badge>;
+    case 'Withdrawn': return <Badge variant="secondary">Withdrawn</Badge>;
+    default: return <Badge variant="default">{status}</Badge>;
+  }
+};
+
 const TnpOverview = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-  
-  const [selectedStudent, setSelectedStudent] = useState(null);
 
-  const fetchDashboardData = async () => {
-    setLoading(true);
-    setError(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [cohortFilter, setCohortFilter] = useState('All');
+
+  // Modal State
+  const [selectedStudent, setSelectedStudent] = useState(null);
+  const [activeTab, setActiveTab] = useState('Readiness');
+  const [studentDetails, setStudentDetails] = useState(null);
+  const [detailsLoading, setDetailsLoading] = useState(false);
+  const [detailsError, setDetailsError] = useState(null);
+
+  const fetchData = async () => {
     try {
       const response = await client.get('/tnp/readiness-dashboard');
       setData(response.data);
     } catch (err) {
-      if (err.response?.status === 401 || err.response?.status === 403) {
-        setError('Unauthorized access. Only T&P Administrators can view this dashboard.');
-      } else {
-        setError(err.response?.data?.detail || 'Failed to fetch dashboard data.');
-      }
+      setError(err.response?.data?.detail || 'Failed to fetch readiness dashboard.');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchDashboardData();
+    fetchData();
   }, []);
+
+  const fetchStudentDetails = async (rollNumber) => {
+    setDetailsLoading(true);
+    setDetailsError(null);
+    try {
+      const response = await client.get(`/tnp/students/${rollNumber}`);
+      setStudentDetails(response.data);
+    } catch (err) {
+      setDetailsError(err.response?.data?.detail || 'Failed to fetch student details.');
+    } finally {
+      setDetailsLoading(false);
+    }
+  };
+
+  const handleStudentClick = (student) => {
+    setSelectedStudent(student);
+    setActiveTab('Readiness');
+    setStudentDetails(null);
+    fetchStudentDetails(student.roll_number);
+  };
 
   const allStudentsList = useMemo(() => {
     if (!data) return [];
-    return [
-      ...(data.cohorts.placement_ready.students || []),
-      ...(data.cohorts.at_risk_technical.students || []),
-      ...(data.cohorts.attention_required.students || [])
-    ];
+    let list = [];
+    if (data.cohorts.placement_ready) list = [...list, ...data.cohorts.placement_ready.students];
+    if (data.cohorts.at_risk_technical) list = [...list, ...data.cohorts.at_risk_technical.students];
+    if (data.cohorts.attention_required) list = [...list, ...data.cohorts.attention_required.students];
+    return list;
   }, [data]);
 
   const filteredStudents = useMemo(() => {
     let list = allStudentsList;
-    
-    // Cohort filter
-    if (activeFilter === 'Placement Ready') {
-      list = data.cohorts.placement_ready.students || [];
-    } else if (activeFilter === 'At Risk Technical') {
-      list = data.cohorts.at_risk_technical.students || [];
-    } else if (activeFilter === 'Attention Required') {
-      list = data.cohorts.attention_required.students || [];
+    if (cohortFilter !== 'All') {
+      list = list.filter(s => s.readiness_level === cohortFilter);
     }
-    
-    // Search filter
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       list = list.filter(s => 
@@ -68,88 +101,62 @@ const TnpOverview = () => {
         s.roll_number.toLowerCase().includes(q)
       );
     }
-    
-    // Sort by readiness score descending
+    // Sort descending by readiness score
     return list.sort((a, b) => b.readiness_score - a.readiness_score);
-  }, [allStudentsList, data, activeFilter, searchQuery]);
+  }, [allStudentsList, cohortFilter, searchQuery]);
 
-  if (loading && !data) {
-    return <LoadingState message="Loading placement readiness data..." />;
-  }
+  if (loading) return <LoadingState message="Analyzing placement readiness..." />;
+  if (error) return <ErrorState title="Access Denied" message={error} onRetry={fetchData} />;
+  if (!data) return null;
 
-  if (error && !data) {
-    return <ErrorState title="Access Denied / Error" message={error} onRetry={fetchDashboardData} />;
-  }
-  
-  const totalStudents = data?.total_students || 0;
-  const placementReadyCount = data?.cohorts?.placement_ready?.count || 0;
-  const atRiskCount = data?.cohorts?.at_risk_technical?.count || 0;
-  const attentionReqCount = data?.cohorts?.attention_required?.count || 0;
+  const totalStudents = data.total_students;
+  const readyCount = data.cohorts.placement_ready?.count || 0;
+  const riskCount = data.cohorts.at_risk_technical?.count || 0;
+  const attentionCount = data.cohorts.attention_required?.count || 0;
 
-  const placementReadyPct = totalStudents ? (placementReadyCount / totalStudents) * 100 : 0;
-  const atRiskPct = totalStudents ? (atRiskCount / totalStudents) * 100 : 0;
-  const attentionReqPct = totalStudents ? (attentionReqCount / totalStudents) * 100 : 0;
-
-  const getReadinessBadge = (level) => {
-    switch(level) {
-      case 'Placement Ready': return <Badge variant="success">Placement Ready</Badge>;
-      case 'Nearly Ready': return <Badge variant="primary">Nearly Ready</Badge>;
-      case 'Needs Improvement': return <Badge variant="warning">Needs Improvement</Badge>;
-      case 'At Risk': return <Badge variant="error">At Risk</Badge>;
-      default: return <Badge variant="default">{level}</Badge>;
-    }
-  };
+  const readyPct = totalStudents ? (readyCount / totalStudents) * 100 : 0;
+  const riskPct = totalStudents ? (riskCount / totalStudents) * 100 : 0;
+  const attPct = totalStudents ? (attentionCount / totalStudents) * 100 : 0;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <PageHeader 
-          title="Placement Intelligence Dashboard" 
-          description="Monitor student placement readiness and identify those requiring attention."
-        />
-        <button 
-          onClick={fetchDashboardData} 
-          disabled={loading}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50"
-        >
-          <RefreshCcw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-          Refresh
-        </button>
-      </div>
+    <div className="space-y-6 pb-12">
+      <PageHeader 
+        title="TNP Dashboard Overview" 
+        description="Comprehensive view of batch placement readiness, cohort analysis, and skill gaps."
+      />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {/* Top Stat Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <StatCard title="Total Students" value={totalStudents} icon={Users} />
-        <StatCard title="Placement Ready" value={placementReadyCount} icon={UserCheck} />
-        <StatCard title="At Risk Technical" value={atRiskCount} icon={AlertTriangle} />
-        <StatCard title="Attention Required" value={attentionReqCount} icon={UserX} />
+        <StatCard title="Placement Ready" value={readyCount} icon={GraduationCap} />
+        <StatCard title="At Risk (Technical)" value={riskCount} icon={AlertTriangle} />
+        <StatCard title="Attention Required" value={attentionCount} icon={ShieldAlert} />
       </div>
 
-      {/* Distribution Bar */}
-      {totalStudents > 0 && (
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <h3 className="text-sm font-semibold text-slate-900 mb-4">Readiness Distribution</h3>
-          <div className="flex w-full h-4 rounded-full overflow-hidden mb-2 bg-slate-100">
-            <div className="bg-emerald-500 h-full transition-all" style={{ width: `${placementReadyPct}%` }} title={`Placement Ready: ${placementReadyCount}`} />
-            <div className="bg-amber-500 h-full transition-all" style={{ width: `${atRiskPct}%` }} title={`At Risk Technical: ${atRiskCount}`} />
-            <div className="bg-rose-500 h-full transition-all" style={{ width: `${attentionReqPct}%` }} title={`Attention Required: ${attentionReqCount}`} />
-          </div>
-          <div className="flex justify-between text-xs text-slate-500">
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500"></span> Placement Ready ({placementReadyPct.toFixed(1)}%)</span>
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-500"></span> At Risk Technical ({atRiskPct.toFixed(1)}%)</span>
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-500"></span> Attention Required ({attentionReqPct.toFixed(1)}%)</span>
-          </div>
+      {/* Readiness Distribution Bar */}
+      <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 className="text-sm font-semibold text-slate-900 mb-4">Readiness Distribution</h3>
+        <div className="w-full h-4 flex rounded-full overflow-hidden bg-slate-100">
+          <div className="bg-emerald-500 transition-all duration-500" style={{ width: `${readyPct}%` }} title="Placement Ready" />
+          <div className="bg-amber-500 transition-all duration-500" style={{ width: `${riskPct}%` }} title="At Risk (Technical)" />
+          <div className="bg-rose-500 transition-all duration-500" style={{ width: `${attPct}%` }} title="Attention Required" />
         </div>
-      )}
+        <div className="flex gap-6 mt-4 text-xs font-medium text-slate-600 justify-center sm:justify-start">
+          <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-emerald-500"></span>Ready ({readyPct.toFixed(1)}%)</div>
+          <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-amber-500"></span>At Risk ({riskPct.toFixed(1)}%)</div>
+          <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-rose-500"></span>Attention ({attPct.toFixed(1)}%)</div>
+        </div>
+      </div>
 
       {/* Filters and Search */}
       <div className="flex flex-col lg:flex-row justify-between gap-4">
         <div className="flex flex-wrap gap-2">
-          {['All', 'Placement Ready', 'At Risk Technical', 'Attention Required'].map(filter => (
+          {['All', 'Placement Ready', 'At Risk (Technical)', 'Attention Required'].map(filter => (
             <button
               key={filter}
-              onClick={() => setActiveFilter(filter)}
+              onClick={() => setCohortFilter(filter)}
               className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
-                activeFilter === filter 
+                cohortFilter === filter 
                   ? 'bg-indigo-600 text-white shadow-sm' 
                   : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
               }`}
@@ -200,7 +207,7 @@ const TnpOverview = () => {
                   <tr 
                     key={student.roll_number} 
                     className="hover:bg-slate-50 cursor-pointer transition-colors"
-                    onClick={() => setSelectedStudent(student)}
+                    onClick={() => handleStudentClick(student)}
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-slate-900">{student.name}</div>
@@ -236,18 +243,27 @@ const TnpOverview = () => {
         </div>
       </div>
 
-      {/* Score Breakdown Modal */}
+      {/* Student Detail Modal */}
       <Modal 
         isOpen={!!selectedStudent} 
         onClose={() => setSelectedStudent(null)}
-        title="Readiness Score Breakdown"
+        title="Student Details"
+        className="max-w-4xl"
       >
         {selectedStudent && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="flex flex-col h-full max-h-[80vh]">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 shrink-0">
               <div>
-                <h4 className="font-semibold text-slate-900">{selectedStudent.name}</h4>
-                <p className="text-sm text-slate-500">{selectedStudent.roll_number}</p>
+                <h4 className="text-lg font-bold text-slate-900">{selectedStudent.name}</h4>
+                <div className="flex items-center gap-3 mt-1 text-sm text-slate-500">
+                  <span>{selectedStudent.roll_number}</span>
+                  {studentDetails && (
+                    <>
+                      <span>•</span>
+                      <span>{studentDetails.branch}</span>
+                    </>
+                  )}
+                </div>
               </div>
               <div className="text-right">
                 <div className="text-2xl font-bold text-indigo-600">{selectedStudent.readiness_score.toFixed(1)}</div>
@@ -255,51 +271,183 @@ const TnpOverview = () => {
               </div>
             </div>
 
-            <div className="bg-slate-50 p-4 rounded-lg space-y-4">
-              <div className="flex items-center gap-2 text-sm font-medium text-slate-700 mb-2">
-                <Info className="w-4 h-4 text-indigo-500" />
-                Score Composition (Max 100)
-              </div>
-              
-              <div className="space-y-3">
-                {/* CGPA Bar */}
-                <div>
-                  <div className="flex justify-between text-xs font-medium text-slate-600 mb-1">
-                    <span>Academic Performance (Max 30)</span>
-                    <span>{selectedStudent.score_breakdown.cgpa_score.toFixed(1)} pts</span>
-                  </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
-                    <div className="bg-indigo-500 h-2 rounded-full" style={{ width: `${(selectedStudent.score_breakdown.cgpa_score / 30) * 100}%` }}></div>
-                  </div>
-                </div>
-
-                {/* Tests Bar */}
-                <div>
-                  <div className="flex justify-between text-xs font-medium text-slate-600 mb-1">
-                    <span>Aptitude & Tests (Max 30)</span>
-                    <span>{selectedStudent.score_breakdown.test_score.toFixed(1)} pts</span>
-                  </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
-                    <div className="bg-violet-500 h-2 rounded-full" style={{ width: `${(selectedStudent.score_breakdown.test_score / 30) * 100}%` }}></div>
-                  </div>
-                </div>
-
-                {/* Skills Bar */}
-                <div>
-                  <div className="flex justify-between text-xs font-medium text-slate-600 mb-1">
-                    <span>Technical Skill Match (Max 40)</span>
-                    <span>{selectedStudent.score_breakdown.skill_score.toFixed(1)} pts</span>
-                  </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
-                    <div className="bg-emerald-500 h-2 rounded-full" style={{ width: `${(selectedStudent.score_breakdown.skill_score / 40) * 100}%` }}></div>
-                  </div>
-                </div>
-              </div>
+            {/* Tabs */}
+            <div className="flex border-b border-slate-200 mt-2 shrink-0 overflow-x-auto">
+              {['Readiness', 'Skills', 'Tests', 'Applications'].map(tab => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`py-3 px-4 text-sm font-medium border-b-2 whitespace-nowrap ${
+                    activeTab === tab 
+                      ? 'border-indigo-500 text-indigo-600' 
+                      : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
             </div>
 
-            <div className="text-sm text-slate-600">
-              <p className="mb-2"><strong>Skill Coverage:</strong> {selectedStudent.score_breakdown.skill_coverage_percentage.toFixed(1)}% of required canonical skills are met across available job drives.</p>
-              <p><strong>Verification:</strong> {selectedStudent.verified ? "Profile officially verified by T&P." : "Profile pending official verification (Caps score impact)."}</p>
+            {/* Tab Content */}
+            <div className="py-4 overflow-y-auto min-h-[300px]">
+              {/* Readiness Tab (Always available instantly from dashboard data) */}
+              {activeTab === 'Readiness' && (
+                <div className="space-y-6">
+                  <div className="bg-slate-50 p-4 rounded-lg space-y-4">
+                    <div className="flex items-center gap-2 text-sm font-medium text-slate-700 mb-2">
+                      <Info className="w-4 h-4 text-indigo-500" />
+                      Score Composition (Max 100)
+                    </div>
+                    
+                    <div className="space-y-4">
+                      {/* CGPA Bar */}
+                      <div>
+                        <div className="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                          <span>Academic Performance (Max 30)</span>
+                          <span>{selectedStudent.score_breakdown.cgpa_score.toFixed(1)} pts</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-2">
+                          <div className="bg-indigo-500 h-2 rounded-full" style={{ width: `${(selectedStudent.score_breakdown.cgpa_score / 30) * 100}%` }}></div>
+                        </div>
+                      </div>
+
+                      {/* Tests Bar */}
+                      <div>
+                        <div className="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                          <span>Aptitude & Tests (Max 30)</span>
+                          <span>{selectedStudent.score_breakdown.test_score.toFixed(1)} pts</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-2">
+                          <div className="bg-violet-500 h-2 rounded-full" style={{ width: `${(selectedStudent.score_breakdown.test_score / 30) * 100}%` }}></div>
+                        </div>
+                      </div>
+
+                      {/* Skills Bar */}
+                      <div>
+                        <div className="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                          <span>Technical Skill Match (Max 40)</span>
+                          <span>{selectedStudent.score_breakdown.skill_score.toFixed(1)} pts</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-2">
+                          <div className="bg-emerald-500 h-2 rounded-full" style={{ width: `${(selectedStudent.score_breakdown.skill_score / 40) * 100}%` }}></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="text-sm text-slate-600 space-y-2">
+                    <p><strong>CGPA:</strong> {selectedStudent.cgpa.toFixed(2)}</p>
+                    <p><strong>Skill Coverage:</strong> {selectedStudent.score_breakdown.skill_coverage_percentage.toFixed(1)}% of required canonical skills are met across available job drives.</p>
+                    <p><strong>Verification:</strong> {selectedStudent.verified ? "Profile officially verified by T&P." : "Profile pending official verification (Caps score impact)."}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Supplemental Details Tabs */}
+              {activeTab !== 'Readiness' && (
+                <>
+                  {detailsLoading && (
+                    <div className="flex flex-col items-center justify-center py-12 text-slate-500">
+                      <Loader2 className="w-8 h-8 animate-spin mb-4 text-indigo-500" />
+                      <p>Loading student details...</p>
+                    </div>
+                  )}
+
+                  {detailsError && !detailsLoading && (
+                    <div className="p-4 bg-rose-50 text-rose-700 rounded-lg text-sm">
+                      {detailsError}
+                    </div>
+                  )}
+
+                  {studentDetails && !detailsLoading && !detailsError && (
+                    <>
+                      {activeTab === 'Skills' && (
+                        <div>
+                          {studentDetails.canonical_skills && studentDetails.canonical_skills.length > 0 ? (
+                            <div className="flex flex-wrap gap-2">
+                              {studentDetails.canonical_skills.map((skill, idx) => (
+                                <span key={idx} className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-md text-sm border border-indigo-100">
+                                  {skill}
+                                </span>
+                              ))}
+                            </div>
+                          ) : (
+                            <div className="text-center py-8 text-slate-500 text-sm">
+                              No canonical skills found for this student.
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {activeTab === 'Tests' && (
+                        <div>
+                          {studentDetails.test_history && studentDetails.test_history.length > 0 ? (
+                            <table className="min-w-full divide-y divide-slate-200 border border-slate-200 rounded-lg overflow-hidden block sm:table">
+                              <thead className="bg-slate-50">
+                                <tr>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Category</th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Score</th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Date Taken</th>
+                                </tr>
+                              </thead>
+                              <tbody className="bg-white divide-y divide-slate-100">
+                                {studentDetails.test_history.map((test, idx) => (
+                                  <tr key={idx}>
+                                    <td className="px-4 py-3 text-sm font-medium text-slate-900">{test.category}</td>
+                                    <td className="px-4 py-3 text-sm text-slate-700">{test.score_percentage.toFixed(1)}%</td>
+                                    <td className="px-4 py-3 text-sm text-slate-500">
+                                      {new Date(test.taken_at).toLocaleDateString()}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          ) : (
+                            <div className="text-center py-8 text-slate-500 text-sm">
+                              No assessment history available.
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {activeTab === 'Applications' && (
+                        <div>
+                          {studentDetails.applications && studentDetails.applications.length > 0 ? (
+                            <table className="min-w-full divide-y divide-slate-200 border border-slate-200 rounded-lg overflow-hidden block sm:table">
+                              <thead className="bg-slate-50">
+                                <tr>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Company</th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Role</th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Applied On</th>
+                                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Status</th>
+                                </tr>
+                              </thead>
+                              <tbody className="bg-white divide-y divide-slate-100">
+                                {studentDetails.applications.map((app, idx) => (
+                                  <tr key={idx}>
+                                    <td className="px-4 py-3 text-sm font-medium text-slate-900">{app.company_name}</td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{app.role}</td>
+                                    <td className="px-4 py-3 text-sm text-slate-500">
+                                      {new Date(app.applied_at).toLocaleDateString()}
+                                    </td>
+                                    <td className="px-4 py-3 whitespace-nowrap">
+                                      {getStatusBadge(app.status)}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          ) : (
+                            <div className="text-center py-8 text-slate-500 text-sm">
+                              No applications found.
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
             </div>
           </div>
         )}
