@@ -2,6 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from sqlalchemy.orm import Session
 import csv
+import logging
 import io
 from sqlalchemy import func
 from .. import models, database
@@ -122,9 +123,10 @@ async def upload_tnp_data(
 
     except Exception as e:
         db.rollback()
+        logging.exception("Error processing TNP data upload")
         raise HTTPException(
             status_code=500,
-            detail=f"Error processing file: {str(e)}"
+            detail="Unable to process TNP data at this time."
         )
 
 
