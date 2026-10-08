@@ -38,6 +38,9 @@ def login(user_credentials: OAuth2PasswordRequestForm = Depends(), db: Session =
     # OAuth2PasswordRequestForm automatically looks for 'username' and 'password' from the Swagger UI
     # In our system, the 'username' field will accept the user's email
     
+    if len(user_credentials.username) > 254:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
+        
     if len(user_credentials.password.encode('utf-8')) > 72:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
         

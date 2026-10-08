@@ -1,10 +1,11 @@
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, field_validator, Field
 from typing import List, Optional
 from datetime import datetime
+import math
 
 # Input Schema for User Registration
 class UserCreate(BaseModel):
-    email: str
+    email: str = Field(..., max_length=254)
     password: str
 
     @field_validator('password')
@@ -46,6 +47,15 @@ class JobCreate(BaseModel):
     role: str
     jd_text: str
     cgpa_cutoff: float
+
+    @field_validator('cgpa_cutoff')
+    @classmethod
+    def validate_cgpa_cutoff(cls, v: float) -> float:
+        if math.isnan(v) or math.isinf(v):
+            raise ValueError("CGPA must be a finite number.")
+        if v < 0.0 or v > 10.0:
+            raise ValueError("CGPA must be between 0 and 10.")
+        return v
 
 class JobResponse(JobCreate):
     id: int
