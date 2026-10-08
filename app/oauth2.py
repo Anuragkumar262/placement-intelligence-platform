@@ -10,7 +10,9 @@ load_dotenv()
 # OAuth2 setup points to the login route we are about to create
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "GCET_CSD_SUPER_SECRET_KEY_2026")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+if not SECRET_KEY:
+    raise ValueError("JWT_SECRET_KEY environment variable is not set")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 120
 
