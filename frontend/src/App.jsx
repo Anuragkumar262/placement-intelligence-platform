@@ -9,8 +9,8 @@ import StudentDashboard from './pages/StudentDashboard';
 import TnpDashboard from './pages/TnpDashboard';
 import StudentHome from './pages/StudentHome';
 import StudentProfile from './pages/StudentProfile';
+import StudentJobs from './pages/StudentJobs';
 import {
-  StudentJobsPlaceholder,
   StudentTestsPlaceholder,
   TnpJobsPlaceholder,
   TnpReadinessPlaceholder
@@ -32,7 +32,7 @@ function App() {
               <Route path="/student" element={<StudentDashboard />}>
                 <Route index element={<StudentHome />} />
                 <Route path="profile" element={<StudentProfile />} />
-                <Route path="jobs" element={<StudentJobsPlaceholder />} />
+                <Route path="jobs" element={<StudentJobs />} />
                 <Route path="tests" element={<StudentTestsPlaceholder />} />
               </Route>
             </Route>
