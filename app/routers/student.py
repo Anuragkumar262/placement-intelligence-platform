@@ -142,8 +142,8 @@ async def parse_student_resume(
         raise http_exc
     except Exception as e:
         db.rollback()
-        logging.exception(f"Error processing resume for {roll_number}: {e}")
-        raise HTTPException(status_code=500, detail="Internal server error while processing resume.")
+        logging.exception("Error processing student resume")
+        raise HTTPException(status_code=500, detail="Unable to process resume at this time.")
     
 
 @router.get("/{roll_number}/recommended-jobs", status_code=status.HTTP_200_OK)
