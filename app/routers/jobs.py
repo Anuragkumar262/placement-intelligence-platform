@@ -252,4 +252,5 @@ def analyze_skill_gap(job_id: int, roll_number: str, db: Session = Depends(datab
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error analyzing skill gap: {str(e)}")
+        logging.exception("Error analyzing skill gap")
+        raise HTTPException(status_code=500, detail="Unable to analyze skill gap at this time.")
