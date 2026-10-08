@@ -8,12 +8,12 @@ import Register from './pages/Register';
 import StudentDashboard from './pages/StudentDashboard';
 import TnpDashboard from './pages/TnpDashboard';
 import TnpOverview from './pages/TnpOverview';
+import TnpJobs from './pages/TnpJobs';
 import StudentHome from './pages/StudentHome';
 import StudentProfile from './pages/StudentProfile';
 import StudentJobs from './pages/StudentJobs';
 import StudentTests from './pages/StudentTests';
 import {
-  TnpJobsPlaceholder,
   TnpReadinessPlaceholder
 } from './pages/Placeholders';
 
@@ -40,7 +40,7 @@ function App() {
             <Route element={<ProtectedRoute allowedRoles={['tnp', 'admin']} />}>
               <Route path="/tnp" element={<TnpDashboard />}>
                 <Route index element={<TnpOverview />} />
-                <Route path="jobs" element={<TnpJobsPlaceholder />} />
+                <Route path="jobs" element={<TnpJobs />} />
                 <Route path="readiness" element={<TnpReadinessPlaceholder />} />
               </Route>
             </Route>

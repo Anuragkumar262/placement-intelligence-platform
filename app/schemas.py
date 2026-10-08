@@ -63,6 +63,9 @@ class JobCreate(BaseModel):
     role: str
     jd_text: str
     cgpa_cutoff: float
+    application_open_at: Optional[datetime] = None
+    application_deadline: Optional[datetime] = None
+    is_active: bool = True
 
     @field_validator('cgpa_cutoff')
     @classmethod
@@ -75,7 +78,6 @@ class JobCreate(BaseModel):
 
 class JobResponse(JobCreate):
     id: int
-    is_active: bool
     created_at: datetime
 
     class Config:
