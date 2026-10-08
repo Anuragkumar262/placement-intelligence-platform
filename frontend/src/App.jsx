@@ -9,6 +9,7 @@ import StudentDashboard from './pages/StudentDashboard';
 import TnpDashboard from './pages/TnpDashboard';
 import TnpOverview from './pages/TnpOverview';
 import TnpJobs from './pages/TnpJobs';
+import TnpCsvUpload from './pages/TnpCsvUpload';
 import StudentHome from './pages/StudentHome';
 import StudentProfile from './pages/StudentProfile';
 import StudentJobs from './pages/StudentJobs';
@@ -41,6 +42,7 @@ function App() {
               <Route path="/tnp" element={<TnpDashboard />}>
                 <Route index element={<TnpOverview />} />
                 <Route path="jobs" element={<TnpJobs />} />
+                <Route path="upload" element={<TnpCsvUpload />} />
                 <Route path="readiness" element={<TnpReadinessPlaceholder />} />
               </Route>
             </Route>

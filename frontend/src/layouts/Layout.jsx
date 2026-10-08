@@ -15,6 +15,7 @@ const navItems = {
     { name: 'Dashboard', path: '/tnp', icon: LayoutDashboard },
     { name: 'Manage Jobs', path: '/tnp/jobs', icon: Briefcase },
     { name: 'Readiness Analytics', path: '/tnp/readiness', icon: BarChart3 },
+    { name: 'Upload Data', path: '/tnp/upload', icon: FileText },
   ]
 };
 
