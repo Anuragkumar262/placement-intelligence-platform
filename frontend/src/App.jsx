@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import StudentDashboard from './pages/StudentDashboard';
 import TnpDashboard from './pages/TnpDashboard';
+import TnpOverview from './pages/TnpOverview';
 import StudentHome from './pages/StudentHome';
 import StudentProfile from './pages/StudentProfile';
 import StudentJobs from './pages/StudentJobs';
@@ -15,7 +16,6 @@ import {
   TnpJobsPlaceholder,
   TnpReadinessPlaceholder
 } from './pages/Placeholders';
-import { PageHeader } from './components/ui/PageHeader';
 
 function App() {
   return (
@@ -39,7 +39,7 @@ function App() {
 
             <Route element={<ProtectedRoute allowedRoles={['tnp', 'admin']} />}>
               <Route path="/tnp" element={<TnpDashboard />}>
-                <Route index element={<PageHeader title="T&P Dashboard" description="Welcome back. Navigate using the menu." />} />
+                <Route index element={<TnpOverview />} />
                 <Route path="jobs" element={<TnpJobsPlaceholder />} />
                 <Route path="readiness" element={<TnpReadinessPlaceholder />} />
               </Route>
