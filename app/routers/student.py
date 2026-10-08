@@ -18,15 +18,13 @@ router = APIRouter(prefix="/student", tags=["Student Features"])
 
 @router.post("/parse-resume", status_code=status.HTTP_200_OK)
 async def parse_student_resume(
-    user_id: int = Form(...),
     roll_number: str = Form(...),
     file: UploadFile = File(...),
-    db: Session = Depends(database.get_db)
-,
+    db: Session = Depends(database.get_db),
     current_user: models.User = Depends(get_current_student)
 ):
-    if current_user.roll_number != roll_number:
-        raise HTTPException(status_code=403, detail="Not authorized to access another student\'s data")
+    if current_user.roll_number is not None and current_user.roll_number != roll_number:
+        raise HTTPException(status_code=403, detail="Not authorized to access another student's data")
 
     if not file.filename.endswith('.pdf'):
         raise HTTPException(status_code=400, detail="Only PDF resumes are allowed")
@@ -108,7 +106,7 @@ async def parse_student_resume(
             profile.is_verified = is_verified
         else:
             profile = models.StudentProfile(
-                user_id=user_id,
+                user_id=current_user.id,
                 roll_number=roll_number,
                 resume_text=resume_text,
                 skills=skills_list,
