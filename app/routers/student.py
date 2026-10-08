@@ -1,12 +1,12 @@
 import os
 import json
-import fitz  
+import fitz
 import logging # NEW
 from fastapi import APIRouter, HTTPException, status, UploadFile, File, Form, Depends
 from sqlalchemy.orm import Session
 from groq import Groq
 from dotenv import load_dotenv
-from .. import models, database
+from .. import models, database, schemas
 from ..oauth2 import get_current_student
 from ..services.skill_normalizer import normalize_skills # NEW
 from ..services.skill_db_manager import map_student_skills, perform_skill_gap_analysis # NEW
@@ -15,6 +15,28 @@ load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 router = APIRouter(prefix="/student", tags=["Student Features"])
+
+@router.get("/profile", response_model=schemas.StudentProfileDetailResponse)
+def get_student_profile(db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
+    if not current_user.roll_number:
+        raise HTTPException(status_code=404, detail="Student profile not found.")
+
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == current_user.roll_number).first()
+    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == current_user.roll_number).first()
+
+    if not profile or not tnp_record:
+        raise HTTPException(status_code=404, detail="Student profile not found.")
+
+    return schemas.StudentProfileDetailResponse(
+        id=profile.id,
+        roll_number=profile.roll_number,
+        official_name=tnp_record.official_name,
+        official_cgpa=tnp_record.official_cgpa,
+        branch=tnp_record.branch,
+        resume_text=profile.resume_text,
+        skills=profile.skills,
+        is_verified=profile.is_verified
+    )
 
 @router.post("/parse-resume", status_code=status.HTTP_200_OK)
 async def parse_student_resume(
@@ -28,7 +50,7 @@ async def parse_student_resume(
 
     if not file.filename.endswith('.pdf'):
         raise HTTPException(status_code=400, detail="Only PDF resumes are allowed")
-    
+
     try:
         # 1. Read PDF with 5MB limit
         MAX_SIZE = 5 * 1024 * 1024
@@ -41,7 +63,7 @@ async def parse_student_resume(
         for page_num in range(len(pdf_document)):
             page = pdf_document.load_page(page_num)
             resume_text += page.get_text()
-            
+
         if not resume_text.strip():
             raise HTTPException(status_code=400, detail="The PDF contains no readable text.")
 
@@ -51,30 +73,30 @@ async def parse_student_resume(
         prompt = f"""
         Extract the following information from the resume text below.
         Return ONLY a valid JSON object. Do not include markdown formatting or explanations.
-        
+
         Required JSON structure:
         {{
             "skills": ["List", "of", "skills"],
             "projects": ["List", "of", "projects"],
             "cgpa": 0.0
         }}
-        
+
         Resume Text:
         {ai_resume_text}
         """
-        
+
         # 3. Dynamic Model Selection (This defines selected_model)
         active_models = client.models.list().data
-        
+
         selected_model = None
         for m in active_models:
             if "whisper" not in m.id.lower() and "canopylabs" not in m.id.lower() and "guard" not in m.id.lower():
                 selected_model = m.id
                 break
-                
+
         if not selected_model:
             raise HTTPException(status_code=500, detail="No active text models found on this Groq account.")
-                
+
         # 4. Call the API (using JSON mode to stop hallucinations)
         chat_completion = client.chat.completions.create(
             messages=[{"role": "user", "content": prompt}],
@@ -82,9 +104,9 @@ async def parse_student_resume(
             temperature=0,
             response_format={"type": "json_object"}
         )
-        
+
         response_text = chat_completion.choices[0].message.content
-        
+
         # 5. Parse JSON directly
         try:
             ai_data = json.loads(response_text.strip())
@@ -102,10 +124,10 @@ async def parse_student_resume(
 
         # Keep skills as a Python list so it matches PostgreSQL varchar[] array
         skills_list = ai_data.get("skills", [])
-        
+
         # Save or update the Student Profile
         profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == roll_number).first()
-        
+
         if profile:
             profile.resume_text = resume_text
             profile.skills = skills_list
@@ -119,20 +141,20 @@ async def parse_student_resume(
                 is_verified=is_verified
             )
             db.add(profile)
-        
+
         db.flush()
 
         # --- NEW PHASE 2: DETERMINISTIC SKILL NORMALIZATION ---
         if is_verified:
             recognized, unrecognized = normalize_skills(skills_list)
-            
+
             if unrecognized:
                 logging.warning(f"Unrecognized skills for {roll_number} requiring manual review: {unrecognized}")
-            
+
             if recognized:
                 map_student_skills(db, roll_number, recognized)
         # ------------------------------------------------------
-        
+
         db.commit()
 
         return {
@@ -141,14 +163,14 @@ async def parse_student_resume(
             "message": "Profile auto-verified successfully!" if is_verified else "Profile saved. CGPA mismatch requires manual T&P verification.",
             "extracted_data": ai_data
         }
-            
+
     except HTTPException as http_exc:
         raise http_exc
     except Exception as e:
         db.rollback()
         logging.exception("Error processing student resume")
         raise HTTPException(status_code=500, detail="Unable to process resume at this time.")
-    
+
 
 @router.get("/{roll_number}/recommended-jobs", status_code=status.HTTP_200_OK)
 async def get_recommended_jobs(

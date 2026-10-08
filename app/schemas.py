@@ -41,6 +41,22 @@ class StudentProfileResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+class StudentProfileDetailResponse(BaseModel):
+    id: int
+    roll_number: str
+    official_name: str
+    official_cgpa: float
+    branch: str
+    resume_text: Optional[str] = None
+    skills: List[str]
+    is_verified: bool
+
+class AuthMeResponse(BaseModel):
+    user_id: int
+    email: str
+    role: str
+    roll_number: Optional[str] = None
     
 class JobCreate(BaseModel):
     company_name: str

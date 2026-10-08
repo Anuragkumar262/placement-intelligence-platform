@@ -18,6 +18,17 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 router = APIRouter(prefix="/jobs", tags=["Job Drives & Applications"])
 
+@router.get("/{job_id}", response_model=schemas.JobResponse)
+def get_job(job_id: int, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_user)):
+    job = db.query(models.JobDrive).filter(models.JobDrive.id == job_id).first()
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found.")
+
+    if current_user.role == "student" and not job.is_active:
+        raise HTTPException(status_code=404, detail="Job not found.")
+
+    return job
+
 @router.post("/create", response_model=schemas.JobResponse, status_code=status.HTTP_201_CREATED)
 def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_tnp_admin)):
     # In a real app, you'd verify the user is a T&P admin here via JWT

@@ -5,8 +5,9 @@ import csv
 import logging
 import io
 from sqlalchemy import func
-from .. import models, database
+from .. import models, database, schemas
 from ..oauth2 import get_current_tnp_admin
+from typing import List
 
 
 def calculate_readiness_score(
@@ -75,6 +76,11 @@ router = APIRouter(
     tags=["T&P Admin"]
 )
 
+@router.get("/jobs", response_model=List[schemas.JobResponse])
+def get_tnp_jobs(db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_tnp_admin)):
+    jobs = db.query(models.JobDrive).order_by(models.JobDrive.created_at.desc()).all()
+    return jobs
+
 
 @router.post("/upload-csv", status_code=status.HTTP_201_CREATED)
 async def upload_tnp_data(
@@ -107,7 +113,7 @@ async def upload_tnp_data(
         required_columns = ["roll_number", "official_name", "official_cgpa", "branch"]
         if csv_reader.fieldnames is None:
             raise HTTPException(status_code=400, detail="CSV file is empty or missing headers")
-            
+
         for col in required_columns:
             if col not in csv_reader.fieldnames:
                 raise HTTPException(status_code=400, detail=f"Missing required column: {col}")
