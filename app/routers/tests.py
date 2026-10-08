@@ -2,7 +2,7 @@ import os
 import json
 import random
 import logging
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 from groq import Groq
 from dotenv import load_dotenv
@@ -17,7 +17,7 @@ router = APIRouter(prefix="/tests", tags=["Mock Tests"])
 from datetime import datetime, timedelta, timezone
 
 @router.get("/generate/{category}", response_model=schemas.TestSessionResponse, status_code=status.HTTP_200_OK)
-def generate_ai_test(category: str, limit: int = 5, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
+def generate_ai_test(category: str, limit: int = Query(5, ge=1, le=20), db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
     """Fetches questions from DB. If empty, AI generates company-specific questions on the fly."""
     
     # 0. Check for an existing active session
