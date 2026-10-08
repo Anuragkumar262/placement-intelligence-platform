@@ -136,6 +136,7 @@ class ApplicationStatus(str, Enum):
     SHORTLISTED = "Shortlisted"
     INTERVIEW = "Interview"
     SELECTED = "Selected"
+    PLACED = "Placed"
     REJECTED = "Rejected"
     WITHDRAWN = "Withdrawn"
 

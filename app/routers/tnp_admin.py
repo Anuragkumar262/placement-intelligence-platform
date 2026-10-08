@@ -381,7 +381,8 @@ def update_application_status(
         "Applied": ["Shortlisted", "Rejected", "Withdrawn"],
         "Shortlisted": ["Interview", "Rejected", "Withdrawn"],
         "Interview": ["Selected", "Rejected", "Withdrawn"],
-        "Selected": ["Rejected"],
+        "Selected": ["Placed", "Rejected"],
+        "Placed": ["Rejected"],
         "Rejected": [],
         "Withdrawn": []
     }
