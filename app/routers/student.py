@@ -30,8 +30,12 @@ async def parse_student_resume(
         raise HTTPException(status_code=400, detail="Only PDF resumes are allowed")
     
     try:
-        # 1. Read PDF
-        contents = await file.read()
+        # 1. Read PDF with 5MB limit
+        MAX_SIZE = 5 * 1024 * 1024
+        contents = await file.read(MAX_SIZE + 1)
+        if len(contents) > MAX_SIZE:
+            raise HTTPException(status_code=413, detail="Resume file is too large. Maximum allowed size is 5 MB.")
+
         resume_text = ""
         pdf_document = fitz.open(stream=contents, filetype="pdf")
         for page_num in range(len(pdf_document)):
@@ -40,6 +44,8 @@ async def parse_student_resume(
             
         if not resume_text.strip():
             raise HTTPException(status_code=400, detail="The PDF contains no readable text.")
+
+        ai_resume_text = resume_text[:15000]
 
         # 2. AI Prompt
         prompt = f"""
@@ -54,7 +60,7 @@ async def parse_student_resume(
         }}
         
         Resume Text:
-        {resume_text}
+        {ai_resume_text}
         """
         
         # 3. Dynamic Model Selection (This defines selected_model)
