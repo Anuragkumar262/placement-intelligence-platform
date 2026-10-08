@@ -8,8 +8,8 @@ import Register from './pages/Register';
 import StudentDashboard from './pages/StudentDashboard';
 import TnpDashboard from './pages/TnpDashboard';
 import StudentHome from './pages/StudentHome';
+import StudentProfile from './pages/StudentProfile';
 import {
-  ProfilePlaceholder,
   StudentJobsPlaceholder,
   StudentTestsPlaceholder,
   TnpJobsPlaceholder,
@@ -31,7 +31,7 @@ function App() {
             <Route element={<ProtectedRoute allowedRoles={['student']} />}>
               <Route path="/student" element={<StudentDashboard />}>
                 <Route index element={<StudentHome />} />
-                <Route path="profile" element={<ProfilePlaceholder />} />
+                <Route path="profile" element={<StudentProfile />} />
                 <Route path="jobs" element={<StudentJobsPlaceholder />} />
                 <Route path="tests" element={<StudentTestsPlaceholder />} />
               </Route>
