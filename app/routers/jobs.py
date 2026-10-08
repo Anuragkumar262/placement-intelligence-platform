@@ -28,24 +28,24 @@ def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_
 
     # Secondary Pipeline: Extract, normalize, and map JD skills into canonical requirements
     if new_job.jd_text and new_job.jd_text.strip():
-        # Dynamic Model Selection using project pattern
-        active_models = client.models.list().data
-        selected_model = None
-        for m in active_models:
-            if "whisper" not in m.id.lower() and "canopylabs" not in m.id.lower() and "guard" not in m.id.lower():
-                selected_model = m.id
-                break
+        prompt = f"""
+        Extract all technical skills required from the job description below.
+        Return ONLY a valid JSON object with a single key 'skills' containing a list of strings.
 
-        if selected_model:
-            prompt = f"""
-            Extract all technical skills required from the job description below.
-            Return ONLY a valid JSON object with a single key 'skills' containing a list of strings.
-            
-            Job Description:
-            {new_job.jd_text}
-            """
+        Job Description:
+        {new_job.jd_text}
+        """
 
-            try:
+        try:
+            # Dynamic Model Selection using project pattern
+            active_models = client.models.list().data
+            selected_model = None
+            for m in active_models:
+                if "whisper" not in m.id.lower() and "canopylabs" not in m.id.lower() and "guard" not in m.id.lower():
+                    selected_model = m.id
+                    break
+
+            if selected_model:
                 chat_completion = client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
                     model=selected_model,
@@ -56,25 +56,26 @@ def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_
                 response_text = chat_completion.choices[0].message.content
                 ai_data = json.loads(response_text.strip())
                 extracted_skills = ai_data.get("skills", [])
-            except Exception as e:
-                db.rollback()
-                logging.exception(f"Failed to extract skills for Job ID {new_job.id}: {e}")
-                raise HTTPException(status_code=500, detail="Internal server error during job creation.")
+            else:
+                logging.warning(f"No active text model found on Groq account for Job ID {new_job.id} skill extraction.")
+                extracted_skills = []
+        except Exception:
+            db.rollback()
+            logging.exception("Failed to extract skills during job creation")
+            raise HTTPException(status_code=500, detail="Internal server error during job creation.")
 
-            try:
-                recognized, unrecognized = normalize_skills(extracted_skills)
-                if unrecognized:
-                    logging.warning(f"Unrecognized skills for Job ID {new_job.id} ({new_job.role}): {unrecognized}")
+        try:
+            recognized, unrecognized = normalize_skills(extracted_skills)
+            if unrecognized:
+                logging.warning(f"Unrecognized skills for Job ID {new_job.id} ({new_job.role}): {unrecognized}")
 
-                if recognized:
-                    map_job_requirements(db, new_job.id, recognized)
-            except Exception as e:
-                db.rollback()
-                logging.exception(f"Failed to map skills for Job ID {new_job.id}: {e}")
-                raise HTTPException(status_code=500, detail="Internal server error during skill mapping.")
-        else:
-            logging.warning(f"No active text model found on Groq account for Job ID {new_job.id} skill extraction.")
-            
+            if recognized:
+                map_job_requirements(db, new_job.id, recognized)
+        except Exception:
+            db.rollback()
+            logging.exception("Failed to map skills during job creation")
+            raise HTTPException(status_code=500, detail="Internal server error during skill mapping.")
+
     db.commit()
     db.refresh(new_job)
     return new_job
@@ -84,11 +85,11 @@ def get_active_jobs_with_eligibility(roll_number: str, db: Session = Depends(dat
     if current_user.roll_number != roll_number:
         raise HTTPException(status_code=403, detail="Not authorized to access another student's data")
     active_jobs = db.query(models.JobDrive).filter(models.JobDrive.is_active == True).all()
-    
+
     # Fetch student data for eligibility calculation
     tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == roll_number).first()
     profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == roll_number).first()
-    
+
     if not tnp_record:
         raise HTTPException(status_code=404, detail="Student not found in official T&P records.")
 
@@ -100,20 +101,20 @@ def get_active_jobs_with_eligibility(roll_number: str, db: Session = Depends(dat
         # Determine Eligibility
         eligible = True
         reason = "Eligible to apply."
-        
+
         if not is_verified:
             eligible = False
             reason = "Ineligible: Resume profile not verified by T&P."
         elif student_cgpa < job.cgpa_cutoff:
             eligible = False
             reason = f"Ineligible: Minimum CGPA of {job.cgpa_cutoff} required. Your CGPA is {student_cgpa}."
-            
+
         # Check if already applied
         already_applied = db.query(models.Application).filter(
             models.Application.student_roll_number == roll_number,
             models.Application.job_id == job.id
         ).first()
-        
+
         if already_applied:
             eligible = False
             reason = f"Already applied. Current status: {already_applied.status}"
@@ -126,42 +127,42 @@ def get_active_jobs_with_eligibility(roll_number: str, db: Session = Depends(dat
             "is_eligible": eligible,
             "eligibility_message": reason
         })
-        
+
     return {"roll_number": roll_number, "available_drives": job_list}
 
 @router.post("/apply", status_code=status.HTTP_201_CREATED)
 def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
     student_roll_number = current_user.roll_number
-    
+
     # 1. Fetch Job and Student Data
     job = db.query(models.JobDrive).filter(models.JobDrive.id == application.job_id).first()
     if not job or not job.is_active:
         raise HTTPException(status_code=404, detail="Job drive not found or inactive.")
-        
+
     tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == student_roll_number).first()
     profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == student_roll_number).first()
-    
+
     # 2. Strict Application Firewall (The Backend Rules)
     if not profile or not profile.is_verified:
         raise HTTPException(status_code=403, detail="Application blocked: You must upload and verify your resume first.")
-        
+
     if tnp_record.official_cgpa < job.cgpa_cutoff:
         raise HTTPException(status_code=403, detail=f"Application blocked: Your CGPA ({tnp_record.official_cgpa}) does not meet the {job.cgpa_cutoff} cutoff.")
-        
+
     existing_app = db.query(models.Application).filter(
         models.Application.student_roll_number == student_roll_number,
         models.Application.job_id == application.job_id
     ).first()
     if existing_app:
         raise HTTPException(status_code=400, detail="You have already applied for this role.")
-        
+
     # 3. Save the Application
     new_app = models.Application(
         student_roll_number=student_roll_number,
         job_id=application.job_id
     )
     db.add(new_app)
-    
+
     try:
         db.commit()
     except IntegrityError:
@@ -170,7 +171,7 @@ def apply_to_job(application: schemas.ApplicationRequest, db: Session = Depends(
             status_code=400,
             detail="Already applied to this job"
         )
-    
+
     return {"status": "success", "message": f"Successfully applied to {job.company_name} for the {job.role} role."}
 
 @router.get("/{job_id}/analyze-gap/{roll_number}", status_code=status.HTTP_200_OK)
