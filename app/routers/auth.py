@@ -37,6 +37,10 @@ def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_d
 def login(user_credentials: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(database.get_db)):
     # OAuth2PasswordRequestForm automatically looks for 'username' and 'password' from the Swagger UI
     # In our system, the 'username' field will accept the user's email
+    
+    if len(user_credentials.password.encode('utf-8')) > 72:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
+        
     user = db.query(models.User).filter(models.User.email == user_credentials.username).first()
     
     if not user or not utils.verify_password(user_credentials.password, user.password_hash):

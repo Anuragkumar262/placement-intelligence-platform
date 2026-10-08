@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from typing import List, Optional
 from datetime import datetime
 
@@ -6,6 +6,13 @@ from datetime import datetime
 class UserCreate(BaseModel):
     email: str
     password: str
+
+    @field_validator('password')
+    @classmethod
+    def validate_password_byte_length(cls, v: str) -> str:
+        if len(v.encode('utf-8')) > 72:
+            raise ValueError("Password must be 72 bytes or fewer.")
+        return v
 
 # Output Schema (Ensures we never accidentally send the password hash back)
 class UserResponse(BaseModel):
@@ -85,3 +92,13 @@ class TestSessionResponse(BaseModel):
 class TestSubmission(BaseModel):
     session_id: PyUUID
     answers: dict[int, str]
+
+    @field_validator('answers')
+    @classmethod
+    def validate_answers_size(cls, v: dict[int, str]) -> dict[int, str]:
+        if len(v) > 20:
+            raise ValueError("Too many answers submitted. Maximum is 20.")
+        for ans in v.values():
+            if len(ans) > 5:
+                raise ValueError("Answer string is too long.")
+        return v

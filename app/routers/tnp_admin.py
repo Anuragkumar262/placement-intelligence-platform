@@ -90,37 +90,94 @@ async def upload_tnp_data(
             detail="Only CSV files are allowed"
         )
 
+    # 2. Read and decode the file from memory with 2MB limit
+    MAX_CSV_SIZE = 2 * 1024 * 1024
+    contents = await file.read(MAX_CSV_SIZE + 1)
+    if len(contents) > MAX_CSV_SIZE:
+        raise HTTPException(
+            status_code=413,
+            detail="TNP CSV file is too large. Maximum allowed size is 2 MB."
+        )
+
     try:
-        # 2. Read and decode the file from memory
-        contents = await file.read()
         decoded_content = contents.decode('utf-8')
         csv_reader = csv.DictReader(io.StringIO(decoded_content))
 
-        records_added = 0
+        # 3. Validate headers
+        required_columns = ["roll_number", "official_name", "official_cgpa", "branch"]
+        if csv_reader.fieldnames is None:
+            raise HTTPException(status_code=400, detail="CSV file is empty or missing headers")
+            
+        for col in required_columns:
+            if col not in csv_reader.fieldnames:
+                raise HTTPException(status_code=400, detail=f"Missing required column: {col}")
 
-        # 3. Iterate through rows and insert into database
+        # 4. Parse rows and validate
+        MAX_CSV_ROWS = 10000
+        parsed_rows = []
+        uploaded_rolls = set()
+
         for row in csv_reader:
-            # Check for existing roll numbers to avoid crash on duplicates
-            existing = db.query(models.TnPMasterData).filter(
-                models.TnPMasterData.roll_number == row['roll_number']
-            ).first()
+            if len(parsed_rows) >= MAX_CSV_ROWS:
+                raise HTTPException(status_code=413, detail="Too many rows in TNP CSV. Maximum allowed is 10000.")
 
-            if not existing:
-                new_record = models.TnPMasterData(
-                    roll_number=row['roll_number'],
-                    official_name=row['official_name'],
-                    official_cgpa=float(row['official_cgpa']),
-                    branch=row['branch']
-                )
-                db.add(new_record)
-                records_added += 1
+            roll_number = str(row['roll_number']).strip()
+            official_name = str(row['official_name']).strip()
+            branch = str(row['branch']).strip()
+            cgpa_str = str(row['official_cgpa']).strip()
 
-        db.commit()
+            if len(roll_number) > 100:
+                raise HTTPException(status_code=400, detail="Field 'roll_number' exceeds maximum length of 100 characters")
+            if len(official_name) > 150:
+                raise HTTPException(status_code=400, detail="Field 'official_name' exceeds maximum length of 150 characters")
+            if len(branch) > 100:
+                raise HTTPException(status_code=400, detail="Field 'branch' exceeds maximum length of 100 characters")
+
+            try:
+                official_cgpa = float(cgpa_str)
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Invalid CGPA: must be a numeric value")
+
+            if not (0.0 <= official_cgpa <= 10.0):
+                raise HTTPException(status_code=400, detail="Invalid CGPA: must be between 0 and 10")
+
+            parsed_rows.append({
+                "roll_number": roll_number,
+                "official_name": official_name,
+                "official_cgpa": official_cgpa,
+                "branch": branch
+            })
+            uploaded_rolls.add(roll_number)
+
+        records_added = 0
+        if parsed_rows:
+            # 5. Bulk query existing records
+            existing_records = db.query(models.TnPMasterData.roll_number).filter(
+                models.TnPMasterData.roll_number.in_(uploaded_rolls)
+            ).all()
+            existing_rolls = {r[0] for r in existing_records}
+
+            # 6. Bulk insert new records
+            for row in parsed_rows:
+                if row["roll_number"] not in existing_rolls:
+                    new_record = models.TnPMasterData(
+                        roll_number=row['roll_number'],
+                        official_name=row['official_name'],
+                        official_cgpa=row['official_cgpa'],
+                        branch=row['branch']
+                    )
+                    db.add(new_record)
+                    records_added += 1
+
+            db.commit()
 
         return {
             "message": f"Successfully processed CSV. Added {records_added} new student records."
         }
 
+    except HTTPException:
+        db.rollback()
+        raise
     except Exception as e:
         db.rollback()
         logging.exception("Error processing TNP data upload")
