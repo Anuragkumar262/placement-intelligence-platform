@@ -178,7 +178,12 @@ const StudentTests = () => {
 
     return (
       <div className="space-y-6 mt-12">
-        <h3 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">Assessment History</h3>
+        <div className="flex items-center gap-3 border-b border-slate-200 pb-2">
+          <h3 className="text-lg font-bold text-slate-900">Assessment History</h3>
+          {Number.isFinite(historyData?.total_attempts) && historyData.total_attempts >= 0 && (
+            <Badge variant="secondary">{historyData.total_attempts} Total Attempts</Badge>
+          )}
+        </div>
         
         {/* Best Scores Summary */}
         <div className="flex flex-wrap gap-3">
