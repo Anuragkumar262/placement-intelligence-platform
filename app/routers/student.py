@@ -46,8 +46,12 @@ async def parse_student_resume(
     db: Session = Depends(database.get_db),
     current_user: models.User = Depends(get_current_student)
 ):
-    if current_user.roll_number is not None and current_user.roll_number != roll_number:
-        raise HTTPException(status_code=403, detail="Not authorized to access another student's data")
+    if not current_user.roll_number or current_user.roll_number != roll_number:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not authorized to access another student's data")
+
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.user_id == current_user.id).first()
+    if not profile or profile.roll_number != roll_number:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Student profile not linked or roll number mismatch.")
 
     if not file.filename.endswith('.pdf'):
         raise HTTPException(status_code=400, detail="Only PDF resumes are allowed")
@@ -126,22 +130,10 @@ async def parse_student_resume(
         # Keep skills as a Python list so it matches PostgreSQL varchar[] array
         skills_list = ai_data.get("skills", [])
 
-        # Save or update the Student Profile
-        profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == roll_number).first()
-
-        if profile:
-            profile.resume_text = resume_text
-            profile.skills = skills_list
-            profile.is_verified = is_verified
-        else:
-            profile = models.StudentProfile(
-                user_id=current_user.id,
-                roll_number=roll_number,
-                resume_text=resume_text,
-                skills=skills_list,
-                is_verified=is_verified
-            )
-            db.add(profile)
+        # Update the existing verified Student Profile
+        profile.resume_text = resume_text
+        profile.skills = skills_list
+        profile.is_verified = is_verified
 
         db.flush()
 

@@ -199,6 +199,35 @@ class StudentDetailResponse(BaseModel):
     branch: str
     cgpa: float
     is_verified: bool
+    is_linked: bool = False
     canonical_skills: List[str]
     test_history: List[StudentDetailTestHistory]
     applications: List[StudentDetailApplication]
+
+    class Config:
+        from_attributes = True
+
+class StudentLinkRequest(BaseModel):
+    email: str = Field(..., max_length=254)
+
+    @field_validator('email')
+    @classmethod
+    def validate_email(cls, v: str) -> str:
+        clean = v.strip()
+        if not clean:
+            raise ValueError("Email cannot be empty.")
+        if len(clean) > 254:
+            raise ValueError("Email exceeds maximum length of 254 characters.")
+        return clean
+
+class StudentLinkResponse(BaseModel):
+    message: str
+    roll_number: str
+    user_id: int
+    email: str
+
+class StudentLinkPreviewResponse(BaseModel):
+    roll_number: str
+    official_name: Optional[str] = None
+    user_id: int
+    email: str

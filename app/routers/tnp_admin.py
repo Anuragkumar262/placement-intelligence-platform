@@ -1,6 +1,7 @@
 
-from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
+from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File, Query
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 import csv
 import logging
 import io
@@ -202,14 +203,31 @@ def get_placement_readiness(
     # Fetch all official students
     all_students = db.query(models.TnPMasterData).all()
 
+    # Pre-fetch profiles and valid student user accounts to avoid N+1 queries in the loop
+    all_profiles = db.query(models.StudentProfile).all()
+    profile_by_roll = {p.roll_number: p for p in all_profiles if getattr(p, "roll_number", None)} if all_profiles else {}
+
+    student_users = db.query(models.User).filter(models.User.role == "student").all()
+    valid_student_ids = {u.id for u in student_users} if student_users else set()
+
     placement_ready = []
     at_risk_technical = []
     attention_required = []
 
     for student in all_students:
-        profile = db.query(models.StudentProfile).filter(
-            models.StudentProfile.roll_number == student.roll_number
-        ).first()
+        profile = profile_by_roll.get(student.roll_number)
+        if profile is None and not all_profiles:
+            profile = db.query(models.StudentProfile).filter(
+                models.StudentProfile.roll_number == student.roll_number
+            ).first()
+
+        is_linked = False
+        if profile and profile.user_id:
+            if valid_student_ids:
+                is_linked = profile.user_id in valid_student_ids
+            else:
+                user = getattr(profile, "user", None) or db.query(models.User).filter(models.User.id == profile.user_id).first()
+                is_linked = bool(user and getattr(user, "role", None) == "student")
 
         # Fetch student's canonical skills
         student_skill_ids = db.query(
@@ -292,6 +310,7 @@ def get_placement_readiness(
             "name": student.official_name,
             "cgpa": student.official_cgpa,
             "verified": verified,
+            "is_linked": is_linked,
             "avg_test_score": round(avg_score, 2),
             "skills": profile.skills if profile else [],
             "readiness_score": readiness["readiness_score"],
@@ -417,6 +436,13 @@ def get_tnp_student_detail(
     profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == roll_number).first()
     is_verified = profile.is_verified if profile else False
 
+    is_linked = False
+    if profile and profile.user_id:
+        user = getattr(profile, "user", None)
+        if user is None:
+            user = db.query(models.User).filter(models.User.id == profile.user_id).first()
+        is_linked = bool(user and getattr(user, "role", None) == "student")
+
     # Canonical Skills
     canonical_skills = []
     skill_rows = db.query(models.CanonicalSkill.name).join(
@@ -459,7 +485,119 @@ def get_tnp_student_detail(
         "branch": tnp_record.branch,
         "cgpa": tnp_record.official_cgpa,
         "is_verified": is_verified,
+        "is_linked": is_linked,
         "canonical_skills": canonical_skills,
         "test_history": test_history,
         "applications": applications
     }
+
+@router.post("/students/{roll_number}/link-user", response_model=schemas.StudentLinkResponse, status_code=status.HTTP_200_OK)
+def link_student_user(
+    roll_number: str,
+    link_data: schemas.StudentLinkRequest,
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_tnp_admin)
+):
+    target_email = link_data.email.strip()
+    clean_roll = roll_number.strip()
+
+    # 1. Master data check
+    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == clean_roll).first()
+    if not tnp_record:
+        logging.warning("TNP admin %s attempted to link unknown roll number: %s", getattr(current_user, "id", None), clean_roll)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Roll number not found in official T&P records.")
+
+    # 2. Check if roll number is already claimed
+    existing_profile_for_roll = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == clean_roll).first()
+    if existing_profile_for_roll:
+        logging.warning("TNP admin %s attempted to link already claimed roll number: %s", getattr(current_user, "id", None), clean_roll)
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This roll number is already linked to a student account.")
+
+    # 3. Target user existence check
+    target_user = db.query(models.User).filter(models.User.email == target_email).first()
+    if not target_user:
+        logging.warning("TNP admin %s attempted to link nonexistent user email: %s", getattr(current_user, "id", None), target_email)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Registered student user account not found.")
+
+    # 4. Target user role check
+    if target_user.role != "student":
+        logging.warning("TNP admin %s attempted to link non-student user %s with role: %s", getattr(current_user, "id", None), target_email, target_user.role)
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Target user does not have the student role.")
+
+    # 5. Check if target user is already linked
+    existing_profile_for_user = db.query(models.StudentProfile).filter(models.StudentProfile.user_id == target_user.id).first()
+    if existing_profile_for_user:
+        logging.warning("TNP admin %s attempted to link already linked user: %s (ID %s)", getattr(current_user, "id", None), target_email, target_user.id)
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This student user is already linked to a roll number.")
+
+    # 6. Create link profile
+    new_profile = models.StudentProfile(
+        user_id=target_user.id,
+        roll_number=clean_roll,
+        is_verified=False
+    )
+    db.add(new_profile)
+
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        logging.exception("Integrity conflict linking user %s to roll number %s", target_email, clean_roll)
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Concurrent linking conflict: user or roll number was already linked.")
+    except Exception as e:
+        db.rollback()
+        logging.exception("Unexpected error linking user %s to roll number %s", target_email, clean_roll)
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Unable to complete account linking at this time.")
+
+    logging.info("TNP admin %s successfully linked user %s (ID %s) to roll number %s", getattr(current_user, "id", None), target_user.email, target_user.id, clean_roll)
+    return schemas.StudentLinkResponse(
+        message="Student account linked successfully.",
+        roll_number=clean_roll,
+        user_id=target_user.id,
+        email=target_user.email
+    )
+
+@router.get("/students/{roll_number}/link-preview", response_model=schemas.StudentLinkPreviewResponse, status_code=status.HTTP_200_OK)
+def preview_link_student_user(
+    roll_number: str,
+    email: str = Query(..., max_length=254),
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_tnp_admin)
+):
+    target_email = email.strip()
+    clean_roll = roll_number.strip()
+
+    if not target_email:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Email parameter cannot be empty.")
+
+    # 1. Master data check
+    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == clean_roll).first()
+    if not tnp_record:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Roll number not found in official T&P records.")
+
+    # 2. Check if roll number is already claimed
+    existing_profile_for_roll = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == clean_roll).first()
+    if existing_profile_for_roll:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This roll number is already linked to a student account.")
+
+    # 3. Target user existence check
+    target_user = db.query(models.User).filter(models.User.email == target_email).first()
+    if not target_user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Registered student user account not found.")
+
+    # 4. Target user role check
+    if target_user.role != "student":
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Target user does not have the student role.")
+
+    # 5. Check if target user is already linked
+    existing_profile_for_user = db.query(models.StudentProfile).filter(models.StudentProfile.user_id == target_user.id).first()
+    if existing_profile_for_user:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This student user is already linked to a roll number.")
+
+    # 6. Return preview details (read-only, no mutations or commits)
+    return schemas.StudentLinkPreviewResponse(
+        roll_number=clean_roll,
+        official_name=tnp_record.official_name,
+        user_id=target_user.id,
+        email=target_user.email
+    )
