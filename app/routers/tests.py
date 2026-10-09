@@ -56,19 +56,21 @@ def generate_ai_test(category: str, limit: int = Query(5, ge=1, le=20), db: Sess
         that are commonly asked in {category} campus placement drives. Include a mix of OOPs, 
         DBMS, and logical reasoning.
         
-        Return ONLY a valid JSON list of objects. No markdown, no explanations.
+        Return ONLY a valid JSON object with a single key 'questions' containing a list of objects. No markdown, no explanations.
         
         Required JSON format:
-        [
-            {{
-                "question_text": "Question here",
-                "option_a": "First option",
-                "option_b": "Second option",
-                "option_c": "Third option",
-                "option_d": "Fourth option",
-                "correct_option": "A" 
-            }}
-        ]
+        {{
+            "questions": [
+                {{
+                    "question_text": "Question here",
+                    "option_a": "First option",
+                    "option_b": "Second option",
+                    "option_c": "Third option",
+                    "option_d": "Fourth option",
+                    "correct_option": "A" 
+                }}
+            ]
+        }}
         """
         try:
             # Dynamic Model Selection
@@ -92,9 +94,18 @@ def generate_ai_test(category: str, limit: int = Query(5, ge=1, le=20), db: Sess
             if response_text.strip().startswith("{"):
                 # If wrapped in a dict
                 ai_data = json.loads(response_text)
-                new_questions_data = ai_data.get("questions", list(ai_data.values())[0])
+                new_questions_data = ai_data.get("questions", list(ai_data.values())[0] if ai_data else [])
             else:
                 new_questions_data = json.loads(response_text)
+                
+            if not isinstance(new_questions_data, list):
+                raise ValueError("Expected a list of questions.")
+            
+            # Validate structure safely before inserting
+            for q in new_questions_data:
+                for k in ["question_text", "option_a", "option_b", "option_c", "option_d", "correct_option"]:
+                    if k not in q:
+                        raise ValueError(f"Missing required field {k} in generated question.")
 
             # 3. Save new AI-generated questions to the database permanently
             for q_data in new_questions_data:
@@ -247,3 +258,4 @@ def get_test_history(db: Session = Depends(database.get_db), current_user: model
         "best_score_by_category": best_scores,
         "history": history
     }
+

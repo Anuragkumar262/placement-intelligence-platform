@@ -16,7 +16,9 @@ def override_get_current_tnp():
     return models.User(id=2, role="tnp_admin")
 
 def override_get_current_student():
-    return models.User(id=1, role="student", roll_number="23CSD1002")
+    u = models.User(id=1, role="student")
+    u.roll_number = "23CSD1002"
+    return u
 
 # Mock the database session
 mock_session = MagicMock()
@@ -98,3 +100,88 @@ def test_unauthorized_student_access():
     # Restore override
     app.dependency_overrides[get_current_tnp_admin] = override_get_current_tnp
 
+
+import json
+from unittest.mock import patch
+
+def test_generate_ai_test_success():
+    from tests.test_backend import mock_session
+    mock_session.query.return_value.filter.return_value.first.return_value = None
+    mock_q = MagicMock(); mock_q.id = 1; mock_q.question_text = "Q1?"; mock_q.option_a = "A"; mock_q.option_b = "B"; mock_q.option_c = "C"; mock_q.option_d = "D"; mock_q.correct_option = "A"; mock_session.query.return_value.filter.return_value.all.side_effect = [[], [mock_q]]
+    import uuid
+    mock_session.refresh.side_effect = lambda obj: setattr(obj, "id", uuid.uuid4()) if hasattr(obj, "student_roll_number") else None
+    # Setup mock Groq response
+    mock_response = MagicMock()
+    mock_response.choices = [MagicMock()]
+    mock_response.choices[0].message.content = json.dumps({
+        "questions": [
+            {
+                "question_text": "Q1?",
+                "option_a": "A",
+                "option_b": "B",
+                "option_c": "C",
+                "option_d": "D",
+                "correct_option": "A"
+            }
+        ]
+    })
+    
+    with patch("app.routers.tests.client.models.list") as mock_models, \
+         patch("app.routers.tests.client.chat.completions.create") as mock_chat:
+         
+        # Mock active models
+        mock_model = MagicMock()
+        mock_model.id = "llama3-8b-8192"
+        mock_models_obj = MagicMock()
+        mock_models_obj.data = [mock_model]
+        mock_models.return_value = mock_models_obj
+        
+        mock_chat.return_value = mock_response
+        
+        # Test endpoint
+        app.dependency_overrides[get_current_student] = override_get_current_student
+        client = TestClient(app)
+        
+        response = client.get("/tests/generate/Python?limit=1")
+        assert response.status_code == 200
+        data = response.json()
+        
+        assert "session_id" in data
+        assert data["category"] == "Python"
+        assert len(data["questions"]) == 1
+        assert data["questions"][0]["question_text"] == "Q1?"
+
+def test_generate_ai_test_malformed_json():
+    from tests.test_backend import mock_session
+    mock_session.query.return_value.filter.return_value.first.return_value = None
+    mock_q = MagicMock(); mock_q.id = 1; mock_q.question_text = "Q1?"; mock_q.option_a = "A"; mock_q.option_b = "B"; mock_q.option_c = "C"; mock_q.option_d = "D"; mock_q.correct_option = "A"; mock_session.query.return_value.filter.return_value.all.side_effect = [[], [mock_q]]
+    # Setup malformed mock Groq response (missing correct_option)
+    mock_response = MagicMock()
+    mock_response.choices = [MagicMock()]
+    mock_response.choices[0].message.content = json.dumps({
+        "questions": [
+            {
+                "question_text": "Q1?",
+                "option_a": "A"
+                # Missing fields
+            }
+        ]
+    })
+    
+    with patch("app.routers.tests.client.models.list") as mock_models, \
+         patch("app.routers.tests.client.chat.completions.create") as mock_chat:
+         
+        mock_model = MagicMock()
+        mock_model.id = "llama3-8b-8192"
+        mock_models_obj = MagicMock()
+        mock_models_obj.data = [mock_model]
+        mock_models.return_value = mock_models_obj
+        
+        mock_chat.return_value = mock_response
+        
+        app.dependency_overrides[get_current_student] = override_get_current_student
+        client = TestClient(app)
+        
+        response = client.get("/tests/generate/Python?limit=1")
+        assert response.status_code == 500
+        assert "Unable to generate assessment at this time" in response.json()["detail"]
