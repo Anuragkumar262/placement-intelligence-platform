@@ -22,6 +22,11 @@ const CATEGORIES = [
 const StudentTests = () => {
   // Navigation state: 'selection' | 'generating' | 'taking' | 'submitting' | 'result'
   const [step, setStep] = useState('selection');
+  // History state
+  const [historyData, setHistoryData] = useState(null);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState(null);
+
   
   // Test Session Data
   const [sessionData, setSessionData] = useState(null);
@@ -62,6 +67,26 @@ const StudentTests = () => {
       }
     }, 1000);
   };
+
+  
+  const fetchHistory = async () => {
+    setHistoryLoading(true);
+    setHistoryError(null);
+    try {
+      const res = await client.get('/tests/history');
+      setHistoryData(res.data);
+    } catch (err) {
+      setHistoryError(err.response?.data?.detail || "Failed to fetch test history.");
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (step === 'selection') {
+      fetchHistory();
+    }
+  }, [step]);
 
   const handleStartTest = async (category) => {
     try {
@@ -137,6 +162,75 @@ const StudentTests = () => {
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
+  
+  const renderHistory = () => {
+    if (historyLoading) return <LoadingState message="Loading your past assessments..." />;
+    if (historyError) return <ErrorState title="History Error" message={historyError} onRetry={fetchHistory} />;
+    
+    if (!historyData || historyData.total_attempts === 0) {
+      return (
+        <EmptyState 
+          title="No previous assessments"
+          description="You haven't taken any mock tests yet. Select a category above to start practicing."
+        />
+      );
+    }
+
+    return (
+      <div className="space-y-6 mt-12">
+        <h3 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">Assessment History</h3>
+        
+        {/* Best Scores Summary */}
+        <div className="flex flex-wrap gap-3">
+          {Object.entries(historyData.best_score_by_category || {}).map(([cat, score]) => (
+            <div key={cat} className="flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg">
+              <span className="text-sm font-medium text-slate-600">{cat}:</span>
+              <span className="text-sm font-bold text-indigo-700">{Number(score).toFixed(1)}%</span>
+            </div>
+          ))}
+        </div>
+
+        {/* History Table */}
+        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-slate-200">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Category</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Score</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Date Taken</th>
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-slate-100">
+                {historyData.history.map((record, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50 transition-colors">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">
+                      {record.category}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-700">
+                      <Badge variant={record.score_percentage >= 70 ? 'success' : record.score_percentage >= 40 ? 'warning' : 'error'}>
+                        {Number(record.score_percentage).toFixed(1)}%
+                      </Badge>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                      {record.taken_at ? new Date(record.taken_at).toLocaleDateString(undefined, {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                      }) : 'Unknown Date'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const renderSelection = () => (
     <div className="space-y-6">
       <PageHeader 
@@ -171,6 +265,7 @@ const StudentTests = () => {
           </Card>
         ))}
       </div>
+        {renderHistory()}
     </div>
   );
 
