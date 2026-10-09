@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useContext, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import client from '../api/client';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -9,13 +10,15 @@ import { LoadingState } from '../components/ui/LoadingState';
 import { EmptyState, ErrorState } from '../components/ui/States';
 import { Alert } from '../components/ui/Alert';
 import { Modal } from '../components/ui/Modal';
-import { FileText, UserCircle, Upload, CheckCircle2, AlertTriangle, X, FileUp } from 'lucide-react';
+import { FileText, UserCircle, Upload, CheckCircle2, AlertTriangle, X, FileUp, ShieldAlert, RefreshCw } from 'lucide-react';
 
 const StudentProfile = () => {
-  const { user } = useContext(AuthContext);
+  const { user, fetchUser } = useContext(AuthContext);
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState(null);
+  const [isCheckingStatus, setIsCheckingStatus] = useState(false);
+  const [statusCheckMessage, setStatusCheckMessage] = useState(null);
 
   // File Upload State
   const [selectedFile, setSelectedFile] = useState(null);
@@ -27,6 +30,10 @@ const StudentProfile = () => {
   const fileInputRef = useRef(null);
 
   const fetchProfile = async () => {
+    if (!user?.roll_number) {
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       setError(null);
@@ -45,7 +52,24 @@ const StudentProfile = () => {
 
   useEffect(() => {
     fetchProfile();
-  }, []);
+  }, [user?.roll_number]);
+
+  const handleRefreshStatus = async () => {
+    setIsCheckingStatus(true);
+    setStatusCheckMessage(null);
+    try {
+      if (fetchUser) {
+        await fetchUser();
+      }
+      if (!user?.roll_number) {
+        setStatusCheckMessage("Account status refreshed. Your account is still awaiting T&P approval. Please contact the placement office if you have already submitted your details.");
+      }
+    } catch (err) {
+      setStatusCheckMessage("Unable to refresh account status at this time. Please check your network connection.");
+    } finally {
+      setIsCheckingStatus(false);
+    }
+  };
 
   const handleFileChange = (e) => {
     setFileError(null);
@@ -79,6 +103,10 @@ const StudentProfile = () => {
 
   const executeUpload = async () => {
     if (!selectedFile) return;
+    if (!user?.roll_number) {
+      setFileError("Your account is not linked to an official student roll number. Please contact the T&P office.");
+      return;
+    }
     setIsWarningModalOpen(false);
     setUploading(true);
     setFileError(null);
@@ -115,6 +143,73 @@ const StudentProfile = () => {
 
   if (loading) return <LoadingState message="Loading profile..." />;
   if (error) return <ErrorState message={error} onRetry={fetchProfile} />;
+
+  if (user?.role === 'student' && !user?.roll_number) {
+    return (
+      <div className="space-y-6 pb-8">
+        <PageHeader
+          title="Student Profile"
+          description="Manage your academic details, skills, and resume."
+        />
+
+        <Card className="max-w-2xl mx-auto border-amber-200 bg-amber-50/20">
+          <CardHeader>
+            <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-2">
+              <ShieldAlert className="w-6 h-6 text-amber-600" />
+            </div>
+            <CardTitle className="text-xl text-slate-900">
+              Account Awaiting Official T&P Linking
+            </CardTitle>
+            <CardDescription className="text-slate-600">
+              Your registered user account is not yet associated with an official student roll number.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-5">
+            <div className="bg-white p-4 rounded-lg border border-amber-200 text-sm text-slate-700 space-y-2">
+              <p className="font-medium text-slate-900">Action Required Before Proceeding</p>
+              <p>
+                To maintain verified placement eligibility and academic records, student accounts must be officially linked by the Training & Placement (T&P) administration team before resume processing, test assessments, or job applications can proceed.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-sm space-y-2">
+              <p className="font-medium text-slate-900">Registered Account Information</p>
+              <p className="text-slate-600"><span className="text-slate-500">Email:</span> <span className="font-mono text-slate-800">{user?.email}</span></p>
+              <p className="text-slate-600"><span className="text-slate-500">Status:</span> <Badge variant="warning">Pending T&P Link</Badge></p>
+            </div>
+
+            <div className="text-sm text-slate-600">
+              <p>
+                Please contact the college <strong>Training & Placement (T&P) Office</strong> with your registered email (<span className="font-mono text-slate-800">{user?.email}</span>) so the administration can link your account to your official student record.
+              </p>
+            </div>
+
+            {statusCheckMessage && (
+              <Alert variant="info">
+                {statusCheckMessage}
+              </Alert>
+            )}
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Button
+                onClick={handleRefreshStatus}
+                isLoading={isCheckingStatus}
+                className="flex-1"
+              >
+                <RefreshCw className="w-4 h-4 mr-2" />
+                Check Link Status
+              </Button>
+              <Link to="/student" className="flex-1">
+                <Button variant="secondary" className="w-full">
+                  Back to Dashboard
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6 pb-8">

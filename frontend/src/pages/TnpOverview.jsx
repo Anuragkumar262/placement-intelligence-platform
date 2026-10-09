@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Users, AlertTriangle, ShieldAlert, GraduationCap, Search, Info, Loader2 } from 'lucide-react';
+import { Users, AlertTriangle, ShieldAlert, GraduationCap, Search, Info, Loader2, UserPlus } from 'lucide-react';
 import client from '../api/client';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatCard } from '../components/ui/StatCard';
 import { LoadingState } from '../components/ui/LoadingState';
 import { EmptyState, ErrorState } from '../components/ui/States';
 import { Badge } from '../components/ui/Badge';
+import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
+import { LinkStudentModal } from '../components/LinkStudentModal';
 
 const getReadinessBadge = (level) => {
   switch (level) {
@@ -44,6 +46,11 @@ const TnpOverview = () => {
   const [studentDetails, setStudentDetails] = useState(null);
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState(null);
+
+  // Link Account Modal State
+  const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
+  const [linkModalRoll, setLinkModalRoll] = useState('');
+  const [linkedRollNumbers, setLinkedRollNumbers] = useState(() => new Set());
 
   const fetchData = async () => {
     try {
@@ -118,11 +125,28 @@ const TnpOverview = () => {
   const riskPct = totalStudents ? (riskCount / totalStudents) * 100 : 0;
   const attPct = totalStudents ? (attentionCount / totalStudents) * 100 : 0;
 
+  const isSelectedStudentLinked = Boolean(
+    studentDetails?.is_linked ??
+    selectedStudent?.is_linked ??
+    (selectedStudent && linkedRollNumbers.has(selectedStudent.roll_number))
+  );
+
   return (
     <div className="space-y-6 pb-12">
-      <PageHeader 
-        title="TNP Dashboard Overview" 
+      <PageHeader
+        title="TNP Dashboard Overview"
         description="Comprehensive view of batch placement readiness, cohort analysis, and skill gaps."
+        actions={
+          <Button
+            onClick={() => {
+              setLinkModalRoll('');
+              setIsLinkModalOpen(true);
+            }}
+          >
+            <UserPlus className="w-4 h-4 mr-2" />
+            Link Student Account
+          </Button>
+        }
       />
 
       {/* Top Stat Cards */}
@@ -340,6 +364,32 @@ const TnpOverview = () => {
                     <p><strong>Skill Coverage:</strong> {selectedStudent.score_breakdown.skill_coverage_percentage.toFixed(1)}% of required canonical skills are met across available job drives.</p>
                     <p><strong>Verification:</strong> {selectedStudent.verified ? "Profile officially verified by T&P." : "Profile pending official verification (Caps score impact)."}</p>
                   </div>
+
+                  <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-lg">
+                    <div>
+                      <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Student Account Linking</div>
+                      <div className="text-sm text-slate-700 mt-0.5">
+                        {isSelectedStudentLinked ? (
+                          <span className="text-emerald-700 font-medium">Account successfully linked to this roll number</span>
+                        ) : (
+                          <span className="text-slate-600">Associate an official roll number with a registered student account.</span>
+                        )}
+                      </div>
+                    </div>
+                    {!isSelectedStudentLinked && (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => {
+                          setLinkModalRoll(selectedStudent.roll_number);
+                          setIsLinkModalOpen(true);
+                        }}
+                      >
+                        <UserPlus className="w-3.5 h-3.5 mr-1.5" />
+                        Link Account
+                      </Button>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -452,6 +502,20 @@ const TnpOverview = () => {
           </div>
         )}
       </Modal>
+
+      <LinkStudentModal
+        isOpen={isLinkModalOpen}
+        onClose={() => setIsLinkModalOpen(false)}
+        initialRollNumber={linkModalRoll}
+        onSuccess={async (linkedRoll) => {
+          setLinkedRollNumbers(prev => new Set(prev).add(linkedRoll));
+          setSelectedStudent(prev => prev && prev.roll_number === linkedRoll ? { ...prev, is_linked: true } : prev);
+          await fetchData();
+          if (selectedStudent && selectedStudent.roll_number === linkedRoll) {
+            await fetchStudentDetails(linkedRoll);
+          }
+        }}
+      />
     </div>
   );
 };

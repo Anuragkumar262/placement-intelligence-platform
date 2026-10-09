@@ -116,9 +116,11 @@ const StudentHome = () => {
             ) : (
               <EmptyState 
                 icon={UserCircle} 
-                title="Profile Not Found" 
-                description="Your profile is not yet available. Please upload your resume to get started." 
-                action={<Link to="/student/profile"><Button size="sm">Setup Profile</Button></Link>}
+                title={user?.roll_number ? "Profile Not Found" : "Account Awaiting T&P Link"}
+                description={user?.roll_number
+                  ? "Your profile is not yet available. Please upload your resume to get started."
+                  : "Your registered account is pending official linking by the T&P team. Check status or contact placement administration."}
+                action={<Link to="/student/profile"><Button size="sm">{user?.roll_number ? "Setup Profile" : "View Link Status"}</Button></Link>}
               />
             )}
           </CardContent>
