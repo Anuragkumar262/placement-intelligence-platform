@@ -3,8 +3,6 @@ from .database import engine
 from . import models
 from .routers import auth, tnp_admin, student , jobs , tests # Added tests here
 
-models.Base.metadata.create_all(bind=engine)
-
 app = FastAPI(title="AI Placement Platform API", version="1.0")
 
 app.include_router(auth.router)
