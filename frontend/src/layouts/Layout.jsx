@@ -9,6 +9,7 @@ const navItems = {
     { name: 'Dashboard', path: '/student', icon: LayoutDashboard },
     { name: 'Profile & Resume', path: '/student/profile', icon: User },
     { name: 'Job Drives', path: '/student/jobs', icon: Briefcase },
+    { name: 'My Applications', path: '/student/applications', icon: CheckCircle },
     { name: 'Mock Tests', path: '/student/tests', icon: FileText },
   ],
   tnp: [

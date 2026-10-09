@@ -239,7 +239,7 @@ const StudentHome = () => {
       {/* 6. Quick Actions */}
       <div>
         <h2 className="text-lg font-bold text-slate-900 mb-4">Quick Actions</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Link to="/student/profile" className="flex items-center gap-3 p-4 bg-white border border-slate-200 rounded-lg shadow-sm hover:border-indigo-300 hover:shadow transition-all group">
             <div className="p-2 bg-indigo-50 text-indigo-600 rounded-md group-hover:bg-indigo-600 group-hover:text-white transition-colors">
               <UserCircle className="w-5 h-5" />
@@ -257,6 +257,12 @@ const StudentHome = () => {
               <FileText className="w-5 h-5" />
             </div>
             <span className="font-medium text-slate-800">Take Mock Test</span>
+          </Link>
+          <Link to="/student/applications" className="flex items-center gap-3 p-4 bg-white border border-slate-200 rounded-lg shadow-sm hover:border-indigo-300 hover:shadow transition-all group">
+            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-md group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+              <Send className="w-5 h-5" />
+            </div>
+            <span className="font-medium text-slate-800">My Applications</span>
           </Link>
         </div>
       </div>

@@ -13,6 +13,8 @@ import TnpCsvUpload from './pages/TnpCsvUpload';
 import StudentHome from './pages/StudentHome';
 import StudentProfile from './pages/StudentProfile';
 import StudentJobs from './pages/StudentJobs';
+import StudentApplications from './pages/StudentApplications';
+
 import StudentTests from './pages/StudentTests';
 import {
   TnpReadinessPlaceholder
@@ -34,6 +36,7 @@ function App() {
                 <Route index element={<StudentHome />} />
                 <Route path="profile" element={<StudentProfile />} />
                 <Route path="jobs" element={<StudentJobs />} />
+                <Route path="applications" element={<StudentApplications />} />
                 <Route path="tests" element={<StudentTests />} />
               </Route>
             </Route>
