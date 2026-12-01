@@ -1,0 +1,26 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Run daily at 08:00 UTC so Supabase free-tier sees regular DB activity
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate SUPABASE_DB_URL secret
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::SUPABASE_DB_URL secret is not set. Add your Supabase Session Pooler URI under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Run lightweight keep-alive queries
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -c "SELECT now() AS ping_at;" -c "SELECT count(*) AS active_tables FROM information_schema.tables WHERE table_schema = 'public';"

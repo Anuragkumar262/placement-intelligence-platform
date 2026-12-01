@@ -141,3 +141,11 @@ To avoid conflicts on `main`, teammates should work on feature branches and merg
    git push -u origin feat/your-feature-name
    ```
 5. **Before committing:** Verify `git status` does not include `.env`, `venv/`, `node_modules/`, or local `.db` files.
+
+---
+
+## Supabase Keep-Alive Workflow
+
+A scheduled GitHub Action (`.github/workflows/keep-supabase-alive.yml`) runs daily at `08:00 UTC` (and can also be triggered manually via `workflow_dispatch`) to run lightweight read queries against Supabase so the free-tier database does not auto-pause after 7 days of inactivity.
+
+- Add the **Supabase Session Pooler** URI (IPv4-compatible, from **Supabase Dashboard → Connect → Session pooler**) as a repository secret named `SUPABASE_DB_URL` under **Settings → Secrets and variables → Actions**.
