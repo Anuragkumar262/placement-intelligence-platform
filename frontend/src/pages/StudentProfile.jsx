@@ -10,7 +10,8 @@ import { LoadingState } from '../components/ui/LoadingState';
 import { EmptyState, ErrorState } from '../components/ui/States';
 import { Alert } from '../components/ui/Alert';
 import { Modal } from '../components/ui/Modal';
-import { FileText, UserCircle, Upload, CheckCircle2, AlertTriangle, X, FileUp, ShieldAlert, RefreshCw } from 'lucide-react';
+import { Input } from '../components/ui/Input';
+import { FileText, UserCircle, Upload, CheckCircle2, AlertTriangle, X, FileUp, ShieldAlert, RefreshCw, Send, Plus } from 'lucide-react';
 
 const StudentProfile = () => {
   const { user, fetchUser } = useContext(AuthContext);
@@ -19,6 +20,20 @@ const StudentProfile = () => {
   const [error, setError] = useState(null);
   const [isCheckingStatus, setIsCheckingStatus] = useState(false);
   const [statusCheckMessage, setStatusCheckMessage] = useState(null);
+
+  // Profile Linking State (for unlinked students)
+  const [linkFullName, setLinkFullName] = useState('');
+  const [linkRollNumber, setLinkRollNumber] = useState('');
+  const [linkBranch, setLinkBranch] = useState('Computer Science');
+  const [linkCgpa, setLinkCgpa] = useState('');
+  const [linkSubmitting, setLinkSubmitting] = useState(false);
+  const [linkError, setLinkError] = useState(null);
+
+  // Manual Skill Management State
+  const [newSkillInput, setNewSkillInput] = useState('');
+  const [addingSkill, setAddingSkill] = useState(false);
+  const [removingSkill, setRemovingSkill] = useState(null);
+  const [skillActionError, setSkillActionError] = useState(null);
 
   // File Upload State
   const [selectedFile, setSelectedFile] = useState(null);
@@ -141,6 +156,56 @@ const StudentProfile = () => {
     }
   };
 
+  const handleLinkSubmit = async (e) => {
+    e.preventDefault();
+    setLinkError(null);
+    setLinkSubmitting(true);
+    try {
+      await client.post('/student/link-profile', {
+        roll_number: linkRollNumber.trim().toUpperCase(),
+        full_name: linkFullName.trim(),
+        branch: linkBranch.trim(),
+        cgpa: linkCgpa ? parseFloat(linkCgpa) : undefined,
+      });
+      if (fetchUser) {
+        await fetchUser();
+      }
+    } catch (err) {
+      setLinkError(err.response?.data?.detail || "Failed to submit academic details. Please try again.");
+    } finally {
+      setLinkSubmitting(false);
+    }
+  };
+
+  const handleAddSkill = async (skillToAdd) => {
+    const targetSkill = (typeof skillToAdd === 'string' ? skillToAdd : newSkillInput).trim();
+    if (!targetSkill) return;
+    setAddingSkill(true);
+    setSkillActionError(null);
+    try {
+      const res = await client.post('/student/skills', { skill: targetSkill });
+      setProfile(res.data);
+      setNewSkillInput('');
+    } catch (err) {
+      setSkillActionError(err.response?.data?.detail || "Failed to add skill.");
+    } finally {
+      setAddingSkill(false);
+    }
+  };
+
+  const handleRemoveSkill = async (skillToRemove) => {
+    setRemovingSkill(skillToRemove);
+    setSkillActionError(null);
+    try {
+      const res = await client.delete(`/student/skills/${encodeURIComponent(skillToRemove)}`);
+      setProfile(res.data);
+    } catch (err) {
+      setSkillActionError(err.response?.data?.detail || "Failed to remove skill.");
+    } finally {
+      setRemovingSkill(null);
+    }
+  };
+
   if (loading) return <LoadingState message="Loading profile..." />;
   if (error) return <ErrorState message={error} onRetry={fetchProfile} />;
 
@@ -148,62 +213,106 @@ const StudentProfile = () => {
     return (
       <div className="space-y-6 pb-8">
         <PageHeader
-          title="Student Profile"
-          description="Manage your academic details, skills, and resume."
+          title="Complete Student Profile"
+          description="Submit your academic details to link your account and request T&P verification."
         />
 
-        <Card className="max-w-2xl mx-auto border-amber-200 bg-amber-50/20">
+        <Card className="max-w-2xl mx-auto border-indigo-200 bg-white shadow-sm">
           <CardHeader>
-            <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-2">
-              <ShieldAlert className="w-6 h-6 text-amber-600" />
+            <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-2">
+              <UserCircle className="w-6 h-6 text-indigo-600" />
             </div>
             <CardTitle className="text-xl text-slate-900">
-              Account Awaiting Official T&P Linking
+              Link Your Academic Details
             </CardTitle>
             <CardDescription className="text-slate-600">
-              Your registered user account is not yet associated with an official student roll number.
+              Enter your college roll number and academic information. This record will be submitted to the T&P department for verification.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
-            <div className="bg-white p-4 rounded-lg border border-amber-200 text-sm text-slate-700 space-y-2">
-              <p className="font-medium text-slate-900">Action Required Before Proceeding</p>
-              <p>
-                To maintain verified placement eligibility and academic records, student accounts must be officially linked by the Training & Placement (T&P) administration team before resume processing, test assessments, or job applications can proceed.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-sm space-y-2">
-              <p className="font-medium text-slate-900">Registered Account Information</p>
-              <p className="text-slate-600"><span className="text-slate-500">Email:</span> <span className="font-mono text-slate-800">{user?.email}</span></p>
-              <p className="text-slate-600"><span className="text-slate-500">Status:</span> <Badge variant="warning">Pending T&P Link</Badge></p>
-            </div>
-
-            <div className="text-sm text-slate-600">
-              <p>
-                Please contact the college <strong>Training & Placement (T&P) Office</strong> with your registered email (<span className="font-mono text-slate-800">{user?.email}</span>) so the administration can link your account to your official student record.
-              </p>
-            </div>
-
-            {statusCheckMessage && (
-              <Alert variant="info">
-                {statusCheckMessage}
+            {linkError && (
+              <Alert variant="error">
+                {linkError}
               </Alert>
             )}
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <form onSubmit={handleLinkSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="Full Name"
+                  type="text"
+                  required
+                  placeholder="e.g. Rahul Sharma"
+                  value={linkFullName}
+                  onChange={(e) => setLinkFullName(e.target.value)}
+                />
+                <Input
+                  label="Roll Number / Admission No."
+                  type="text"
+                  required
+                  placeholder="e.g. 21CS042"
+                  value={linkRollNumber}
+                  onChange={(e) => setLinkRollNumber(e.target.value)}
+                  hint="Must match your college ID"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                    Branch / Department
+                  </label>
+                  <select
+                    value={linkBranch}
+                    onChange={(e) => setLinkBranch(e.target.value)}
+                    className="flex w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  >
+                    <option value="Computer Science">Computer Science & Engineering</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics">Electronics & Communication</option>
+                    <option value="Electrical">Electrical Engineering</option>
+                    <option value="Mechanical">Mechanical Engineering</option>
+                    <option value="Civil">Civil Engineering</option>
+                    <option value="Other">Other / General</option>
+                  </select>
+                </div>
+                <Input
+                  label="Current CGPA (optional)"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  max="10"
+                  placeholder="e.g. 8.5"
+                  value={linkCgpa}
+                  onChange={(e) => setLinkCgpa(e.target.value)}
+                />
+              </div>
+
+              <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs text-slate-600">
+                Registered account: <span className="font-semibold text-slate-800">{user?.email}</span>
+              </div>
+
               <Button
-                onClick={handleRefreshStatus}
-                isLoading={isCheckingStatus}
-                className="flex-1"
+                type="submit"
+                isLoading={linkSubmitting}
+                className="w-full py-2.5"
               >
-                <RefreshCw className="w-4 h-4 mr-2" />
-                Check Link Status
+                <Send className="w-4 h-4 mr-2" />
+                Submit Academic Profile
               </Button>
-              <Link to="/student" className="flex-1">
-                <Button variant="secondary" className="w-full">
-                  Back to Dashboard
-                </Button>
-              </Link>
+            </form>
+
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Already submitted?</span>
+              <button
+                type="button"
+                onClick={handleRefreshStatus}
+                disabled={isCheckingStatus}
+                className="text-indigo-600 hover:underline flex items-center gap-1 font-medium"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                Refresh Status
+              </button>
             </div>
           </CardContent>
         </Card>
@@ -264,19 +373,82 @@ const StudentProfile = () => {
                     </div>
                   </div>
                   
-                  <div className="pt-6 border-t border-slate-100">
-                    <p className="text-sm font-medium text-slate-500 mb-3">Extracted Skills</p>
-                    {profile.skills && profile.skills.length > 0 ? (
-                      <div className="flex flex-wrap gap-2">
-                        {profile.skills.map((skill, idx) => (
-                          <Badge key={idx} variant="primary" className="px-2.5 py-1">
-                            {skill}
-                          </Badge>
-                        ))}
+                  <div className="pt-6 border-t border-slate-100 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                      <div>
+                        <p className="text-sm font-semibold text-slate-900">Your Technical Skills</p>
+                        <p className="text-xs text-slate-500">Skills are mapped for job recommendations, mock tests, and readiness tracking.</p>
                       </div>
-                    ) : (
-                      <p className="text-sm text-slate-500 italic">No skills extracted.</p>
+                    </div>
+
+                    {skillActionError && (
+                      <Alert variant="error" className="py-2 text-xs">
+                        {skillActionError}
+                      </Alert>
                     )}
+
+                    <form onSubmit={(e) => { e.preventDefault(); handleAddSkill(); }} className="flex gap-2">
+                      <Input
+                        placeholder="Add a skill (e.g. React, FastAPI, Docker, Git)..."
+                        value={newSkillInput}
+                        onChange={(e) => setNewSkillInput(e.target.value)}
+                        className="text-sm"
+                      />
+                      <Button
+                        type="submit"
+                        isLoading={addingSkill}
+                        disabled={!newSkillInput.trim()}
+                        className="shrink-0"
+                      >
+                        <Plus className="w-4 h-4 mr-1" />
+                        Add Skill
+                      </Button>
+                    </form>
+
+                    {/* Quick suggestion chips */}
+                    <div className="flex items-center gap-1.5 flex-wrap text-xs text-slate-500">
+                      <span className="font-medium text-slate-400">Popular:</span>
+                      {["React", "FastAPI", "Git", "PostgreSQL", "Docker", "MongoDB", "Node.js"]
+                        .filter(s => !profile.skills?.some(ps => ps.toLowerCase() === s.toLowerCase()))
+                        .slice(0, 5)
+                        .map((sug) => (
+                          <button
+                            key={sug}
+                            type="button"
+                            onClick={() => handleAddSkill(sug)}
+                            disabled={addingSkill}
+                            className="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 transition-colors border border-slate-200"
+                          >
+                            + {sug}
+                          </button>
+                        ))}
+                    </div>
+
+                    <div className="pt-2">
+                      {profile.skills && profile.skills.length > 0 ? (
+                        <div className="flex flex-wrap gap-2">
+                          {profile.skills.map((skill, idx) => (
+                            <span
+                              key={idx}
+                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-indigo-50 text-indigo-700 text-sm font-medium border border-indigo-100 group"
+                            >
+                              <span>{skill}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveSkill(skill)}
+                                disabled={removingSkill === skill}
+                                className="text-indigo-400 hover:text-rose-600 transition-colors p-0.5 rounded focus:outline-none"
+                                title={`Remove ${skill}`}
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-slate-500 italic">No skills added yet. Type a skill above or upload your resume.</p>
+                      )}
+                    </div>
                   </div>
                 </div>
               ) : (

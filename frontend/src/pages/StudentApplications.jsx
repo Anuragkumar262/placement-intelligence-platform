@@ -5,6 +5,7 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { LoadingState } from '../components/ui/LoadingState';
 import { EmptyState, ErrorState } from '../components/ui/States';
 import { Badge } from '../components/ui/Badge';
+import { Button } from '../components/ui/Button';
 import { Building, ExternalLink } from 'lucide-react';
 
 const getStatusBadge = (status) => {
@@ -59,10 +60,11 @@ const StudentApplications = () => {
         <EmptyState 
           title="You haven't applied to any jobs yet." 
           description="Visit the Job Drives section to browse active placement opportunities and submit your applications." 
-          action={{
-            label: "Browse Job Drives",
-            onClick: () => navigate('/student/jobs')
-          }}
+          action={
+            <Button onClick={() => navigate('/student/jobs')}>
+              Browse Job Drives
+            </Button>
+          }
         />
       </div>
     );

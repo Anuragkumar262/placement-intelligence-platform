@@ -39,6 +39,7 @@ const StudentTests = () => {
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
+  const [revealedQuestions, setRevealedQuestions] = useState({});
   
   const timerRef = useRef(null);
 
@@ -99,6 +100,7 @@ const StudentTests = () => {
       setAnswers({});
       setCurrentQuestionIndex(0);
       setIsExpired(false);
+      setRevealedQuestions({});
       
       startTimer(res.data.expires_at);
       setStep('taking');
@@ -148,6 +150,7 @@ const StudentTests = () => {
     setStep('selection');
     setSessionData(null);
     setAnswers({});
+    setRevealedQuestions({});
     setResult(null);
     setError(null);
     setIsExpired(false);
@@ -338,22 +341,34 @@ const StudentTests = () => {
                 { key: 'D', text: currentQuestion.option_d }
               ].map((opt) => {
                 const isSelected = answers[currentQuestion.id] === opt.key;
+                const isRevealed = !!revealedQuestions[currentQuestion.id];
+                const isCorrect = currentQuestion.correct_option && currentQuestion.correct_option.toUpperCase() === opt.key;
+                const isWrongSelected = isRevealed && isSelected && !isCorrect;
+
+                let btnStyles = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-700';
+                let badgeStyles = 'bg-slate-100 border-slate-300 text-slate-500';
+
+                if (isRevealed) {
+                  if (isCorrect) {
+                    btnStyles = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
+                    badgeStyles = 'bg-emerald-600 border-emerald-600 text-white';
+                  } else if (isWrongSelected) {
+                    btnStyles = 'border-rose-500 bg-rose-50 text-rose-950';
+                    badgeStyles = 'bg-rose-600 border-rose-600 text-white';
+                  }
+                } else if (isSelected) {
+                  btnStyles = 'border-indigo-600 bg-indigo-50/50 text-indigo-900 font-medium';
+                  badgeStyles = 'bg-indigo-600 border-indigo-600 text-white';
+                }
+
                 return (
                   <button
                     key={opt.key}
                     onClick={() => handleSelectOption(currentQuestion.id, opt.key)}
-                    disabled={isExpired}
-                    className={`w-full text-left p-4 rounded-lg border-2 transition-all flex items-start gap-3
-                      ${isSelected 
-                        ? 'border-indigo-600 bg-indigo-50/50 text-indigo-900' 
-                        : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-700'
-                      }
-                      ${isExpired ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}
-                    `}
+                    disabled={isExpired || isRevealed}
+                    className={`w-full text-left p-4 rounded-lg border-2 transition-all flex items-start gap-3 ${btnStyles} ${isExpired || isRevealed ? 'cursor-not-allowed opacity-90' : 'cursor-pointer'}`}
                   >
-                    <div className={`w-6 h-6 shrink-0 flex items-center justify-center rounded-full text-xs font-bold border
-                      ${isSelected ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-slate-100 border-slate-300 text-slate-500'}
-                    `}>
+                    <div className={`w-6 h-6 shrink-0 flex items-center justify-center rounded-full text-xs font-bold border ${badgeStyles}`}>
                       {opt.key}
                     </div>
                     <span className="mt-0.5 leading-snug">{opt.text}</span>
@@ -361,16 +376,56 @@ const StudentTests = () => {
                 );
               })}
             </div>
+
+            {/* In-test Instant Explanation Panel */}
+            {revealedQuestions[currentQuestion.id] && currentQuestion.correct_option && (
+              <div className={`mt-5 p-4 rounded-lg border text-sm transition-all ${
+                answers[currentQuestion.id] === currentQuestion.correct_option.toUpperCase()
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                  : 'bg-amber-50 border-amber-200 text-amber-950'
+              }`}>
+                <div className="flex items-center gap-2 font-bold mb-1.5">
+                  {answers[currentQuestion.id] === currentQuestion.correct_option.toUpperCase() ? (
+                    <span className="text-emerald-700 flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" /> Correct Answer!</span>
+                  ) : (
+                    <span className="text-amber-800 flex items-center gap-1.5"><AlertCircle className="w-4 h-4" /> Incorrect Selection</span>
+                  )}
+                </div>
+                <p className="text-slate-800 font-medium">
+                  <span className="text-emerald-700 font-bold">Correct Option: Option {currentQuestion.correct_option.toUpperCase()}</span>
+                  {currentQuestion[`option_${currentQuestion.correct_option.toLowerCase()}`] ? ` (${currentQuestion[`option_${currentQuestion.correct_option.toLowerCase()}`]})` : ''}
+                </p>
+                <div className="mt-2 text-xs text-slate-700 bg-white/80 p-2.5 rounded border border-slate-200 leading-relaxed">
+                  💡 <span className="font-semibold text-slate-900">Explanation:</span> In {sessionData.category}, Option {currentQuestion.correct_option.toUpperCase()} accurately satisfies the core concept for this problem.
+                </div>
+              </div>
+            )}
           </CardContent>
-          <CardFooter className="bg-slate-50 py-4 border-t border-slate-100 flex justify-between">
-            <Button 
-              variant="outline" 
-              onClick={() => setCurrentQuestionIndex(prev => Math.max(0, prev - 1))}
-              disabled={currentQuestionIndex === 0}
-              className="flex items-center gap-1"
-            >
-              <ChevronLeft className="w-4 h-4" /> Previous
-            </Button>
+          <CardFooter className="bg-slate-50 py-4 border-t border-slate-100 flex flex-wrap gap-2 justify-between items-center">
+            <div className="flex items-center gap-2">
+              <Button 
+                variant="outline" 
+                onClick={() => setCurrentQuestionIndex(prev => Math.max(0, prev - 1))}
+                disabled={currentQuestionIndex === 0}
+                className="flex items-center gap-1"
+              >
+                <ChevronLeft className="w-4 h-4" /> Previous
+              </Button>
+              {currentQuestion.correct_option && (
+                <Button
+                  variant={revealedQuestions[currentQuestion.id] ? "ghost" : "secondary"}
+                  size="sm"
+                  onClick={() => setRevealedQuestions(prev => ({
+                    ...prev,
+                    [currentQuestion.id]: true
+                  }))}
+                  disabled={!answers[currentQuestion.id] || revealedQuestions[currentQuestion.id]}
+                  className="text-xs"
+                >
+                  {revealedQuestions[currentQuestion.id] ? "🔒 Answer Locked & Checked" : "Lock & Check Answer"}
+                </Button>
+              )}
+            </div>
             
             <div className="flex gap-3">
               {currentQuestionIndex < totalQuestions - 1 ? (
@@ -434,7 +489,7 @@ const StudentTests = () => {
     if (!result) return null;
     
     return (
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="max-w-3xl mx-auto space-y-6">
         <Card className="text-center overflow-hidden border-0 shadow-lg">
           <div className="bg-indigo-600 py-8 px-6 text-white flex flex-col items-center">
             <CheckCircle2 className="w-16 h-16 mb-4 text-emerald-300" />
@@ -458,6 +513,56 @@ const StudentTests = () => {
             </Button>
           </CardContent>
         </Card>
+
+        {/* Detailed Question Review & Explanations */}
+        {result.results_breakdown && result.results_breakdown.length > 0 && (
+          <div className="space-y-4 text-left">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+              <h3 className="text-lg font-bold text-slate-900">Question Review & Explanations</h3>
+              <div className="flex gap-2 text-xs">
+                <Badge variant="success">{result.correct_count ?? 0} Correct</Badge>
+                <Badge variant="error">{(result.total_questions ?? result.results_breakdown.length) - (result.correct_count ?? 0)} Incorrect</Badge>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              {result.results_breakdown.map((item, qIdx) => (
+                <Card key={qIdx} className={`border-l-4 ${item.is_correct ? 'border-l-emerald-500' : 'border-l-rose-500'} shadow-sm`}>
+                  <CardHeader className="py-3 px-5 bg-slate-50 border-b border-slate-100 flex flex-row items-center justify-between">
+                    <span className="font-semibold text-slate-800 text-sm">Question {qIdx + 1}</span>
+                    <Badge variant={item.is_correct ? 'success' : 'error'}>
+                      {item.is_correct ? 'Correct' : 'Incorrect'}
+                    </Badge>
+                  </CardHeader>
+                  <CardContent className="p-5 space-y-3">
+                    <p className="font-medium text-slate-900 text-base">{item.question_text}</p>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      <div className={`p-2.5 rounded border ${item.is_correct ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}`}>
+                        <span className="font-bold">Your Choice:</span> Option {item.user_answer} ({item.user_answer_text})
+                      </div>
+                      <div className="p-2.5 rounded border bg-emerald-50 border-emerald-200 text-emerald-900">
+                        <span className="font-bold">Correct Answer:</span> Option {item.correct_answer} ({item.correct_answer_text})
+                      </div>
+                    </div>
+
+                    {item.explanation && (
+                      <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                        💡 <span className="font-semibold text-slate-900">Explanation:</span> {item.explanation}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <div className="text-center pt-4">
+              <Button onClick={handleBackToSelection} size="lg" className="w-full sm:w-auto min-w-[200px]">
+                Back to Assessments
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
     );
   };

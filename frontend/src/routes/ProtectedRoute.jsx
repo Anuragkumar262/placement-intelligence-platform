@@ -2,8 +2,16 @@ import React, { useContext } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
+const normalizeRole = (role) => {
+  if (!role) return '';
+  const r = role.toString().trim().toLowerCase();
+  if (r === 'tpo' || r === 'tnp') return 'tnp';
+  if (r === 'admin') return 'admin';
+  return 'student';
+};
+
 const ProtectedRoute = ({ allowedRoles }) => {
-  const { user, loading } = useContext(AuthContext);
+  const { user, loading, logout } = useContext(AuthContext);
 
   if (loading) {
     return (
@@ -17,13 +25,17 @@ const ProtectedRoute = ({ allowedRoles }) => {
     return <Navigate to="/login" replace />;
   }
 
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    if (user.role === 'student') {
+  const userRole = normalizeRole(user.role);
+  const normalizedAllowed = allowedRoles?.map(r => normalizeRole(r));
+
+  if (normalizedAllowed && !normalizedAllowed.includes(userRole)) {
+    if (userRole === 'student') {
       return <Navigate to="/student" replace />;
-    } else if (user.role === 'tnp' || user.role === 'admin') {
+    } else if (userRole === 'tnp' || userRole === 'admin') {
       return <Navigate to="/tnp" replace />;
     }
-    return <Navigate to="/" replace />;
+    if (logout) logout();
+    return <Navigate to="/login" replace />;
   }
 
   return <Outlet />;

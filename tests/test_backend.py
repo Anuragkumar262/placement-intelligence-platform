@@ -1058,3 +1058,67 @@ def test_student_endpoints_unauthorized_non_tnp():
     finally:
         if original_tnp:
             app.dependency_overrides[get_current_tnp_admin] = original_tnp
+
+def test_student_link_profile_endpoint():
+    mock_student = models.User(id=42, email="newstudent@example.com", role="student")
+    mock_student.roll_number = None
+
+    profile_obj = models.StudentProfile(id=1, user_id=42, roll_number="21CS999", is_verified=False, skills=[])
+    tnp_obj = models.TnPMasterData(roll_number="21CS999", official_name="Test Student", official_cgpa=8.8, branch="CSE")
+
+    orig_student = app.dependency_overrides.get(get_current_student)
+    orig_db = app.dependency_overrides.get(get_db)
+
+    test_db = MagicMock()
+    # No conflict
+    test_db.query.return_value.filter.return_value.first.side_effect = [
+        None,         # existing profile for roll
+        tnp_obj,      # tnp master data
+        profile_obj,  # profile for user
+    ]
+
+    try:
+        app.dependency_overrides[get_current_student] = lambda: mock_student
+        app.dependency_overrides[get_db] = lambda: test_db
+
+        res = client.post("/student/link-profile", json={
+            "roll_number": "21CS999",
+            "full_name": "Test Student",
+            "branch": "CSE",
+            "cgpa": 8.8
+        })
+
+        assert res.status_code == 200
+        data = res.json()
+        assert data["roll_number"] == "21CS999"
+        assert data["official_name"] == "Test Student"
+        assert test_db.commit.called
+    finally:
+        if orig_student:
+            app.dependency_overrides[get_current_student] = orig_student
+        else:
+            app.dependency_overrides.pop(get_current_student, None)
+        if orig_db:
+            app.dependency_overrides[get_db] = orig_db
+        else:
+            app.dependency_overrides.pop(get_db, None)
+
+def test_tnp_verify_student_endpoint():
+    profile = models.StudentProfile(id=1, roll_number="21CS999", is_verified=False)
+    test_db = MagicMock()
+    test_db.query.return_value.filter.return_value.first.return_value = profile
+
+    orig_db = app.dependency_overrides.get(get_db)
+    try:
+        app.dependency_overrides[get_db] = lambda: test_db
+
+        res = client.put("/tnp/students/21CS999/verify?verified=true")
+        assert res.status_code == 200
+        assert res.json()["is_verified"] is True
+        assert profile.is_verified is True
+        assert test_db.commit.called
+    finally:
+        if orig_db:
+            app.dependency_overrides[get_db] = orig_db
+        else:
+            app.dependency_overrides.pop(get_db, None)

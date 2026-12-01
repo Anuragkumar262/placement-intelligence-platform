@@ -6,16 +6,16 @@ from .. import models, schemas, database
 from ..oauth2 import get_current_user, get_current_student, get_current_tnp_admin
 import os
 import json
-from groq import Groq
 from dotenv import load_dotenv
 
 
 import logging
 from ..services.skill_normalizer import normalize_skills
 from ..services.skill_db_manager import map_job_requirements, perform_skill_gap_analysis
+from ..services.groq_client import LazyGroqClient
 
 load_dotenv()
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+client = LazyGroqClient()
 
 router = APIRouter(prefix="/jobs", tags=["Job Drives & Applications"])
 
@@ -71,6 +71,9 @@ def create_job_drive(job: schemas.JobCreate, db: Session = Depends(database.get_
             else:
                 logging.warning(f"No active text model found on Groq account for Job ID {new_job.id} skill extraction.")
                 extracted_skills = []
+        except HTTPException:
+            db.rollback()
+            raise
         except Exception:
             db.rollback()
             logging.exception("Failed to extract skills during job creation")

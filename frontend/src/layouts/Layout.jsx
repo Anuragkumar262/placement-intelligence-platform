@@ -7,6 +7,7 @@ import { cn } from '../lib/utils';
 const navItems = {
   student: [
     { name: 'Dashboard', path: '/student', icon: LayoutDashboard },
+    { name: 'Placement Intelligence', path: '/student/intelligence', icon: BarChart3 },
     { name: 'Profile & Resume', path: '/student/profile', icon: User },
     { name: 'Job Drives', path: '/student/jobs', icon: Briefcase },
     { name: 'My Applications', path: '/student/applications', icon: CheckCircle },
@@ -14,6 +15,7 @@ const navItems = {
   ],
   tnp: [
     { name: 'Dashboard', path: '/tnp', icon: LayoutDashboard },
+    { name: 'Placement Intelligence', path: '/tnp/intelligence', icon: BarChart3 },
     { name: 'Manage Jobs', path: '/tnp/jobs', icon: Briefcase },
     { name: 'Readiness Analytics', path: '/tnp/readiness', icon: BarChart3 },
     { name: 'Upload Data', path: '/tnp/upload', icon: FileText },

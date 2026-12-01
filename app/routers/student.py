@@ -5,15 +5,16 @@ import fitz
 import logging # NEW
 from fastapi import APIRouter, HTTPException, status, UploadFile, File, Form, Depends
 from sqlalchemy.orm import Session
-from groq import Groq
+from sqlalchemy import func
 from dotenv import load_dotenv
 from .. import models, database, schemas
 from ..oauth2 import get_current_student
-from ..services.skill_normalizer import normalize_skills # NEW
-from ..services.skill_db_manager import map_student_skills, perform_skill_gap_analysis # NEW
+from ..services.skill_normalizer import normalize_skills, clean_skill_string # NEW
+from ..services.skill_db_manager import map_student_skills, perform_skill_gap_analysis, sync_student_skills # NEW
+from ..services.groq_client import LazyGroqClient
 
 load_dotenv()
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+client = LazyGroqClient()
 
 router = APIRouter(prefix="/student", tags=["Student Features"])
 
@@ -21,6 +22,10 @@ router = APIRouter(prefix="/student", tags=["Student Features"])
 def get_student_profile(db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
     if not current_user.roll_number:
         raise HTTPException(status_code=404, detail="Student profile not found.")
+
+    # Auto-sync skills to ensure student_skill_map matches profile.skills
+    sync_student_skills(db, current_user.roll_number)
+    db.commit()
 
     profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == current_user.roll_number).first()
     tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == current_user.roll_number).first()
@@ -35,7 +40,156 @@ def get_student_profile(db: Session = Depends(database.get_db), current_user: mo
         official_cgpa=tnp_record.official_cgpa,
         branch=tnp_record.branch,
         resume_text=profile.resume_text,
-        skills=profile.skills,
+        skills=profile.skills or [],
+        is_verified=profile.is_verified
+    )
+
+@router.post("/link-profile", response_model=schemas.StudentProfileDetailResponse, status_code=status.HTTP_200_OK)
+def link_student_profile(
+    payload: schemas.StudentLinkProfileRequest,
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_student)
+):
+    clean_roll = payload.roll_number.strip().upper()
+    if not clean_roll:
+        raise HTTPException(status_code=400, detail="Roll number cannot be empty.")
+
+    # Check if this roll number is already associated with another user
+    existing_profile_for_roll = db.query(models.StudentProfile).filter(
+        models.StudentProfile.roll_number == clean_roll
+    ).first()
+    if existing_profile_for_roll and existing_profile_for_roll.user_id and existing_profile_for_roll.user_id != current_user.id:
+        raise HTTPException(status_code=400, detail="This roll number is already linked to another student account.")
+
+    # Upsert TnPMasterData
+    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == clean_roll).first()
+    if not tnp_record:
+        tnp_record = models.TnPMasterData(
+            roll_number=clean_roll,
+            official_name=payload.full_name.strip() if payload.full_name.strip() else "Student",
+            official_cgpa=float(payload.cgpa) if payload.cgpa is not None else 0.0,
+            branch=payload.branch.strip() if payload.branch.strip() else "General"
+        )
+        db.add(tnp_record)
+        db.flush()
+    else:
+        if payload.full_name.strip():
+            tnp_record.official_name = payload.full_name.strip()
+        if payload.cgpa is not None:
+            tnp_record.official_cgpa = float(payload.cgpa)
+        if payload.branch.strip():
+            tnp_record.branch = payload.branch.strip()
+
+    # Upsert StudentProfile for current_user
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.user_id == current_user.id).first()
+    if not profile:
+        if existing_profile_for_roll and not existing_profile_for_roll.user_id:
+            profile = existing_profile_for_roll
+            profile.user_id = current_user.id
+        else:
+            profile = models.StudentProfile(
+                user_id=current_user.id,
+                roll_number=clean_roll,
+                resume_text=None,
+                skills=[],
+                is_verified=False
+            )
+            db.add(profile)
+    else:
+        profile.roll_number = clean_roll
+
+    db.commit()
+    db.refresh(profile)
+    db.refresh(tnp_record)
+
+    return schemas.StudentProfileDetailResponse(
+        id=profile.id,
+        roll_number=profile.roll_number,
+        official_name=tnp_record.official_name,
+        official_cgpa=tnp_record.official_cgpa,
+        branch=tnp_record.branch,
+        resume_text=profile.resume_text,
+        skills=profile.skills or [],
+        is_verified=profile.is_verified
+    )
+
+@router.post("/skills", response_model=schemas.StudentProfileDetailResponse, status_code=status.HTTP_200_OK)
+def add_student_skill(
+    payload: schemas.StudentSkillAddRequest,
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_student)
+):
+    if not current_user.roll_number:
+        raise HTTPException(status_code=400, detail="Student profile is not linked to a roll number.")
+
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == current_user.roll_number).first()
+    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == current_user.roll_number).first()
+    if not profile or not tnp_record:
+        raise HTTPException(status_code=404, detail="Student profile not found.")
+
+    new_skill = payload.skill.strip()
+    if not new_skill:
+        raise HTTPException(status_code=400, detail="Skill name cannot be empty.")
+
+    current_skills = list(profile.skills or [])
+    if not any(s.lower() == new_skill.lower() for s in current_skills):
+        current_skills.append(new_skill)
+        profile.skills = current_skills
+        db.flush()
+
+    sync_student_skills(db, current_user.roll_number)
+    db.commit()
+    db.refresh(profile)
+
+    return schemas.StudentProfileDetailResponse(
+        id=profile.id,
+        roll_number=profile.roll_number,
+        official_name=tnp_record.official_name,
+        official_cgpa=tnp_record.official_cgpa,
+        branch=tnp_record.branch,
+        resume_text=profile.resume_text,
+        skills=profile.skills or [],
+        is_verified=profile.is_verified
+    )
+
+@router.delete("/skills/{skill_name}", response_model=schemas.StudentProfileDetailResponse, status_code=status.HTTP_200_OK)
+def remove_student_skill(
+    skill_name: str,
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_student)
+):
+    if not current_user.roll_number:
+        raise HTTPException(status_code=400, detail="Student profile is not linked to a roll number.")
+
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == current_user.roll_number).first()
+    tnp_record = db.query(models.TnPMasterData).filter(models.TnPMasterData.roll_number == current_user.roll_number).first()
+    if not profile or not tnp_record:
+        raise HTTPException(status_code=404, detail="Student profile not found.")
+
+    target = skill_name.strip().lower()
+    current_skills = [s for s in (profile.skills or []) if s.lower() != target]
+    profile.skills = current_skills
+    db.flush()
+
+    # Also remove from StudentSkillMap
+    canonical = db.query(models.CanonicalSkill).filter(func.lower(models.CanonicalSkill.name) == target).first()
+    if canonical:
+        db.query(models.StudentSkillMap).filter(
+            models.StudentSkillMap.roll_number == current_user.roll_number,
+            models.StudentSkillMap.skill_id == canonical.id
+        ).delete()
+
+    db.commit()
+    db.refresh(profile)
+
+    return schemas.StudentProfileDetailResponse(
+        id=profile.id,
+        roll_number=profile.roll_number,
+        official_name=tnp_record.official_name,
+        official_cgpa=tnp_record.official_cgpa,
+        branch=tnp_record.branch,
+        resume_text=profile.resume_text,
+        skills=profile.skills or [],
         is_verified=profile.is_verified
     )
 
@@ -137,15 +291,15 @@ async def parse_student_resume(
 
         db.flush()
 
-        # --- NEW PHASE 2: DETERMINISTIC SKILL NORMALIZATION ---
-        if is_verified:
-            recognized, unrecognized = normalize_skills(skills_list)
-
-            if unrecognized:
-                logging.warning(f"Unrecognized skills for {roll_number} requiring manual review: {unrecognized}")
-
-            if recognized:
-                map_student_skills(db, roll_number, recognized)
+        # --- DETERMINISTIC SKILL NORMALIZATION ---
+        recognized, unrecognized = normalize_skills(skills_list)
+        all_skills_to_map = set(recognized)
+        for raw in unrecognized:
+            cleaned = clean_skill_string(raw)
+            if len(cleaned) > 1:
+                all_skills_to_map.add(raw.strip())
+        if all_skills_to_map:
+            map_student_skills(db, roll_number, all_skills_to_map)
         # ------------------------------------------------------
 
         db.commit()
@@ -206,11 +360,8 @@ async def get_recommended_jobs(
 
     eligible_job_ids = [job.id for job in eligible_jobs]
 
-    # 5. Get canonical student skills from student_skill_map
-    student_skills_query = db.query(models.CanonicalSkill.name).join(
-        models.StudentSkillMap, models.CanonicalSkill.id == models.StudentSkillMap.skill_id
-    ).filter(models.StudentSkillMap.roll_number == roll_number).all()
-    student_skills = {s[0] for s in student_skills_query}
+    # 5. Get canonical student skills (auto-synced)
+    student_skills = sync_student_skills(db, roll_number)
 
     # 6. Get canonical requirements for all eligible jobs in a single batched query
     job_reqs_query = db.query(
@@ -280,23 +431,28 @@ def get_student_job_career_view(
 
     # 3. Construct Qualitative Prompt for Groq (Learning Path & Resume Advice Only)
     prompt = f"""
-    You are an expert technical recruiter and career coach.
-    Based on the deterministic skill gap analysis provided below, generate actionable career advice.
-    Do NOT recalculate or change the skills or match percentage.
-
+    You are an expert technical placement mentor and career advisor.
+    The student is preparing for the following role:
     Company: {job.company_name}
     Role: {job.role}
     Job Description: {job.jd_text}
 
-    Student's Matched Skills: {matched_skills}
-    Student's Missing Skills: {missing_skills}
+    Student's Currently Matched Skills: {matched_skills if matched_skills else 'None'}
+    Student's Missing Skills: {missing_skills if missing_skills else 'None (Fully Qualified)'}
 
-    Return ONLY a valid JSON object. Do not include markdown formatting.
+    Create a structured, highly actionable career preparation roadmap and learning path.
+    For missing skills, specify concrete topics, tools, and hands-on practice recommendations to master them.
+    If there are no missing skills, provide advanced technical interview readiness and system design tips.
 
-    Required JSON structure:
+    Return ONLY a valid JSON object without markdown formatting.
+    Format:
     {{
-        "learning_path": ["Step 1 to bridge the gap", "Step 2", "Step 3"],
-        "resume_tailoring_tip": "One specific tip on how to reword their resume for this company."
+        "learning_path": [
+            "Milestone 1: [Core Fundamentals & Practical Implementation for missing skills]",
+            "Milestone 2: [End-to-end Project & Architecture Integration]",
+            "Milestone 3: [Interview Readiness, Coding Patterns & Technical Optimization]"
+        ],
+        "resume_tailoring_tip": "Specific tip on projects, keywords, and quantifiable achievements to emphasize for {job.company_name}."
     }}
     """
 

@@ -3,6 +3,29 @@ from sqlalchemy.sql import func
 from typing import Set, Dict, List, Any
 from fastapi import HTTPException, status
 from app import models
+from .skill_normalizer import normalize_skills, clean_skill_string
+
+def sync_student_skills(db: Session, roll_number: str) -> Set[str]:
+    """Ensures student profile skills are normalized and present in StudentSkillMap."""
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == roll_number).first()
+    if not profile or not profile.skills:
+        return set()
+
+    recognized, unrecognized = normalize_skills(profile.skills)
+    all_skills_to_map = set(recognized)
+    for raw in unrecognized:
+        cleaned = clean_skill_string(raw)
+        if len(cleaned) > 1:
+            all_skills_to_map.add(raw.strip())
+
+    if all_skills_to_map:
+        map_student_skills(db, roll_number, all_skills_to_map)
+        db.flush()
+
+    student_skills_query = db.query(models.CanonicalSkill.name).join(
+        models.StudentSkillMap, models.CanonicalSkill.id == models.StudentSkillMap.skill_id
+    ).filter(models.StudentSkillMap.roll_number == roll_number).all()
+    return {s[0] for s in student_skills_query}
 
 def get_or_create_canonical_skills(db: Session, canonical_names: Set[str]) -> Dict[str, int]:
     """Queries existing canonical skills and flushes new ones to the DB in one batch."""
@@ -120,11 +143,8 @@ def perform_skill_gap_analysis(db: Session, roll_number: str, job_id: int) -> Di
             detail="Job drive is inactive."
         )
 
-    # 4. Retrieve canonical student skills
-    student_skills_query = db.query(models.CanonicalSkill.name).join(
-        models.StudentSkillMap, models.CanonicalSkill.id == models.StudentSkillMap.skill_id
-    ).filter(models.StudentSkillMap.roll_number == roll_number).all()
-    student_skills = {s[0] for s in student_skills_query}
+    # 4. Retrieve canonical student skills (auto-synced from profile)
+    student_skills = sync_student_skills(db, roll_number)
 
     # 5. Retrieve canonical job requirements
     job_skills_query = db.query(models.CanonicalSkill.name).join(

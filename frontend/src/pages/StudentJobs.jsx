@@ -10,7 +10,7 @@ import { EmptyState, ErrorState } from '../components/ui/States';
 import { Modal } from '../components/ui/Modal';
 import { Alert } from '../components/ui/Alert';
 import { Input } from '../components/ui/Input';
-import { Briefcase, Building2, GraduationCap, CheckCircle2, AlertCircle, Info, BrainCircuit, ExternalLink, Calendar, Search } from 'lucide-react';
+import { Briefcase, Building2, GraduationCap, CheckCircle2, AlertCircle, Info, BrainCircuit, ExternalLink, Calendar, Search, Plus } from 'lucide-react';
 
 const StudentJobs = () => {
   const { user } = useContext(AuthContext);
@@ -41,6 +41,25 @@ const StudentJobs = () => {
   const [careerView, setCareerView] = useState(null);
   const [loadingCareerView, setLoadingCareerView] = useState(false);
   const [errorCareerView, setErrorCareerView] = useState(null);
+  const [addingSkillName, setAddingSkillName] = useState(null);
+  const [completedSteps, setCompletedSteps] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pip_learning_progress');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const toggleStep = (stepText) => {
+    setCompletedSteps(prev => {
+      const updated = { ...prev, [stepText]: !prev[stepText] };
+      try {
+        localStorage.setItem('pip_learning_progress', JSON.stringify(updated));
+      } catch (e) {}
+      return updated;
+    });
+  };
 
   // Application State
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -119,6 +138,19 @@ const StudentJobs = () => {
       setErrorCareerView(err.response?.data?.detail || "Failed to load career view.");
     } finally {
       setLoadingCareerView(false);
+    }
+  };
+
+  const handleAddSkillFromCareerFit = async (skillName) => {
+    try {
+      setAddingSkillName(skillName);
+      await client.post('/student/skills', { skill: skillName });
+      await handleViewCareerFit();
+      fetchRecommendations();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Failed to add skill.");
+    } finally {
+      setAddingSkillName(null);
     }
   };
 
@@ -272,13 +304,29 @@ const StudentJobs = () => {
           <Card><CardContent><ErrorState message={errorAll} onRetry={fetchAllJobs} /></CardContent></Card>
         ) : filteredJobs.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredJobs.map((job) => (
-              <Card key={`all-${job.job_id}`} className="flex flex-col h-full">
+            {filteredJobs.map((job) => {
+              const recMatch = recommendedJobs.find(r => r.job_id === job.job_id);
+              const matchPct = recMatch ? recMatch.match_percentage : (job.match_percentage ?? 0);
+
+              return (
+              <Card key={`all-${job.job_id}`} className="flex flex-col h-full hover:border-indigo-200 transition-colors">
                 <CardHeader className="pb-3 border-b border-slate-100">
-                  <CardTitle className="truncate text-lg" title={job.role}>{job.role}</CardTitle>
-                  <p className="text-sm text-slate-500 font-medium truncate flex items-center gap-1 mt-1" title={job.company_name}>
-                    <Building2 className="w-4 h-4" /> {job.company_name}
-                  </p>
+                  <div className="flex justify-between items-start">
+                    <div className="min-w-0 pr-2">
+                      <CardTitle className="truncate text-lg" title={job.role}>{job.role}</CardTitle>
+                      <p className="text-sm text-slate-500 font-medium truncate flex items-center gap-1 mt-1" title={job.company_name}>
+                        <Building2 className="w-4 h-4" /> {job.company_name}
+                      </p>
+                    </div>
+                    {matchPct !== null && (
+                      <Badge 
+                        variant={matchPct >= 60 ? "success" : matchPct > 0 ? "warning" : "outline"} 
+                        className="whitespace-nowrap shrink-0"
+                      >
+                        {matchPct}% Match
+                      </Badge>
+                    )}
+                  </div>
                 </CardHeader>
                 <CardContent className="pt-4 flex-1 space-y-4">
                   <div className="flex items-center gap-2 text-sm text-slate-600">
@@ -309,7 +357,8 @@ const StudentJobs = () => {
                   </Button>
                 </CardFooter>
               </Card>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <Card>
@@ -396,39 +445,107 @@ const StudentJobs = () => {
                   </div>
                   
                   <div className="p-4 space-y-4 bg-white">
+                    {/* Compatibility Progress Bar */}
+                    <div className="space-y-1.5 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                      <div className="flex justify-between text-xs font-semibold text-slate-700">
+                        <span>Placement Compatibility & Skill Coverage</span>
+                        <span>{careerView.match_percentage}%</span>
+                      </div>
+                      <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <div
+                          className={`h-2 rounded-full transition-all duration-500 ${
+                            careerView.match_percentage >= 70 ? 'bg-emerald-500' :
+                            careerView.match_percentage >= 40 ? 'bg-indigo-500' : 'bg-amber-500'
+                          }`}
+                          style={{ width: `${careerView.match_percentage}%` }}
+                        />
+                      </div>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Matched Skills</p>
                         {careerView.matched_skills?.length > 0 ? (
                           <div className="flex flex-wrap gap-1.5">
-                            {careerView.matched_skills.map((s, i) => <Badge key={i} variant="primary">{s}</Badge>)}
+                            {careerView.matched_skills.map((s, i) => (
+                              <Badge key={i} variant="primary" className="bg-indigo-50 text-indigo-700 border-indigo-200">
+                                ✓ {s}
+                              </Badge>
+                            ))}
                           </div>
                         ) : (
-                          <span className="text-sm text-slate-500">None</span>
+                          <span className="text-xs text-slate-500 italic">None matched yet</span>
                         )}
                       </div>
                       <div>
                         <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Missing Skills</p>
                         {careerView.missing_skills?.length > 0 ? (
                           <div className="flex flex-wrap gap-1.5">
-                            {careerView.missing_skills.map((s, i) => <Badge key={i} variant="outline" className="text-slate-600">{s}</Badge>)}
+                            {careerView.missing_skills.map((s, i) => (
+                              <span
+                                key={i}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-50 text-slate-700 text-xs border border-slate-200"
+                              >
+                                <span>{s}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleAddSkillFromCareerFit(s)}
+                                  disabled={addingSkillName === s}
+                                  className="text-indigo-600 hover:text-indigo-800 font-semibold text-[11px] hover:underline"
+                                  title={`I know ${s} - Add to my skills`}
+                                >
+                                  {addingSkillName === s ? "..." : "+ Add"}
+                                </button>
+                              </span>
+                            ))}
                           </div>
                         ) : (
-                          <span className="text-sm text-slate-500">None</span>
+                          <span className="text-xs text-emerald-600 font-medium">All required skills matched!</span>
                         )}
                       </div>
                     </div>
 
                     {careerView.learning_path && careerView.learning_path.length > 0 && (
                       <div className="pt-2">
-                        <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Recommended Learning Path</p>
-                        <ul className="space-y-2">
-                          {careerView.learning_path.map((step, idx) => (
-                            <li key={idx} className="flex gap-2 text-sm text-slate-700 bg-slate-50 p-2 rounded border border-slate-100">
-                              <span className="font-bold text-indigo-600">{idx + 1}.</span> {step}
-                            </li>
-                          ))}
-                        </ul>
+                        <div className="flex items-center justify-between mb-2">
+                          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            Interactive Learning Roadmap & Career Guidance
+                          </p>
+                          <span className="text-xs text-indigo-600 font-medium">
+                            {careerView.learning_path.filter(s => completedSteps[s]).length} of {careerView.learning_path.length} completed
+                          </span>
+                        </div>
+                        <div className="space-y-2">
+                          {careerView.learning_path.map((step, idx) => {
+                            const isDone = !!completedSteps[step];
+                            return (
+                              <div
+                                key={idx}
+                                className={`flex items-start gap-2.5 p-3 rounded-lg border transition-colors ${
+                                  isDone ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'
+                                }`}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => toggleStep(step)}
+                                  className="mt-0.5 shrink-0 focus:outline-none"
+                                  title={isDone ? "Mark as in-progress" : "Mark as completed"}
+                                >
+                                  {isDone ? (
+                                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                                  ) : (
+                                    <div className="w-4 h-4 rounded-full border-2 border-slate-300 hover:border-indigo-500 flex items-center justify-center text-[9px] font-bold text-slate-500">
+                                      {idx + 1}
+                                    </div>
+                                  )}
+                                </button>
+                                <span className={`text-sm ${isDone ? 'line-through text-slate-500' : 'text-slate-800'}`}>
+                                  {step}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     )}
 

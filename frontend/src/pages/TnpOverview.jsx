@@ -51,6 +51,7 @@ const TnpOverview = () => {
   const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
   const [linkModalRoll, setLinkModalRoll] = useState('');
   const [linkedRollNumbers, setLinkedRollNumbers] = useState(() => new Set());
+  const [verifyingRoll, setVerifyingRoll] = useState(null);
 
   const fetchData = async () => {
     try {
@@ -66,6 +67,21 @@ const TnpOverview = () => {
   useEffect(() => {
     fetchData();
   }, []);
+
+  const handleToggleVerify = async (rollNumber, newStatus) => {
+    setVerifyingRoll(rollNumber);
+    try {
+      await client.put(`/tnp/students/${rollNumber}/verify?verified=${newStatus}`);
+      if (selectedStudent && selectedStudent.roll_number === rollNumber) {
+        setSelectedStudent({ ...selectedStudent, verified: newStatus });
+      }
+      await fetchData();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Failed to update verification status.");
+    } finally {
+      setVerifyingRoll(null);
+    }
+  };
 
   const fetchStudentDetails = async (rollNumber) => {
     setDetailsLoading(true);
@@ -363,6 +379,27 @@ const TnpOverview = () => {
                     <p><strong>CGPA:</strong> {selectedStudent.cgpa.toFixed(2)}</p>
                     <p><strong>Skill Coverage:</strong> {selectedStudent.score_breakdown.skill_coverage_percentage.toFixed(1)}% of required canonical skills are met across available job drives.</p>
                     <p><strong>Verification:</strong> {selectedStudent.verified ? "Profile officially verified by T&P." : "Profile pending official verification (Caps score impact)."}</p>
+                  </div>
+
+                  <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-lg">
+                    <div>
+                      <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Official Verification</div>
+                      <div className="text-sm text-slate-700 mt-0.5">
+                        {selectedStudent.verified ? (
+                          <span className="text-emerald-700 font-medium">Verified by T&P administration</span>
+                        ) : (
+                          <span className="text-amber-700 font-medium">Unverified — Student submitted profile awaiting review</span>
+                        )}
+                      </div>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant={selectedStudent.verified ? "secondary" : "default"}
+                      onClick={() => handleToggleVerify(selectedStudent.roll_number, !selectedStudent.verified)}
+                      isLoading={verifyingRoll === selectedStudent.roll_number}
+                    >
+                      {selectedStudent.verified ? "Mark Unverified" : "Verify Student"}
+                    </Button>
                   </div>
 
                   <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-lg">

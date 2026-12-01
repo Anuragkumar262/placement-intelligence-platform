@@ -4,13 +4,13 @@ import random
 import logging
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
-from groq import Groq
 from dotenv import load_dotenv
 from .. import models, schemas, database
 from ..oauth2 import get_current_student
+from ..services.groq_client import LazyGroqClient
 
 load_dotenv()
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+client = LazyGroqClient()
 
 router = APIRouter(prefix="/tests", tags=["Mock Tests"])
 
@@ -19,6 +19,11 @@ from datetime import datetime, timedelta, timezone
 @router.get("/generate/{category}", response_model=schemas.TestSessionResponse, status_code=status.HTTP_200_OK)
 def generate_ai_test(category: str, limit: int = Query(5, ge=1, le=20), db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
     """Fetches questions from DB. If empty, AI generates company-specific questions on the fly."""
+    if not current_user.roll_number:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please complete your student profile and link your roll number before taking mock tests."
+        )
 
     # 0. Check for an existing active session
     existing_session = db.query(models.TestSession).filter(
@@ -151,6 +156,9 @@ def generate_ai_test(category: str, limit: int = Query(5, ge=1, le=20), db: Sess
             # Re-fetch the newly populated questions
             existing_questions = db.query(models.AptitudeQuestion).filter(models.AptitudeQuestion.category == category).all()
 
+        except HTTPException:
+            db.rollback()
+            raise
         except Exception as e:
             db.rollback()
             logging.exception("AI test generation failed")
@@ -190,6 +198,8 @@ def generate_ai_test(category: str, limit: int = Query(5, ge=1, le=20), db: Sess
 @router.post("/submit", status_code=status.HTTP_200_OK)
 def submit_test(submission: schemas.TestSubmission, db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):
     """Grades the test securely on the backend using the TestSession as the source of truth."""
+    if not current_user.roll_number:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Please complete your student profile and link your roll number.")
 
     # 1. Fetch session and lock it to prevent double-submit
     session = db.query(models.TestSession).filter(models.TestSession.id == submission.session_id).with_for_update().first()
@@ -224,6 +234,7 @@ def submit_test(submission: schemas.TestSubmission, db: Session = Depends(databa
     # 6 & 7. Answer validation and scoring
     allowed_options = {"A", "B", "C", "D"}
     correct_count = 0
+    results_breakdown = []
 
     for q_id in session.question_ids:
         raw_ans = submission.answers.get(q_id)
@@ -240,8 +251,37 @@ def submit_test(submission: schemas.TestSubmission, db: Session = Depends(databa
             db.rollback()
             raise HTTPException(status_code=500, detail="Database integrity error: assigned question missing.")
 
-        if question.correct_option.strip().upper() == clean_ans:
+        correct_key = question.correct_option.strip().upper()
+        is_correct = (correct_key == clean_ans)
+        if is_correct:
             correct_count += 1
+
+        opt_dict = {
+            "A": question.option_a,
+            "B": question.option_b,
+            "C": question.option_c,
+            "D": question.option_d,
+        }
+
+        correct_text = opt_dict.get(correct_key, "")
+        user_text = opt_dict.get(clean_ans, "")
+        
+        if is_correct:
+            explanation = f"Option {correct_key} ('{correct_text}') is correct. Great job!"
+        else:
+            explanation = f"Option {correct_key} ('{correct_text}') is the correct choice. You selected Option {clean_ans} ('{user_text}')."
+
+        results_breakdown.append({
+            "question_id": q_id,
+            "question_text": question.question_text,
+            "user_answer": clean_ans,
+            "correct_answer": correct_key,
+            "is_correct": is_correct,
+            "user_answer_text": user_text,
+            "correct_answer_text": correct_text,
+            "options": opt_dict,
+            "explanation": explanation
+        })
 
     # 8. Server-side scoring
     total_questions = len(session.question_ids)
@@ -267,7 +307,10 @@ def submit_test(submission: schemas.TestSubmission, db: Session = Depends(databa
         "status": "success",
         "score_percentage": score_percentage,
         "category": session.category,
-        "message": "Test submitted successfully."
+        "message": "Test submitted successfully.",
+        "results_breakdown": results_breakdown,
+        "total_questions": total_questions,
+        "correct_count": correct_count
     }
 @router.get("/history", response_model=schemas.TestHistoryListResponse, status_code=status.HTTP_200_OK)
 def get_test_history(db: Session = Depends(database.get_db), current_user: models.User = Depends(get_current_student)):

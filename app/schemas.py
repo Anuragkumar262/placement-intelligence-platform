@@ -7,6 +7,14 @@ import math
 class UserCreate(BaseModel):
     email: str = Field(..., max_length=254)
     password: str
+    role: Optional[str] = "student"
+    full_name: Optional[str] = None
+    roll_number: Optional[str] = None
+    branch: Optional[str] = None
+    cgpa: Optional[float] = None
+    employee_id: Optional[str] = None
+    designation: Optional[str] = None
+    college_name: Optional[str] = None
 
     @field_validator('password')
     @classmethod
@@ -26,6 +34,15 @@ class UserResponse(BaseModel):
         from_attributes = True
 
 # Input Schema for T&P Bulk Upload
+class StudentLinkProfileRequest(BaseModel):
+    roll_number: str
+    full_name: str
+    branch: str
+    cgpa: Optional[float] = None
+
+class StudentSkillAddRequest(BaseModel):
+    skill: str
+
 class TnPMasterCreate(BaseModel):
     roll_number: str
     official_name: str
@@ -105,6 +122,7 @@ class QuestionResponse(BaseModel):
     option_b: str
     option_c: str
     option_d: str
+    correct_option: Optional[str] = None
 
     class Config:
         from_attributes = True

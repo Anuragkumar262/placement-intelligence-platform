@@ -1,4 +1,19 @@
 ﻿venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 .env
+scratch/
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw downloaded binary reports
+data/raw/*.pdf
+
+# Non-runtime reports, research artifacts, and extracted media
+extracted_assets/
+report_assets/
+research_audit/
+IEEE_Placement_Research_Paper/
+*.docx

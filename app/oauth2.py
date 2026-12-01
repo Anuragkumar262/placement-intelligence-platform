@@ -1,5 +1,6 @@
 import os
 import jwt
+from typing import Optional
 from datetime import datetime, timedelta, timezone
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
@@ -56,6 +57,22 @@ def get_current_student(current_user: models.User = Depends(get_current_user), d
     return current_user
 
 def get_current_tnp_admin(current_user: models.User = Depends(get_current_user)):
-    if current_user.role not in ["tnp", "admin"]:
+    user_role = (current_user.role or "").strip().lower()
+    if user_role not in ["tnp", "tpo", "admin"]:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not authorized to access this resource")
     return current_user
+
+oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="auth/login", auto_error=False)
+
+def get_optional_current_user(token: Optional[str] = Depends(oauth2_scheme_optional), db: Session = Depends(database.get_db)):
+    if not token:
+        return None
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        user_id: int = payload.get("user_id")
+        if user_id is None:
+            return None
+        return db.query(models.User).filter(models.User.id == user_id).first()
+    except Exception:
+        return None
+

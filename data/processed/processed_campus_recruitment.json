@@ -1,0 +1,4321 @@
+{
+  "source_file": "Placement_Data_Full_Class.csv",
+  "total_rows_processed": 215,
+  "valid_records_count": 215,
+  "rejected_rows_count": 0,
+  "cohort_summary": {
+    "total_students": 215,
+    "placed_count": 148,
+    "unplaced_count": 67,
+    "placement_rate_pct": 68.84,
+    "placed_salary_metrics_lpa": {
+      "sample_size": 148,
+      "min_lpa": 2.0,
+      "max_lpa": 9.4,
+      "avg_lpa": 2.89,
+      "median_lpa": 2.65
+    }
+  },
+  "records": [
+    {
+      "source_row": 2,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 91.0,
+        "undergraduate_degree": 58.0,
+        "employability_test": 55.0,
+        "postgraduate_mba": 58.8
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 270000.0,
+      "offered_salary_lpa": 2.7,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 3,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 79.33,
+        "higher_secondary_12th": 78.33,
+        "undergraduate_degree": 77.48,
+        "employability_test": 86.5,
+        "postgraduate_mba": 66.28
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 200000.0,
+      "offered_salary_lpa": 2.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 4,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 65.0,
+        "higher_secondary_12th": 68.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 75.0,
+        "postgraduate_mba": 57.8
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 5,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 56.0,
+        "higher_secondary_12th": 52.0,
+        "undergraduate_degree": 52.0,
+        "employability_test": 66.0,
+        "postgraduate_mba": 59.43
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 6,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 85.8,
+        "higher_secondary_12th": 73.6,
+        "undergraduate_degree": 73.3,
+        "employability_test": 96.8,
+        "postgraduate_mba": 55.5
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 425000.0,
+      "offered_salary_lpa": 4.25,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 7,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 55.0,
+        "higher_secondary_12th": 49.8,
+        "undergraduate_degree": 67.25,
+        "employability_test": 55.0,
+        "postgraduate_mba": 51.58
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 8,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 46.0,
+        "higher_secondary_12th": 49.2,
+        "undergraduate_degree": 79.0,
+        "employability_test": 74.28,
+        "postgraduate_mba": 53.29
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 9,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 82.0,
+        "higher_secondary_12th": 64.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 67.0,
+        "postgraduate_mba": 62.14
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 252000.0,
+      "offered_salary_lpa": 2.52,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 10,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 79.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 91.34,
+        "postgraduate_mba": 61.29
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 231000.0,
+      "offered_salary_lpa": 2.31,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 11,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 58.0,
+        "higher_secondary_12th": 70.0,
+        "undergraduate_degree": 61.0,
+        "employability_test": 54.0,
+        "postgraduate_mba": 52.21
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 12,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 58.0,
+        "higher_secondary_12th": 61.0,
+        "undergraduate_degree": 60.0,
+        "employability_test": 62.0,
+        "postgraduate_mba": 60.85
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 260000.0,
+      "offered_salary_lpa": 2.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 13,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 69.6,
+        "higher_secondary_12th": 68.4,
+        "undergraduate_degree": 78.3,
+        "employability_test": 60.0,
+        "postgraduate_mba": 63.7
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 14,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 47.0,
+        "higher_secondary_12th": 55.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 62.0,
+        "postgraduate_mba": 65.04
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 15,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 77.0,
+        "higher_secondary_12th": 87.0,
+        "undergraduate_degree": 59.0,
+        "employability_test": 68.0,
+        "postgraduate_mba": 68.63
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 218000.0,
+      "offered_salary_lpa": 2.18,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 16,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 47.0,
+        "undergraduate_degree": 50.0,
+        "employability_test": 76.0,
+        "postgraduate_mba": 54.96
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 17,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 65.0,
+        "higher_secondary_12th": 75.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 72.0,
+        "postgraduate_mba": 64.66
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 200000.0,
+      "offered_salary_lpa": 2.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 18,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 66.2,
+        "undergraduate_degree": 65.6,
+        "employability_test": 60.0,
+        "postgraduate_mba": 62.54
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 19,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 55.0,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 67.28
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 20,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 66.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 68.0,
+        "postgraduate_mba": 64.08
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 21,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 60.0,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 70.0,
+        "employability_test": 50.48,
+        "postgraduate_mba": 77.89
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 236000.0,
+      "offered_salary_lpa": 2.36,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 22,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 65.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 50.0,
+        "postgraduate_mba": 56.7
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 265000.0,
+      "offered_salary_lpa": 2.65,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 23,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 79.0,
+        "higher_secondary_12th": 76.0,
+        "undergraduate_degree": 85.0,
+        "employability_test": 95.0,
+        "postgraduate_mba": 69.06
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 393000.0,
+      "offered_salary_lpa": 3.93,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 24,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 69.8,
+        "higher_secondary_12th": 60.8,
+        "undergraduate_degree": 72.23,
+        "employability_test": 55.53,
+        "postgraduate_mba": 68.81
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 360000.0,
+      "offered_salary_lpa": 3.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 25,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 77.4,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 64.74,
+        "employability_test": 92.0,
+        "postgraduate_mba": 63.62
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 26,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 76.5,
+        "higher_secondary_12th": 97.7,
+        "undergraduate_degree": 78.86,
+        "employability_test": 97.4,
+        "postgraduate_mba": 74.01
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 360000.0,
+      "offered_salary_lpa": 3.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 27,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 52.58,
+        "higher_secondary_12th": 54.6,
+        "undergraduate_degree": 50.2,
+        "employability_test": 76.0,
+        "postgraduate_mba": 65.33
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 28,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 71.0,
+        "higher_secondary_12th": 79.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 94.0,
+        "postgraduate_mba": 57.55
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 29,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 68.0,
+        "postgraduate_mba": 57.69
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 265000.0,
+      "offered_salary_lpa": 2.65,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 30,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 76.76,
+        "higher_secondary_12th": 76.5,
+        "undergraduate_degree": 67.5,
+        "employability_test": 73.35,
+        "postgraduate_mba": 64.15
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 350000.0,
+      "offered_salary_lpa": 3.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 31,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 58.0,
+        "employability_test": 77.0,
+        "postgraduate_mba": 51.29
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 32,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 64.0,
+        "higher_secondary_12th": 73.5,
+        "undergraduate_degree": 73.0,
+        "employability_test": 52.0,
+        "postgraduate_mba": 56.7
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 33,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 53.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 64.0,
+        "postgraduate_mba": 58.32
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 34,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 61.0,
+        "higher_secondary_12th": 81.0,
+        "undergraduate_degree": 66.4,
+        "employability_test": 50.89,
+        "postgraduate_mba": 62.21
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 278000.0,
+      "offered_salary_lpa": 2.78,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 35,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 87.0,
+        "higher_secondary_12th": 65.0,
+        "undergraduate_degree": 81.0,
+        "employability_test": 88.0,
+        "postgraduate_mba": 72.78
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 260000.0,
+      "offered_salary_lpa": 2.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 36,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 51.0,
+        "undergraduate_degree": 52.0,
+        "employability_test": 68.44,
+        "postgraduate_mba": 62.77
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 37,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 69.0,
+        "higher_secondary_12th": 78.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 71.0,
+        "postgraduate_mba": 62.74
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 38,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 51.0,
+        "higher_secondary_12th": 44.0,
+        "undergraduate_degree": 57.0,
+        "employability_test": 64.0,
+        "postgraduate_mba": 51.45
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 39,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 79.0,
+        "higher_secondary_12th": 76.0,
+        "undergraduate_degree": 65.6,
+        "employability_test": 58.0,
+        "postgraduate_mba": 55.47
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 320000.0,
+      "offered_salary_lpa": 3.2,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 40,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 58.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 53.7,
+        "postgraduate_mba": 56.86
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 41,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 81.0,
+        "higher_secondary_12th": 68.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 93.0,
+        "postgraduate_mba": 62.56
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 411000.0,
+      "offered_salary_lpa": 4.11,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 42,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 78.0,
+        "higher_secondary_12th": 77.0,
+        "undergraduate_degree": 80.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 66.72
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 287000.0,
+      "offered_salary_lpa": 2.87,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 43,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 74.0,
+        "higher_secondary_12th": 63.16,
+        "undergraduate_degree": 65.0,
+        "employability_test": 65.0,
+        "postgraduate_mba": 69.76
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 44,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 49.0,
+        "higher_secondary_12th": 39.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 63.0,
+        "postgraduate_mba": 51.21
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 45,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 87.0,
+        "higher_secondary_12th": 87.0,
+        "undergraduate_degree": 68.0,
+        "employability_test": 95.0,
+        "postgraduate_mba": 62.9
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 46,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 77.0,
+        "higher_secondary_12th": 73.0,
+        "undergraduate_degree": 81.0,
+        "employability_test": 89.0,
+        "postgraduate_mba": 69.7
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 200000.0,
+      "offered_salary_lpa": 2.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 47,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 76.0,
+        "higher_secondary_12th": 64.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 58.0,
+        "postgraduate_mba": 66.53
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 48,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 70.89,
+        "higher_secondary_12th": 71.98,
+        "undergraduate_degree": 65.6,
+        "employability_test": 68.0,
+        "postgraduate_mba": 71.63
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 49,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 57.0,
+        "employability_test": 78.0,
+        "postgraduate_mba": 54.55
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 204000.0,
+      "offered_salary_lpa": 2.04,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 50,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 68.0,
+        "employability_test": 64.0,
+        "postgraduate_mba": 62.46
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 51,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 50.0,
+        "higher_secondary_12th": 37.0,
+        "undergraduate_degree": 52.0,
+        "employability_test": 65.0,
+        "postgraduate_mba": 56.11
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 52,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 75.2,
+        "higher_secondary_12th": 73.2,
+        "undergraduate_degree": 68.4,
+        "employability_test": 65.0,
+        "postgraduate_mba": 62.98
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 200000.0,
+      "offered_salary_lpa": 2.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 53,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 54.4,
+        "higher_secondary_12th": 61.12,
+        "undergraduate_degree": 56.2,
+        "employability_test": 67.0,
+        "postgraduate_mba": 62.65
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 54,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 40.89,
+        "higher_secondary_12th": 45.83,
+        "undergraduate_degree": 53.0,
+        "employability_test": 71.2,
+        "postgraduate_mba": 65.49
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 55,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 80.0,
+        "higher_secondary_12th": 70.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 87.0,
+        "postgraduate_mba": 71.04
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 450000.0,
+      "offered_salary_lpa": 4.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 56,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 74.0,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 78.0,
+        "postgraduate_mba": 65.56
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 216000.0,
+      "offered_salary_lpa": 2.16,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 57,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 60.4,
+        "higher_secondary_12th": 66.6,
+        "undergraduate_degree": 65.0,
+        "employability_test": 71.0,
+        "postgraduate_mba": 52.71
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 220000.0,
+      "offered_salary_lpa": 2.2,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 58,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 71.4,
+        "undergraduate_degree": 61.4,
+        "employability_test": 68.0,
+        "postgraduate_mba": 66.88
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 59,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 68.0,
+        "higher_secondary_12th": 76.0,
+        "undergraduate_degree": 74.0,
+        "employability_test": 80.0,
+        "postgraduate_mba": 63.59
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 360000.0,
+      "offered_salary_lpa": 3.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 60,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 74.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 68.0,
+        "employability_test": 74.0,
+        "postgraduate_mba": 57.99
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 268000.0,
+      "offered_salary_lpa": 2.68,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 61,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 52.6,
+        "higher_secondary_12th": 65.58,
+        "undergraduate_degree": 72.11,
+        "employability_test": 57.6,
+        "postgraduate_mba": 56.66
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 265000.0,
+      "offered_salary_lpa": 2.65,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 62,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 74.0,
+        "higher_secondary_12th": 70.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 57.24
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 260000.0,
+      "offered_salary_lpa": 2.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 63,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 84.2,
+        "higher_secondary_12th": 73.4,
+        "undergraduate_degree": 66.89,
+        "employability_test": 61.6,
+        "postgraduate_mba": 62.48
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 64,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 86.5,
+        "higher_secondary_12th": 64.2,
+        "undergraduate_degree": 67.4,
+        "employability_test": 59.0,
+        "postgraduate_mba": 59.69
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 65,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 61.0,
+        "higher_secondary_12th": 70.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 68.5,
+        "postgraduate_mba": 59.5
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 66,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 80.0,
+        "higher_secondary_12th": 73.0,
+        "undergraduate_degree": 75.0,
+        "employability_test": 61.0,
+        "postgraduate_mba": 58.78
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 67,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 54.0,
+        "higher_secondary_12th": 47.0,
+        "undergraduate_degree": 57.0,
+        "employability_test": 89.69,
+        "postgraduate_mba": 57.1
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 68,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 83.0,
+        "higher_secondary_12th": 74.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 68.92,
+        "postgraduate_mba": 58.46
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 275000.0,
+      "offered_salary_lpa": 2.75,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 69,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 80.92,
+        "higher_secondary_12th": 78.5,
+        "undergraduate_degree": 67.0,
+        "employability_test": 68.71,
+        "postgraduate_mba": 60.99
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 275000.0,
+      "offered_salary_lpa": 2.75,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 70,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 69.7,
+        "higher_secondary_12th": 47.0,
+        "undergraduate_degree": 72.7,
+        "employability_test": 79.0,
+        "postgraduate_mba": 59.24
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 71,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 73.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 70.0,
+        "postgraduate_mba": 68.07
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 275000.0,
+      "offered_salary_lpa": 2.75,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 72,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 82.0,
+        "higher_secondary_12th": 61.0,
+        "undergraduate_degree": 62.0,
+        "employability_test": 89.0,
+        "postgraduate_mba": 65.45
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 360000.0,
+      "offered_salary_lpa": 3.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 73,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 75.0,
+        "higher_secondary_12th": 70.29,
+        "undergraduate_degree": 71.0,
+        "employability_test": 95.0,
+        "postgraduate_mba": 66.94
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 74,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 84.86,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 78.0,
+        "employability_test": 95.5,
+        "postgraduate_mba": 68.53
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 75,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 64.6,
+        "higher_secondary_12th": 83.83,
+        "undergraduate_degree": 71.72,
+        "employability_test": 86.0,
+        "postgraduate_mba": 59.75
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 218000.0,
+      "offered_salary_lpa": 2.18,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 76,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 56.6,
+        "higher_secondary_12th": 64.8,
+        "undergraduate_degree": 70.2,
+        "employability_test": 84.27,
+        "postgraduate_mba": 67.2
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 336000.0,
+      "offered_salary_lpa": 3.36,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 77,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 59.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 77.5,
+        "employability_test": 74.0,
+        "postgraduate_mba": 67.0
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 78,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 66.5,
+        "higher_secondary_12th": 70.4,
+        "undergraduate_degree": 71.93,
+        "employability_test": 61.0,
+        "postgraduate_mba": 64.27
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 230000.0,
+      "offered_salary_lpa": 2.3,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 79,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 64.0,
+        "higher_secondary_12th": 80.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 69.0,
+        "postgraduate_mba": 57.65
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 500000.0,
+      "offered_salary_lpa": 5.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 80,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 84.0,
+        "higher_secondary_12th": 90.9,
+        "undergraduate_degree": 64.5,
+        "employability_test": 86.04,
+        "postgraduate_mba": 59.42
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 270000.0,
+      "offered_salary_lpa": 2.7,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 81,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 69.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 75.0,
+        "postgraduate_mba": 67.99
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 82,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 69.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 67.0,
+        "postgraduate_mba": 62.35
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 83,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 81.7,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 67.0,
+        "employability_test": 86.0,
+        "postgraduate_mba": 70.2
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 84,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 74.0,
+        "employability_test": 82.0,
+        "postgraduate_mba": 60.44
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 85,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 84.0,
+        "higher_secondary_12th": 79.0,
+        "undergraduate_degree": 68.0,
+        "employability_test": 84.0,
+        "postgraduate_mba": 66.69
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 86,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 70.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 70.0,
+        "employability_test": 55.0,
+        "postgraduate_mba": 62.0
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 87,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 83.84,
+        "higher_secondary_12th": 89.83,
+        "undergraduate_degree": 77.2,
+        "employability_test": 78.74,
+        "postgraduate_mba": 76.18
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 400000.0,
+      "offered_salary_lpa": 4.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 88,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 67.0,
+        "postgraduate_mba": 57.03
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 220000.0,
+      "offered_salary_lpa": 2.2,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 89,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 59.6,
+        "higher_secondary_12th": 51.0,
+        "undergraduate_degree": 60.0,
+        "employability_test": 75.0,
+        "postgraduate_mba": 59.08
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 90,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 66.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 73.0,
+        "employability_test": 58.0,
+        "postgraduate_mba": 64.36
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 210000.0,
+      "offered_salary_lpa": 2.1,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 91,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 84.0,
+        "higher_secondary_12th": 75.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 62.0,
+        "postgraduate_mba": 62.36
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 210000.0,
+      "offered_salary_lpa": 2.1,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 92,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 85.0,
+        "higher_secondary_12th": 90.0,
+        "undergraduate_degree": 82.0,
+        "employability_test": 92.0,
+        "postgraduate_mba": 68.03
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 93,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 57.0,
+        "undergraduate_degree": 50.8,
+        "employability_test": 67.0,
+        "postgraduate_mba": 62.79
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 94,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 60.23,
+        "higher_secondary_12th": 69.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 72.0,
+        "postgraduate_mba": 59.47
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 230000.0,
+      "offered_salary_lpa": 2.3,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 95,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 54.0,
+        "employability_test": 72.0,
+        "postgraduate_mba": 55.41
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 96,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 58.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 53.88,
+        "postgraduate_mba": 54.97
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 260000.0,
+      "offered_salary_lpa": 2.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 97,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 78.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 95.46,
+        "postgraduate_mba": 62.16
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 420000.0,
+      "offered_salary_lpa": 4.2,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 98,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 76.0,
+        "higher_secondary_12th": 70.0,
+        "undergraduate_degree": 76.0,
+        "employability_test": 66.0,
+        "postgraduate_mba": 64.44
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 99,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 70.5,
+        "higher_secondary_12th": 62.5,
+        "undergraduate_degree": 61.0,
+        "employability_test": 93.91,
+        "postgraduate_mba": 69.03
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 100,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 69.0,
+        "higher_secondary_12th": 73.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 70.0,
+        "postgraduate_mba": 57.31
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 220000.0,
+      "offered_salary_lpa": 2.2,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 101,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 54.0,
+        "higher_secondary_12th": 82.0,
+        "undergraduate_degree": 63.0,
+        "employability_test": 50.0,
+        "postgraduate_mba": 59.47
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 102,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 45.0,
+        "higher_secondary_12th": 57.0,
+        "undergraduate_degree": 58.0,
+        "employability_test": 56.39,
+        "postgraduate_mba": 64.95
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 103,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 72.0,
+        "undergraduate_degree": 68.0,
+        "employability_test": 78.0,
+        "postgraduate_mba": 60.44
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 380000.0,
+      "offered_salary_lpa": 3.8,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 104,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 77.0,
+        "higher_secondary_12th": 61.0,
+        "undergraduate_degree": 68.0,
+        "employability_test": 57.5,
+        "postgraduate_mba": 61.31
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 105,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 78.0,
+        "undergraduate_degree": 73.0,
+        "employability_test": 85.0,
+        "postgraduate_mba": 65.83
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 106,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 69.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 55.0,
+        "postgraduate_mba": 58.23
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 360000.0,
+      "offered_salary_lpa": 3.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 107,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 59.0,
+        "higher_secondary_12th": 64.0,
+        "undergraduate_degree": 58.0,
+        "employability_test": 85.0,
+        "postgraduate_mba": 55.3
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 108,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 61.08,
+        "higher_secondary_12th": 50.0,
+        "undergraduate_degree": 54.0,
+        "employability_test": 71.0,
+        "postgraduate_mba": 65.69
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 109,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 82.0,
+        "higher_secondary_12th": 90.0,
+        "undergraduate_degree": 83.0,
+        "employability_test": 80.0,
+        "postgraduate_mba": 73.52
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 200000.0,
+      "offered_salary_lpa": 2.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 110,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 61.0,
+        "higher_secondary_12th": 82.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 84.0,
+        "postgraduate_mba": 58.31
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 111,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 86.0,
+        "postgraduate_mba": 56.09
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 112,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 69.5,
+        "higher_secondary_12th": 70.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 57.2,
+        "postgraduate_mba": 54.8
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 113,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 51.0,
+        "higher_secondary_12th": 54.0,
+        "undergraduate_degree": 61.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 60.64
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 114,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 58.0,
+        "higher_secondary_12th": 61.0,
+        "undergraduate_degree": 61.0,
+        "employability_test": 58.0,
+        "postgraduate_mba": 53.94
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 115,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 73.96,
+        "higher_secondary_12th": 79.0,
+        "undergraduate_degree": 67.0,
+        "employability_test": 72.15,
+        "postgraduate_mba": 63.08
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 280000.0,
+      "offered_salary_lpa": 2.8,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 116,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 65.0,
+        "higher_secondary_12th": 68.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 53.7,
+        "postgraduate_mba": 55.01
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 117,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 89.0,
+        "postgraduate_mba": 60.5
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 216000.0,
+      "offered_salary_lpa": 2.16,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 118,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 68.2,
+        "higher_secondary_12th": 72.8,
+        "undergraduate_degree": 66.6,
+        "employability_test": 96.0,
+        "postgraduate_mba": 70.85
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 119,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 77.0,
+        "higher_secondary_12th": 75.0,
+        "undergraduate_degree": 73.0,
+        "employability_test": 80.0,
+        "postgraduate_mba": 67.05
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 120,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 76.0,
+        "higher_secondary_12th": 80.0,
+        "undergraduate_degree": 78.0,
+        "employability_test": 97.0,
+        "postgraduate_mba": 70.48
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 276000.0,
+      "offered_salary_lpa": 2.76,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 121,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 60.8,
+        "higher_secondary_12th": 68.4,
+        "undergraduate_degree": 64.6,
+        "employability_test": 82.66,
+        "postgraduate_mba": 64.34
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 940000.0,
+      "offered_salary_lpa": 9.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 122,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 58.0,
+        "higher_secondary_12th": 40.0,
+        "undergraduate_degree": 59.0,
+        "employability_test": 73.0,
+        "postgraduate_mba": 58.81
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 123,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 64.0,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 69.6,
+        "employability_test": 55.67,
+        "postgraduate_mba": 71.49
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 124,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 66.5,
+        "higher_secondary_12th": 66.8,
+        "undergraduate_degree": 69.3,
+        "employability_test": 80.4,
+        "postgraduate_mba": 71.0
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 236000.0,
+      "offered_salary_lpa": 2.36,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 125,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 74.0,
+        "higher_secondary_12th": 59.0,
+        "undergraduate_degree": 73.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 56.7
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 126,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 71.0,
+        "undergraduate_degree": 64.33,
+        "employability_test": 64.0,
+        "postgraduate_mba": 61.26
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 127,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 84.0,
+        "higher_secondary_12th": 73.0,
+        "undergraduate_degree": 73.0,
+        "employability_test": 75.0,
+        "postgraduate_mba": 73.33
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 350000.0,
+      "offered_salary_lpa": 3.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 128,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 79.0,
+        "higher_secondary_12th": 61.0,
+        "undergraduate_degree": 75.5,
+        "employability_test": 70.0,
+        "postgraduate_mba": 68.2
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 210000.0,
+      "offered_salary_lpa": 2.1,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 129,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 72.0,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 55.5,
+        "postgraduate_mba": 58.4
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 130,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 80.4,
+        "higher_secondary_12th": 73.4,
+        "undergraduate_degree": 77.72,
+        "employability_test": 81.2,
+        "postgraduate_mba": 76.26
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 400000.0,
+      "offered_salary_lpa": 4.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 131,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 76.7,
+        "higher_secondary_12th": 89.7,
+        "undergraduate_degree": 66.0,
+        "employability_test": 90.0,
+        "postgraduate_mba": 68.55
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 132,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 65.0,
+        "undergraduate_degree": 60.0,
+        "employability_test": 84.0,
+        "postgraduate_mba": 64.15
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 133,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 74.9,
+        "higher_secondary_12th": 57.0,
+        "undergraduate_degree": 62.0,
+        "employability_test": 80.0,
+        "postgraduate_mba": 60.78
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 360000.0,
+      "offered_salary_lpa": 3.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 134,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 68.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 74.4,
+        "postgraduate_mba": 53.49
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 135,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 64.0,
+        "undergraduate_degree": 77.0,
+        "employability_test": 65.0,
+        "postgraduate_mba": 60.98
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 136,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 77.44,
+        "higher_secondary_12th": 92.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 94.0,
+        "postgraduate_mba": 67.13
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 137,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 72.0,
+        "higher_secondary_12th": 56.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 55.6,
+        "postgraduate_mba": 65.63
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 200000.0,
+      "offered_salary_lpa": 2.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 138,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 47.0,
+        "higher_secondary_12th": 59.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 78.0,
+        "postgraduate_mba": 61.58
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 139,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 56.0,
+        "postgraduate_mba": 60.41
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 225000.0,
+      "offered_salary_lpa": 2.25,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 140,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 82.0,
+        "higher_secondary_12th": 64.0,
+        "undergraduate_degree": 73.0,
+        "employability_test": 96.0,
+        "postgraduate_mba": 71.77
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 141,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 77.0,
+        "higher_secondary_12th": 70.0,
+        "undergraduate_degree": 59.0,
+        "employability_test": 58.0,
+        "postgraduate_mba": 54.43
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 220000.0,
+      "offered_salary_lpa": 2.2,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 142,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 65.0,
+        "higher_secondary_12th": 64.8,
+        "undergraduate_degree": 69.5,
+        "employability_test": 56.0,
+        "postgraduate_mba": 56.94
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 265000.0,
+      "offered_salary_lpa": 2.65,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 143,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 66.0,
+        "higher_secondary_12th": 64.0,
+        "undergraduate_degree": 60.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 61.9
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 144,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 85.0,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 73.43,
+        "employability_test": 60.0,
+        "postgraduate_mba": 61.29
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 260000.0,
+      "offered_salary_lpa": 2.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 145,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 77.67,
+        "higher_secondary_12th": 64.89,
+        "undergraduate_degree": 70.67,
+        "employability_test": 89.0,
+        "postgraduate_mba": 60.39
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 146,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 50.0,
+        "undergraduate_degree": 61.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 58.52
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 147,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 89.4,
+        "higher_secondary_12th": 65.66,
+        "undergraduate_degree": 71.25,
+        "employability_test": 72.0,
+        "postgraduate_mba": 63.23
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 400000.0,
+      "offered_salary_lpa": 4.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 148,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 85.0,
+        "postgraduate_mba": 55.14
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 233000.0,
+      "offered_salary_lpa": 2.33,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 149,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 70.0,
+        "higher_secondary_12th": 74.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 83.0,
+        "postgraduate_mba": 62.28
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 150,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 77.0,
+        "higher_secondary_12th": 86.0,
+        "undergraduate_degree": 56.0,
+        "employability_test": 57.0,
+        "postgraduate_mba": 64.08
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 151,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 44.0,
+        "higher_secondary_12th": 58.0,
+        "undergraduate_degree": 55.0,
+        "employability_test": 64.25,
+        "postgraduate_mba": 58.54
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 152,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 71.0,
+        "higher_secondary_12th": 58.66,
+        "undergraduate_degree": 58.0,
+        "employability_test": 56.0,
+        "postgraduate_mba": 61.3
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 690000.0,
+      "offered_salary_lpa": 6.9,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 153,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 65.0,
+        "higher_secondary_12th": 65.0,
+        "undergraduate_degree": 75.0,
+        "employability_test": 83.0,
+        "postgraduate_mba": 58.87
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 270000.0,
+      "offered_salary_lpa": 2.7,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 154,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 75.4,
+        "higher_secondary_12th": 60.5,
+        "undergraduate_degree": 84.0,
+        "employability_test": 98.0,
+        "postgraduate_mba": 65.25
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 155,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 49.0,
+        "higher_secondary_12th": 59.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 86.0,
+        "postgraduate_mba": 62.48
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 340000.0,
+      "offered_salary_lpa": 3.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 156,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 53.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 60.0,
+        "employability_test": 70.0,
+        "postgraduate_mba": 53.2
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 157,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 51.57,
+        "higher_secondary_12th": 74.66,
+        "undergraduate_degree": 59.9,
+        "employability_test": 56.15,
+        "postgraduate_mba": 65.99
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 158,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 84.2,
+        "higher_secondary_12th": 69.4,
+        "undergraduate_degree": 65.0,
+        "employability_test": 80.0,
+        "postgraduate_mba": 52.72
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 255000.0,
+      "offered_salary_lpa": 2.55,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 159,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 66.5,
+        "higher_secondary_12th": 62.5,
+        "undergraduate_degree": 60.9,
+        "employability_test": 93.4,
+        "postgraduate_mba": 55.03
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 160,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 61.87
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 161,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 49.0,
+        "undergraduate_degree": 58.0,
+        "employability_test": 62.0,
+        "postgraduate_mba": 60.59
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 162,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 87.0,
+        "higher_secondary_12th": 74.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 75.0,
+        "postgraduate_mba": 72.29
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 163,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 55.6,
+        "higher_secondary_12th": 51.0,
+        "undergraduate_degree": 57.5,
+        "employability_test": 57.63,
+        "postgraduate_mba": 62.72
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 164,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 74.2,
+        "higher_secondary_12th": 87.6,
+        "undergraduate_degree": 77.25,
+        "employability_test": 75.2,
+        "postgraduate_mba": 66.06
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 285000.0,
+      "offered_salary_lpa": 2.85,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 165,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 64.0,
+        "employability_test": 75.0,
+        "postgraduate_mba": 66.46
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 500000.0,
+      "offered_salary_lpa": 5.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 166,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 67.16,
+        "higher_secondary_12th": 72.5,
+        "undergraduate_degree": 63.35,
+        "employability_test": 53.04,
+        "postgraduate_mba": 65.52
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 167,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.3,
+        "higher_secondary_12th": 78.33,
+        "undergraduate_degree": 74.0,
+        "employability_test": 80.0,
+        "postgraduate_mba": 74.56
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 168,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 60.0,
+        "employability_test": 63.0,
+        "postgraduate_mba": 52.38
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 169,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 67.9,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 67.0,
+        "employability_test": 58.1,
+        "postgraduate_mba": 75.71
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 170,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 48.0,
+        "higher_secondary_12th": 51.0,
+        "undergraduate_degree": 58.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 58.79
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 171,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 59.96,
+        "higher_secondary_12th": 42.16,
+        "undergraduate_degree": 61.26,
+        "employability_test": 54.48,
+        "postgraduate_mba": 65.48
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 172,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.4,
+        "higher_secondary_12th": 67.2,
+        "undergraduate_degree": 60.0,
+        "employability_test": 58.06,
+        "postgraduate_mba": 69.28
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 173,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 80.0,
+        "higher_secondary_12th": 80.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 63.79,
+        "postgraduate_mba": 66.04
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 290000.0,
+      "offered_salary_lpa": 2.9,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 174,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 58.0,
+        "undergraduate_degree": 56.0,
+        "employability_test": 84.0,
+        "postgraduate_mba": 52.64
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 175,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 52.0,
+        "undergraduate_degree": 55.0,
+        "employability_test": 67.0,
+        "postgraduate_mba": 59.32
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 176,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 73.24,
+        "higher_secondary_12th": 50.83,
+        "undergraduate_degree": 64.27,
+        "employability_test": 64.0,
+        "postgraduate_mba": 66.23
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 500000.0,
+      "offered_salary_lpa": 5.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 177,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 63.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 87.5,
+        "postgraduate_mba": 60.69
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 178,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 59.0,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 56.0,
+        "employability_test": 55.0,
+        "postgraduate_mba": 57.9
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 220000.0,
+      "offered_salary_lpa": 2.2,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 179,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 73.0,
+        "higher_secondary_12th": 97.0,
+        "undergraduate_degree": 79.0,
+        "employability_test": 89.0,
+        "postgraduate_mba": 70.81
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 650000.0,
+      "offered_salary_lpa": 6.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 180,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 68.0,
+        "higher_secondary_12th": 56.0,
+        "undergraduate_degree": 68.0,
+        "employability_test": 73.0,
+        "postgraduate_mba": 68.07
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 350000.0,
+      "offered_salary_lpa": 3.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 181,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 77.8,
+        "higher_secondary_12th": 64.0,
+        "undergraduate_degree": 64.2,
+        "employability_test": 75.5,
+        "postgraduate_mba": 72.14
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 182,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 65.0,
+        "higher_secondary_12th": 71.5,
+        "undergraduate_degree": 62.8,
+        "employability_test": 57.0,
+        "postgraduate_mba": 56.6
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 265000.0,
+      "offered_salary_lpa": 2.65,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 183,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 60.33,
+        "undergraduate_degree": 64.21,
+        "employability_test": 63.0,
+        "postgraduate_mba": 60.02
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 184,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 65.0,
+        "undergraduate_degree": 57.0,
+        "employability_test": 75.0,
+        "postgraduate_mba": 59.81
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 185,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 65.0,
+        "higher_secondary_12th": 77.0,
+        "undergraduate_degree": 69.0,
+        "employability_test": 60.0,
+        "postgraduate_mba": 61.82
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 276000.0,
+      "offered_salary_lpa": 2.76,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 186,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 56.28,
+        "higher_secondary_12th": 62.83,
+        "undergraduate_degree": 59.79,
+        "employability_test": 60.0,
+        "postgraduate_mba": 57.29
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 187,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 88.0,
+        "higher_secondary_12th": 72.0,
+        "undergraduate_degree": 78.0,
+        "employability_test": 82.0,
+        "postgraduate_mba": 71.43
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 252000.0,
+      "offered_salary_lpa": 2.52,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 188,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 64.0,
+        "undergraduate_degree": 61.0,
+        "employability_test": 55.0,
+        "postgraduate_mba": 62.93
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 189,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 78.5,
+        "higher_secondary_12th": 65.5,
+        "undergraduate_degree": 67.0,
+        "employability_test": 95.0,
+        "postgraduate_mba": 64.86
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 280000.0,
+      "offered_salary_lpa": 2.8,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 190,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 61.8,
+        "higher_secondary_12th": 47.0,
+        "undergraduate_degree": 54.38,
+        "employability_test": 57.0,
+        "postgraduate_mba": 56.13
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 191,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 54.0,
+        "higher_secondary_12th": 77.6,
+        "undergraduate_degree": 69.2,
+        "employability_test": 95.65,
+        "postgraduate_mba": 66.94
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 192,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 64.0,
+        "higher_secondary_12th": 70.2,
+        "undergraduate_degree": 61.0,
+        "employability_test": 50.0,
+        "postgraduate_mba": 62.5
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 193,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 61.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 72.0,
+        "postgraduate_mba": 61.01
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 264000.0,
+      "offered_salary_lpa": 2.64,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 194,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 65.2,
+        "higher_secondary_12th": 61.4,
+        "undergraduate_degree": 64.8,
+        "employability_test": 93.4,
+        "postgraduate_mba": 57.34
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 270000.0,
+      "offered_salary_lpa": 2.7,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 195,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Arts",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 60.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 56.0,
+        "employability_test": 80.0,
+        "postgraduate_mba": 56.63
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 196,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 52.0,
+        "higher_secondary_12th": 55.0,
+        "undergraduate_degree": 56.3,
+        "employability_test": 59.0,
+        "postgraduate_mba": 64.74
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 197,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 66.0,
+        "higher_secondary_12th": 76.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 84.0,
+        "postgraduate_mba": 58.95
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 275000.0,
+      "offered_salary_lpa": 2.75,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 198,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 72.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 77.5,
+        "employability_test": 78.0,
+        "postgraduate_mba": 54.48
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 199,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 83.96,
+        "higher_secondary_12th": 53.0,
+        "undergraduate_degree": 91.0,
+        "employability_test": 59.32,
+        "postgraduate_mba": 69.71
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 260000.0,
+      "offered_salary_lpa": 2.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 200,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Others",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 70.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 88.0,
+        "postgraduate_mba": 71.96
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 201,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 69.0,
+        "higher_secondary_12th": 65.0,
+        "undergraduate_degree": 57.0,
+        "employability_test": 73.0,
+        "postgraduate_mba": 55.8
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 265000.0,
+      "offered_salary_lpa": 2.65,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 202,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 69.0,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 87.55,
+        "postgraduate_mba": 52.81
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 203,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 54.2,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 58.0,
+        "employability_test": 79.0,
+        "postgraduate_mba": 58.44
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 204,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 70.0,
+        "higher_secondary_12th": 63.0,
+        "undergraduate_degree": 66.0,
+        "employability_test": 61.28,
+        "postgraduate_mba": 60.11
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 240000.0,
+      "offered_salary_lpa": 2.4,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 205,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 55.68,
+        "higher_secondary_12th": 61.33,
+        "undergraduate_degree": 56.87,
+        "employability_test": 66.0,
+        "postgraduate_mba": 58.3
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 260000.0,
+      "offered_salary_lpa": 2.6,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 206,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 74.0,
+        "higher_secondary_12th": 73.0,
+        "undergraduate_degree": 73.0,
+        "employability_test": 80.0,
+        "postgraduate_mba": 67.69
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 210000.0,
+      "offered_salary_lpa": 2.1,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 207,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 61.0,
+        "higher_secondary_12th": 62.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 62.0,
+        "postgraduate_mba": 56.81
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 250000.0,
+      "offered_salary_lpa": 2.5,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 208,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 41.0,
+        "higher_secondary_12th": 42.0,
+        "undergraduate_degree": 60.0,
+        "employability_test": 97.0,
+        "postgraduate_mba": 53.39
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 209,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 83.33,
+        "higher_secondary_12th": 78.0,
+        "undergraduate_degree": 61.0,
+        "employability_test": 88.56,
+        "postgraduate_mba": 71.55
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 300000.0,
+      "offered_salary_lpa": 3.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 210,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 43.0,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 92.66,
+        "postgraduate_mba": 62.92
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 211,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 72.0,
+        "undergraduate_degree": 65.0,
+        "employability_test": 67.0,
+        "postgraduate_mba": 56.49
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 216000.0,
+      "offered_salary_lpa": 2.16,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 212,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 80.6,
+        "higher_secondary_12th": 82.0,
+        "undergraduate_degree": 77.6,
+        "employability_test": 91.0,
+        "postgraduate_mba": 74.49
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 400000.0,
+      "offered_salary_lpa": 4.0,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 213,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Sci&Tech",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 58.0,
+        "higher_secondary_12th": 60.0,
+        "undergraduate_degree": 72.0,
+        "employability_test": 74.0,
+        "postgraduate_mba": 53.62
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 275000.0,
+      "offered_salary_lpa": 2.75,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 214,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&Fin",
+      "has_work_experience": true,
+      "academic_percentages": {
+        "secondary_10th": 67.0,
+        "higher_secondary_12th": 67.0,
+        "undergraduate_degree": 73.0,
+        "employability_test": 59.0,
+        "postgraduate_mba": 69.72
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 295000.0,
+      "offered_salary_lpa": 2.95,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 215,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Commerce",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 74.0,
+        "higher_secondary_12th": 66.0,
+        "undergraduate_degree": 58.0,
+        "employability_test": 70.0,
+        "postgraduate_mba": 60.23
+      },
+      "placement_status": "Placed",
+      "offered_salary_inr": 204000.0,
+      "offered_salary_lpa": 2.04,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    },
+    {
+      "source_row": 216,
+      "source_dataset": "Placement_Data_Full_Class.csv",
+      "degree_type": "Comm&Mgmt",
+      "hsc_stream": "Science",
+      "mba_specialisation": "Mkt&HR",
+      "has_work_experience": false,
+      "academic_percentages": {
+        "secondary_10th": 62.0,
+        "higher_secondary_12th": 58.0,
+        "undergraduate_degree": 53.0,
+        "employability_test": 89.0,
+        "postgraduate_mba": 60.22
+      },
+      "placement_status": "Not Placed",
+      "offered_salary_inr": null,
+      "offered_salary_lpa": null,
+      "dataset_category": "EXTERNAL_STUDENT_OUTCOME_BENCHMARK",
+      "data_limitation": "External benchmarking sample only; does not reflect host college's recruitment partners."
+    }
+  ]
+}

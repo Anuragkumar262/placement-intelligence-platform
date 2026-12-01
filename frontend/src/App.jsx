@@ -16,17 +16,18 @@ import StudentJobs from './pages/StudentJobs';
 import StudentApplications from './pages/StudentApplications';
 
 import StudentTests from './pages/StudentTests';
-import {
-  TnpReadinessPlaceholder
-} from './pages/Placeholders';
+import HistoricalIntelligence from './pages/HistoricalIntelligence';
+import TnpReadiness from './pages/TnpReadiness';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+    <ErrorBoundary>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
           
           <Route element={<Layout />}>
             <Route path="/" element={<Navigate to="/login" replace />} />
@@ -34,6 +35,7 @@ function App() {
             <Route element={<ProtectedRoute allowedRoles={['student']} />}>
               <Route path="/student" element={<StudentDashboard />}>
                 <Route index element={<StudentHome />} />
+                <Route path="intelligence" element={<HistoricalIntelligence />} />
                 <Route path="profile" element={<StudentProfile />} />
                 <Route path="jobs" element={<StudentJobs />} />
                 <Route path="applications" element={<StudentApplications />} />
@@ -44,15 +46,17 @@ function App() {
             <Route element={<ProtectedRoute allowedRoles={['tnp', 'admin']} />}>
               <Route path="/tnp" element={<TnpDashboard />}>
                 <Route index element={<TnpOverview />} />
+                <Route path="intelligence" element={<HistoricalIntelligence />} />
                 <Route path="jobs" element={<TnpJobs />} />
                 <Route path="upload" element={<TnpCsvUpload />} />
-                <Route path="readiness" element={<TnpReadinessPlaceholder />} />
+                <Route path="readiness" element={<TnpReadiness />} />
               </Route>
             </Route>
           </Route>
         </Routes>
       </BrowserRouter>
     </AuthProvider>
+  </ErrorBoundary>
   );
 }
 

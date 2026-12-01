@@ -45,8 +45,11 @@ export const AuthProvider = ({ children }) => {
     return response.data;
   };
 
-  const register = async (email, password) => {
-    const response = await client.post('/auth/register', { email, password });
+  const register = async (dataOrEmail, password) => {
+    const payload = typeof dataOrEmail === 'string'
+      ? { email: dataOrEmail, password }
+      : dataOrEmail;
+    const response = await client.post('/auth/register', payload);
     return response.data;
   };
 

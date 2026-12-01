@@ -601,3 +601,25 @@ def preview_link_student_user(
         user_id=target_user.id,
         email=target_user.email
     )
+
+@router.put("/students/{roll_number}/verify", status_code=status.HTTP_200_OK)
+def verify_student_profile(
+    roll_number: str,
+    verified: bool = Query(True),
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_tnp_admin)
+):
+    clean_roll = roll_number.strip().upper()
+    profile = db.query(models.StudentProfile).filter(models.StudentProfile.roll_number == clean_roll).first()
+    if not profile:
+        raise HTTPException(status_code=404, detail="Student profile not found.")
+
+    profile.is_verified = verified
+    db.commit()
+    db.refresh(profile)
+
+    return {
+        "message": f"Student verification status set to {verified}",
+        "roll_number": clean_roll,
+        "is_verified": profile.is_verified
+    }
